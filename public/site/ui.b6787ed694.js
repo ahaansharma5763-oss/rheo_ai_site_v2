@@ -149,7 +149,7 @@ const twItems = $$('#twlist li'), countN = $('#countn'), countEl = $('#count'), 
 function chart(y) {
   if (twItems.length) { const q = clamp((prog('twelve', y) - .02) / .82, 0, 1), c = Math.max(1, Math.ceil(q * 12)); W.S.twelve = q; if (c !== cntLast) { countN.textContent = c; twItems.forEach((li, i) => li.classList.toggle('on', i < c)); cntLast = c; } }
   if (dayLabels.length) { const qd = clamp((prog('day', y) - .02) / .84, 0, 1); W.S.day = qd * .82; const stops = [0, .29, .61, .81]; dayLabels.forEach((li, i) => li.classList.toggle('on', W.S.day > stops[i] + .001)); dayLine.classList.toggle('on', qd > .96); }
-  for (const id of ['why', 'wrong']) { if (!byId[id]) continue; const rs = $$('.tr:not(.th)', byId[id]), on = clamp((prog(id, y) + .35) / .6, 0, 1) * rs.length; rs.forEach((r, i) => r.classList.toggle('on', i < on)); }
+  for (const id of ['why', 'wrong', 'vs']) { if (!byId[id]) continue; const rs = $$('.tr:not(.th)', byId[id]), on = clamp((prog(id, y) + .35) / .6, 0, 1) * rs.length; rs.forEach((r, i) => r.classList.toggle('on', i < on)); }
   if (rows.length) { const pR = prog('reason', y), lit = clamp((pR + .05) / .7, 0, 1) * rows.length; rows.forEach((r, i) => r.classList.toggle('lit', i < lit)); const auto = Math.min(rows.length - 1, Math.floor(clamp((pR - .02) / .92, 0, .999) * rows.length)); showSig(hotRow >= 0 ? hotRow : auto); }
   if (tideEls.length) { const q = clamp((prog('when', y) + .05) / .9, 0, 1); W.S.tide = .02 + q * .98; tideEls.forEach((li, i) => li.classList.toggle('on', q >= (i + .1) / 7)); }
 }
