@@ -648,3 +648,46 @@ summary::after{color:var(--blue)}
 .calc-out p{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:12px;align-items:baseline;color:var(--fg2)}
 .calc-out b{font:500 clamp(1.4rem,2.2vw,1.75rem)/1 var(--sans);letter-spacing:-.02em;color:var(--foam);font-variant-numeric:tabular-nums}
 .calc-out #o2{color:var(--gold)}
+
+/* /guarantee layout (2026-12-04, from the SAS, Belkins, Cold Email Lab and Frontal measurements):
+   headings about 46px, card text 16-17px, a button every two sections, a numbers card beside the hero */
+.gp{--t-h2:clamp(1.9rem,min(3.2vw,6.4vh),3rem)}
+.gp .jg .body{font-size:clamp(1rem,min(1.15vw,2.1vh),1.0938rem);line-height:1.45}
+.gp .jg .panel{min-height:0}
+.gp .jg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gp .g-row{margin-top:clamp(18px,3vh,30px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.g-card{position:absolute;right:calc(var(--edge) + 44px);top:54%;translate:0 -50%;width:min(27rem,33vw);padding:clamp(20px,3vh,30px);background:rgba(5,14,29,.9);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px}
+.g-card dl{display:grid;gap:0;margin:0}
+.g-card dl>div{display:grid;grid-template-columns:minmax(6.2rem,auto) 1fr;gap:16px;align-items:baseline;padding-block:clamp(10px,1.7vh,15px);box-shadow:inset 0 -1px 0 var(--line)}
+.g-card dl>div:last-child{box-shadow:none}
+.g-card dt{font:600 clamp(1.6rem,min(2.4vw,4.4vh),2.25rem)/1 var(--sans);letter-spacing:-.03em;color:var(--foam);font-variant-numeric:tabular-nums}
+.g-card dt.g-hi{color:var(--gold)}
+.g-card dd{margin:0;color:var(--foam);font-size:clamp(.9375rem,min(1.1vw,2vh),1.0625rem);line-height:1.4}
+@media (min-width:900px){.gp #hero .hero-copy{max-width:min(48vw,46rem)}}
+.g-fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g-fit .panel{padding:clamp(18px,2.8vh,28px);display:grid;gap:12px;align-content:start}
+.g-fit .tick4,.g-fit .cross4{font-size:clamp(1rem,min(1.2vw,2.2vh),1.125rem);gap:10px}
+.cross4{display:grid;gap:10px;color:var(--foam)}.cross4 li{position:relative;padding-left:24px}
+.cross4 li::before,.cross4 li::after{content:"";position:absolute;left:2px;top:.72em;width:12px;height:1.5px;background:var(--mist);rotate:45deg}
+.cross4 li::after{rotate:-45deg}
+.g-who{grid-template-columns:1fr 1fr;gap:clamp(16px,2.6vh,26px) clamp(20px,3vw,40px)}
+.g-who .body{font-size:clamp(1rem,min(1.15vw,2.1vh),1.0938rem)}
+.gp .g-faqs{margin-top:clamp(14px,2.4vh,24px)}
+.g-close .tick4{font-size:clamp(1rem,min(1.25vw,2.3vh),1.1875rem);gap:10px;max-width:44rem}
+.g-close .tick4.num li{color:var(--foam)}
+@media (min-width:900px) and (max-width:1180px){.gp #hero .hero-copy{max-width:min(50vw,34rem)}.g-card{width:min(24rem,36vw);right:calc(var(--edge) + 20px)}}
+@media (max-width:899px){
+  .g-card{position:relative;inset:auto;right:auto;top:auto;translate:none;width:auto}
+  .gp .jg3,.g-fit,.g-who{grid-template-columns:1fr}
+}
+@media (min-width:900px){
+  .gp .jobs{top:clamp(92px,14vh,140px);bottom:clamp(24px,6vh,64px);translate:none;align-content:safe center}
+  .gp .jg .panel{min-height:clamp(140px,21vh,230px);gap:12px}
+  .gp .jg h3,.g-fit h3{font-size:clamp(1.125rem,min(1.45vw,2.7vh),1.5rem)}
+  .gp .jg .body{font-size:clamp(1rem,min(1.3vw,2.25vh),1.1875rem)}
+  .g-fit .tick4,.g-fit .cross4{font-size:clamp(1rem,min(1.3vw,2.4vh),1.1875rem);gap:clamp(10px,1.6vh,16px)}
+  .gp .g-faqs summary{font-size:clamp(1rem,min(1.3vw,2.4vh),1.25rem);padding-block:clamp(12px,2vh,20px)}
+  .gp .g-faqs p{font-size:clamp(.9375rem,min(1.2vw,2.2vh),1.125rem)}
+  .g-who .body{font-size:clamp(1rem,min(1.3vw,2.3vh),1.1875rem)}
+  .gp #roi .part-grid,.gp #who .part-grid{align-content:center}
+}
