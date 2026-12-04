@@ -10,6 +10,8 @@ const PAGES: Record<string, string> = {
   "/about": "about",
   "/call": "call",
   "/privacy": "privacy",
+  "/guarantee": "guarantee",
+  "/guarantee-terms": "terms",
 };
 
 const nextConfig: NextConfig = {
