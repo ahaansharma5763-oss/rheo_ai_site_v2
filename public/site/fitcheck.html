@@ -44,7 +44,7 @@
     .fc .opts input:checked+span{background:var(--foam);color:var(--navy);box-shadow:none}
     .fc .opts input:focus-visible+span{outline:2px solid var(--crest);outline-offset:2px}
     .fc fieldset{border:0;margin:0;padding:0;min-width:0}
-    .fc legend{padding:0;margin-bottom:12px;color:var(--fg2);font-size:.9375rem}
+    .fc legend{position:static;width:auto;height:auto;overflow:visible;clip-path:none;padding:0;margin-bottom:12px;color:var(--fg);font-size:1rem;line-height:1.4}
     .fc .prog{color:var(--mist);font-size:.875rem;margin:0}
     .fc .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 var(--gold);background:rgba(5,14,29,.62)}
     .fc .out h2{font:400 italic clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--serif);color:var(--fg);margin:0 0 12px;letter-spacing:0}
@@ -68,14 +68,14 @@
       <label><input type="radio" name="buyers" value="both"><span>Businesses and people</span></label>
       <label><input type="radio" name="buyers" value="b2c"><span>People, for themselves</span></label>
     </div></fieldset></div></section>
-    <section class="doc-sec"><h2>What a customer is worth</h2><div class="doc-body"><fieldset><legend>Is one new customer worth about USD 14,000 or more to you in their first year? Any currency is fine; convert it roughly.</legend><div class="opts">
-      <label><input type="radio" name="value" value="yes"><span>Yes, about that or more</span></label>
-      <label><input type="radio" name="value" value="less"><span>Less than that</span></label>
+    <section class="doc-sec"><h2>What a customer is worth</h2><div class="doc-body"><fieldset><legend>What is one new customer worth to you in their first year? Any currency is fine; convert it roughly.</legend><div class="opts">
+      <label><input type="radio" name="value" value="yes"><span>About USD 14,000 or more</span></label>
+      <label><input type="radio" name="value" value="less"><span>Less than USD 14,000</span></label>
       <label><input type="radio" name="value" value="unsure"><span>Not sure</span></label>
     </div></fieldset></div></section>
     <section class="doc-sec"><h2>How deals close</h2><div class="doc-body"><fieldset><legend>From a first meeting, how long does a deal usually take to sign?</legend><div class="opts">
       <label><input type="radio" name="cycle" value="short"><span>Within a few months</span></label>
-      <label><input type="radio" name="cycle" value="long"><span>Longer than that</span></label>
+      <label><input type="radio" name="cycle" value="long"><span>Longer than a few months</span></label>
       <label><input type="radio" name="cycle" value="tender"><span>We win most work through tenders</span></label>
     </div></fieldset></div></section>
     <section class="doc-sec"><h2>How many buyers</h2><div class="doc-body"><fieldset><legend>Which is closest to your buyers, wherever they are?</legend><div class="opts">
@@ -84,7 +84,7 @@
       <label><input type="radio" name="market" value="unsure"><span>Not sure</span></label>
     </div></fieldset></div></section>
     <section class="doc-sec"><h2>Who takes the meetings</h2><div class="doc-body"><fieldset><legend>Can someone on your team take 5 meetings a week?</legend><div class="opts">
-      <label><input type="radio" name="team" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="team" value="yes"><span>Yes, 5 a week</span></label>
       <label><input type="radio" name="team" value="notyet"><span>Not yet, but soon</span></label>
       <label><input type="radio" name="team" value="no"><span>Nobody is free</span></label>
     </div></fieldset></div></section>
