@@ -8,6 +8,26 @@ const W = window.RheoWorld, PAGE = window.PAGE || { stages: [], scenes: [] }, ro
 const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches, TOUCH = matchMedia('(pointer: coarse)').matches;
 const SMALLV = () => innerWidth < 900;
 (function () { const b = $('#mbtn'), m = $('#mlist'); if (!b) return; b.addEventListener('click', () => { const open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Close' : 'Menu'; root.classList.toggle('locked', open); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) b.click(); }); })();
+/* ---------- where this visit came from (funnel, 2026-12-08) ----------
+   Kept in this tab only (sessionStorage) and sent only with a request the visitor makes, so the deal shows its source.
+   Calendly links carry the same tags, so a call booked from the site shows where the visit began. */
+const track = (n, p) => { try { if (window.rheoTrack) window.rheoTrack(n, p || {}); } catch (x) {} };
+const SRC = (function () {
+  const K = 'rheo_utm'; let s = {};
+  try { s = JSON.parse(sessionStorage.getItem(K) || '{}') || {}; } catch (x) { s = {}; }
+  new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_(source|medium|campaign|content|term)$/.test(k)) s[k] = String(v).slice(0, 120); });
+  if (!s.landing) { s.landing = location.pathname.slice(0, 120); try { const u = new URL(document.referrer); if (u.host && u.host !== location.host) s.ref = u.host.slice(0, 120); } catch (x) {} }
+  try { sessionStorage.setItem(K, JSON.stringify(s)); } catch (x) {}
+  return s;
+})();
+$$('a[href*="calendly.com/"]').forEach(a => {
+  try {
+    const u = new URL(a.href), p = { utm_source: SRC.utm_source || SRC.ref || 'direct', utm_medium: SRC.utm_medium || 'website', utm_campaign: SRC.utm_campaign || '', utm_content: location.pathname.slice(0, 100) };
+    for (const k in p) if (p[k]) u.searchParams.set(k, p[k]);
+    a.href = u.toString();
+    a.addEventListener('click', () => track('call_click', { page: location.pathname }));
+  } catch (x) {}
+});
 let lenis = null; /* before the early return: boundForm reads it */
 if (!W) { boundForm(); return; }
 
@@ -226,8 +246,7 @@ function boundForm() {
   function valid(i) { let ok = true; $$('.bad', steps[i]).forEach(x => x.classList.remove('bad')); $$('[required]', steps[i]).forEach(f => { const v = f.value.trim(), bad = !v || (f.type === 'email' && !/^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/.test(v)) || (f.name === 'website' && !/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v)); if (bad) { f.classList.add('bad'); ok = false; } }); { const p = $('[name=phone]', steps[i]); if (p && p.value.trim() && !/^\+?[0-9 ()-]{7,24}$/.test(p.value.trim())) { p.classList.add('bad'); ok = false; } } if (i === 1) { if (!$('#c-mkt input:checked')) { $('#c-mkt').classList.add('bad'); ok = false; } if (!$('#c-deal input:checked')) { $('#c-deal').classList.add('bad'); ok = false; } } return ok; }
   $('#c-deal').addEventListener('change', () => { const v = $('#c-deal input:checked').value; $('#fitnote').hidden = !(v.startsWith('Under') || v.startsWith('AED 10,000')); });
   const ERR0 = err.textContent, FAIL = "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in.";
-  function utm() { const out = {}; let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('rheo_utm') || '{}'); } catch (x) {} new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_/.test(k)) saved[k] = v; }); try { sessionStorage.setItem('rheo_utm', JSON.stringify(saved)); } catch (x) {} for (const k in saved) out[k] = saved[k]; return out; }
-  utm();
+  function utm() { const out = Object.assign({}, SRC); out.page = location.pathname.slice(0, 120); if (window.__TOOL__) out.tool = String(window.__TOOL__).slice(0, 40); if (window.__FIT__) out.fit = String(window.__FIT__).slice(0, 300); const h = $('#f-heard'); if (h && h.value) out.heard = h.value.slice(0, 60); return out; }
   function finish() { light(LIGHT[3]); $('#doneh').textContent = replyLine(); form.hidden = true; done.hidden = false; done.focus(); }
   function send() {
     if (!window.__LIVE__) { finish(); return; }
@@ -236,7 +255,7 @@ function boundForm() {
     const body = { website: val('website'), sells: $('#f-sell').value.trim(), buyers: $('#f-buy').value.trim(), name: val('name'), email: val('email'), phone: val('phone'), company_url: val('company_url'), markets: $$('#c-mkt input:checked').map(x => x.value), deal: ($('#c-deal input:checked') || {}).value || '', utm: utm() };
     const failed = m => { next.disabled = false; next.textContent = NEXT[2]; err.textContent = m || FAIL; err.hidden = false; };
     fetch('/api/forecast', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) finish(); else failed(r.status === 400 && j.message ? j.message : ''); }))
+      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) { track('free_list_submit', { tool: window.__TOOL__ || 'free-list' }); finish(); } else failed(r.status === 400 && j.message ? j.message : ''); }))
       .catch(() => failed());
   }
   form.addEventListener('submit', e => { e.preventDefault(); err.textContent = ERR0; if (!valid(step)) { err.hidden = false; const b = $('input.bad, textarea.bad', steps[step]); if (b) b.focus(); return; } if (step < 2) { light(LIGHT[step + 1]); show(step + 1); return; } send(); });

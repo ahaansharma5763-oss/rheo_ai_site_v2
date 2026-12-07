@@ -87,13 +87,23 @@ export async function POST(req: NextRequest) {
     return notForwarded()
   }
 
+  // Where the visit came from (funnel, 2026-12-08): the UTM tags, plus the referring site's name (ref), the first page
+  // (landing), the page the form was sent from (page), the tool used first (tool), the fit check answers (fit) and the
+  // optional "Where did you hear about us?" (heard). RD-16 stores this object as-is in rd_forecast.utm; reply_sync turns
+  // it into the deal's source. Unknown keys are dropped.
+  const SOURCE_KEYS: Record<string, number> = {
+    utm_source: 120, utm_medium: 120, utm_campaign: 120, utm_content: 120, utm_term: 120,
+    ref: 120, landing: 120, page: 120, tool: 40, fit: 300, heard: 60,
+  }
   const utm = typeof body.utm === 'object' && body.utm && !Array.isArray(body.utm)
     ? Object.fromEntries(
         Object.entries(body.utm as Record<string, unknown>)
-          .filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k))
-          .map(([k, v]) => [k, clean(v).slice(0, 120)])
+          .filter(([k]) => k in SOURCE_KEYS)
+          .map(([k, v]) => [k, clean(v).slice(0, SOURCE_KEYS[k])])
+          .filter(([, v]) => v)
       )
     : {}
+  const page = /^\/[a-z0-9/-]{0,80}$/i.test(String(utm.page || '')) ? String(utm.page) : '/free-list'
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
@@ -106,7 +116,7 @@ export async function POST(req: NextRequest) {
         markets,
         deal,
         utm,
-        page: '/free-list',
+        page,
         // Local test runs only: never set in Vercel. Marks the submission TEST end to end.
         test: process.env.FORECAST_FORCE_TEST === '1',
         ts: new Date().toISOString(),

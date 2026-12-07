@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guarantee fit check: does it fit your market? | Rheo AI</title>
+<meta name="description" content="Five questions, two minutes: does our guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Your answers stay on the page.">
+<link rel="canonical" href="https://rheoai.co.in/tools/fit-check">
+<meta name="theme-color" content="#050E1D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Guarantee fit check: does it fit your market? | Rheo AI"><meta property="og:description" content="Five questions, two minutes: does our guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Your answers stay on the page."><meta property="og:url" content="https://rheoai.co.in/tools/fit-check"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Guarantee fit check: does it fit your market? | Rheo AI"><meta name="twitter:description" content="Five questions, two minutes: does our guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Your answers stay on the page."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
+<link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/style.f15b241002.css">
+</head><body class="plain">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="ring" aria-hidden="true"></div>
+<svg id="leaders" aria-hidden="true"></svg>
+<header id="nav">
+  <a class="logo" href="/"><img src="/site/logo96.png" alt=""><span>RHEO AI</span></a>
+  <nav aria-label="Main">
+    <a href="/outbound" data-page="outbound">Outreach</a>
+    <a href="/guarantee" data-page="guarantee">Guarantee</a>
+    <a href="/agents" data-page="agents">AI agents</a>
+    <a href="/about" data-page="about">About</a>
+    <a href="/call" data-page="call">Book a call</a>
+    <button class="btn btn-s" type="button" data-open>Get my free list</button>
+    <button class="m-btn" type="button" id="mbtn" aria-expanded="false" aria-controls="mlist">Menu</button>
+  </nav>
+</header>
+<div id="mlist" hidden>
+  <a href="/">Home</a>
+  <a href="/outbound">Outreach</a>
+  <a href="/guarantee">Guarantee</a>
+  <a href="/agents">AI agents</a>
+  <a href="/free-list">Free list</a>
+  <a href="/about">About</a>
+  <a href="/call">Book a call</a>
+</div>
+<aside id="rail" aria-label="Chapters"></aside>
+<main id="main" class="doc fc">
+  <style>
+    .fc .opts{display:flex;flex-wrap:wrap;gap:8px}
+    .fc .opts label{display:block;cursor:pointer}
+    .fc .opts input{position:absolute;opacity:0;width:1px;height:1px}
+    .fc .opts span{display:block;min-height:44px;padding:11px 16px;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font-size:.9375rem;line-height:1.35;transition:background .18s var(--ease),color .18s var(--ease)}
+    .fc .opts span:hover{background:rgba(143,220,248,.08)}
+    .fc .opts input:checked+span{background:var(--foam);color:var(--navy);box-shadow:none}
+    .fc .opts input:focus-visible+span{outline:2px solid var(--crest);outline-offset:2px}
+    .fc fieldset{border:0;margin:0;padding:0;min-width:0}
+    .fc legend{padding:0;margin-bottom:12px;color:var(--fg2);font-size:.9375rem}
+    .fc .prog{color:var(--mist);font-size:.875rem;margin:0}
+    .fc .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 var(--gold);background:rgba(5,14,29,.62)}
+    .fc .out h2{font:400 italic clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--serif);color:var(--fg);margin:0 0 12px;letter-spacing:0}
+    .fc .fc-why{display:grid;gap:10px;margin:18px 0 22px;padding:0;list-style:none}
+    .fc .fc-why li{padding-left:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
+    .fc .fc-why li::before{display:none}
+    .fc .fc-why b{font-weight:500;color:var(--fg)}
+    .fc .fc-why .n b{color:#D96A6A}
+    .fc .fc-why .c b{color:var(--hi)}
+    .fc .cta-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+  </style>
+  <header class="doc-head">
+    <p class="label">Guarantee fit check</p>
+    <h1>Does the guarantee <em>fit your market?</em></h1>
+    <p class="lead">Five questions, about two minutes. You see the answer here, with the reasons, before you talk to anyone.</p>
+    <p class="note">Your answers stay on this page. They reach us only if you then ask for your free list.</p>
+  </header>
+  <form id="fc" onsubmit="return false" aria-label="Guarantee fit check">
+    <section class="doc-sec"><h2>Who buys</h2><div class="doc-body"><fieldset><legend>Who buys what you sell?</legend><div class="opts">
+      <label><input type="radio" name="buyers" value="b2b"><span>Businesses</span></label>
+      <label><input type="radio" name="buyers" value="both"><span>Businesses and people</span></label>
+      <label><input type="radio" name="buyers" value="b2c"><span>People, for themselves</span></label>
+    </div></fieldset></div></section>
+    <section class="doc-sec"><h2>What a customer is worth</h2><div class="doc-body"><fieldset><legend>Is one new customer worth about USD 14,000 or more to you in their first year? Any currency counts.</legend><div class="opts">
+      <label><input type="radio" name="value" value="yes"><span>Yes, about that or more</span></label>
+      <label><input type="radio" name="value" value="less"><span>Less than that</span></label>
+      <label><input type="radio" name="value" value="unsure"><span>Not sure</span></label>
+    </div></fieldset></div></section>
+    <section class="doc-sec"><h2>How deals close</h2><div class="doc-body"><fieldset><legend>From a first meeting, how long does a deal usually take to sign?</legend><div class="opts">
+      <label><input type="radio" name="cycle" value="short"><span>Within about three months</span></label>
+      <label><input type="radio" name="cycle" value="mid"><span>Three to six months</span></label>
+      <label><input type="radio" name="cycle" value="long"><span>Longer than six months</span></label>
+      <label><input type="radio" name="cycle" value="tender"><span>We win most work through tenders</span></label>
+    </div></fieldset></div></section>
+    <section class="doc-sec"><h2>How many buyers</h2><div class="doc-body"><fieldset><legend>Which is closest to your buyers, wherever they are?</legend><div class="opts">
+      <label><input type="radio" name="market" value="broad"><span>Several sectors, or one sector in several countries</span></label>
+      <label><input type="radio" name="market" value="narrow"><span>One narrow sector in one country</span></label>
+      <label><input type="radio" name="market" value="unsure"><span>Not sure</span></label>
+    </div></fieldset></div></section>
+    <section class="doc-sec"><h2>Who takes the meetings</h2><div class="doc-body"><fieldset><legend>Can someone on your team take 5 meetings a week?</legend><div class="opts">
+      <label><input type="radio" name="team" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="team" value="notyet"><span>Not yet, but soon</span></label>
+      <label><input type="radio" name="team" value="no"><span>Nobody is free</span></label>
+    </div></fieldset></div></section>
+  </form>
+  <section class="doc-sec" aria-live="polite"><h2>Your answer</h2><div class="doc-body">
+    <p class="prog" id="fc-prog">0 of 5 answered.</p>
+    <div class="out" id="fc-out" hidden>
+      <h2 id="fc-h"></h2>
+      <p id="fc-p"></p>
+      <ul class="fc-why" id="fc-why"></ul>
+      <div class="cta-row" id="fc-go">
+        <a class="btn" id="fc-call" href="https://calendly.com/ahaan-rheoai-xnxc/30min" target="_blank" rel="noopener">Book a call <i>&rarr;</i></a>
+        <button class="lnk" type="button" id="fc-list" data-open>See 10 of your buyers first</button>
+        <a class="lnk" id="fc-alt" href="/outbound" hidden>How our outreach works</a>
+      </div>
+    </div>
+  </div></section>
+  <section class="doc-sec"><h2>Your part, if you go ahead</h2><div class="doc-body"><ul>
+    <li>Approve the emails within 2 working days.</li>
+    <li>Keep at least 5 meeting slots open a week.</li>
+    <li>Keep the offer and the buyer profile the same for the month.</li>
+    <li>Pay each invoice within 7 days.</li>
+  </ul><p>The guarantee starts in your second month. <a class="lnk" href="/guarantee-terms">Read the full terms</a></p></div></section>
+  <section class="doc-sec"><h2>How we confirm it</h2><div class="doc-body">
+    <p>Before the call we count the decision makers among your buyers, wherever they are. The guarantee needs at least 60,000. If your market falls short, we tell you with the count and offer our standard outreach, without the guarantee.</p>
+    <p>This check uses the same rules as the <a class="lnk" href="/guarantee">guarantee page</a>. It is a first read, not a decision: the decision is made on the call.</p>
+  </div></section>
+</main>
+<script>
+{
+  const f = document.getElementById('fc'), prog = document.getElementById('fc-prog'), out = document.getElementById('fc-out');
+  const H = document.getElementById('fc-h'), P = document.getElementById('fc-p'), WHY = document.getElementById('fc-why');
+  const CALL = document.getElementById('fc-call'), LIST = document.getElementById('fc-list'), ALT = document.getElementById('fc-alt');
+  const KEYS = ['buyers', 'value', 'cycle', 'market', 'team'];
+  // Each answer: [level, label, reason]. Levels: f fits, c check on the call, n not a fit. Rules from /guarantee "Who the guarantee is for" and /guarantee-terms.
+  const R = {
+    buyers: { b2b: ['f', 'Fits', 'You sell to businesses.'], both: ['f', 'Fits', 'You sell to businesses as well as people. The guarantee covers the business side.'], b2c: ['n', 'Not a fit', 'The guarantee is for firms that sell to businesses, not to people buying for themselves.'] },
+    value: { yes: ['f', 'Fits', 'One new customer is worth about USD 14,000 or more in the first year, enough to pay back the term.'], less: ['n', 'Not a fit', 'Below about USD 14,000 a customer in the first year, the term is hard to pay back. Our standard outreach, without the guarantee, may still fit.'], unsure: ['c', 'Check', 'Not sure of the first-year value? The calculator on the guarantee page helps, or bring your numbers to the call.'] },
+    cycle: { short: ['f', 'Fits', 'Deals close within a few months, so meetings turn into clients inside the term.'], mid: ['c', 'Check', 'Three to six months is at the edge. We look at it with you on the call.'], long: ['n', 'Not a fit', 'A cycle longer than six months is too slow for a monthly guarantee. Standard outreach may still fit.'], tender: ['n', 'Not a fit', 'Work won mostly through tenders is outside the guarantee. Outreach does not win tenders.'] },
+    market: { broad: ['f', 'Fits', 'Your buyers span sectors or countries, so the pool is likely large enough. We count it before the call.'], narrow: ['c', 'Check', 'One narrow sector in one country may hold fewer than 60,000 decision makers. We count it before the call.'], unsure: ['c', 'Check', 'We count your market before the call and bring the number.'] },
+    team: { yes: ['f', 'Fits', 'Someone can take 5 meetings a week, which the guarantee needs.'], notyet: ['c', 'Check', 'The guarantee needs 5 open meeting slots a week. Decide who takes them before you start.'], no: ['n', 'Not a fit', 'With nobody free to take the calls, the meetings would be wasted. When that changes, run the check again.'] }
+  };
+  let sent = false;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function show() {
+    const a = {}; KEYS.forEach(k => { const x = f.querySelector('input[name=' + k + ']:checked'); if (x) a[k] = x.value; });
+    const n = Object.keys(a).length;
+    prog.textContent = n + ' of 5 answered.'; prog.hidden = n === 5;
+    if (n < 5) { out.hidden = true; return; }
+    const rows = KEYS.map(k => R[k][a[k]]), lv = rows.some(r => r[0] === 'n') ? 'n' : rows.some(r => r[0] === 'c') ? 'c' : 'f';
+    H.textContent = lv === 'f' ? 'On your answers, the guarantee fits.' : lv === 'c' ? 'Close. A few things to check on the call.' : 'Not a fit for the guarantee, on these answers.';
+    P.textContent = lv === 'f' ? "We confirm it on the first call, with a count of your market. From your second month: at least 10 qualified meetings a month, or one tenth of that month's fee back for each one we miss."
+      : lv === 'c' ? 'None of these rules you out. We check them before and on the call, and tell you honestly whether it fits.'
+      : 'We would rather say so now than on a call.';
+    WHY.innerHTML = rows.slice().sort((x, y) => 'ncf'.indexOf(x[0]) - 'ncf'.indexOf(y[0])).map(r => '<li class="' + r[0] + '"><b>' + esc(r[1]) + '</b> ' + esc(r[2]) + '</li>').join('');
+    const b2c = a.buyers === 'b2c';
+    CALL.hidden = lv === 'n'; LIST.hidden = b2c; ALT.hidden = lv !== 'n';
+    ALT.textContent = b2c ? 'See what our AI agents do' : 'How our outreach works';
+    ALT.setAttribute('href', b2c ? '/agents' : '/outbound');
+    window.__TOOL__ = 'fit-check';
+    window.__FIT__ = 'verdict=' + ({ f: 'fits', c: 'check', n: 'no' })[lv] + '; ' + KEYS.map(k => k + '=' + a[k]).join('; ');
+    out.hidden = false;
+    if (!sent) { sent = true; try { if (window.rheoTrack) window.rheoTrack('fit_check_complete', {}); } catch (x) {} }
+  }
+  f.addEventListener('change', show);
+  show();
+}
+</script>
+<footer id="foot">
+  <div class="f-a"><p class="tag"><em>Answers in seconds. Forgets nothing.</em></p><p><a href="mailto:ahaan@rheoai.co.in">ahaan@rheoai.co.in</a></p><p>Rheo AI, Pune, India. We answer requests Monday to Friday, 8:00 to 18:00 (UTC+4).</p></div>
+  <nav class="f-b" aria-label="Footer"><a href="/outbound">Outreach</a><a href="/guarantee">Guarantee</a><a href="/agents">AI agents</a><a href="/free-list">Free list</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
+  
+</footer>
+<div id="scrim" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h" hidden>
+  <button type="button" class="dr-x" id="drx" aria-label="Close">Close</button>
+  <div class="ten" id="ten" aria-hidden="true"></div>
+  <form id="form" novalidate>
+    <p class="note" id="stepn">Step 1 of 3</p>
+    <h2 id="dr-h">Get your free list of 10 companies.</h2>
+    <fieldset data-step="0">
+      <legend>Your business</legend>
+      <label for="f-site">Company website<input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
+      <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers" required></textarea></label>
+      <label for="f-buy">Who buys it?<textarea id="f-buy" rows="3" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff" required></textarea></label>
+    </fieldset>
+    <fieldset data-step="1" hidden>
+      <legend>Your market</legend>
+      <p class="q">Where are the buyers you want? <span class="note">Choose all that apply</span></p>
+      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div>
+      <p class="q">A typical first-year deal <span class="note">Choose one</span></p>
+      <div class="chips" id="c-deal"><label><input type="radio" name="deal" value="Under AED 10,000"><span>Under AED 10,000</span></label><label><input type="radio" name="deal" value="AED 10,000 to 50,000"><span>AED 10,000 to 50,000</span></label><label><input type="radio" name="deal" value="AED 50,000 to 200,000"><span>AED 50,000 to 200,000</span></label><label><input type="radio" name="deal" value="Over AED 200,000"><span>Over AED 200,000</span></label></div>
+      <p class="fitnote" id="fitnote" hidden>This list is built for deals of AED 50,000 or more. You can still ask. If we can't build a good list, we tell you in our reply.</p>
+    </fieldset>
+    <fieldset data-step="2" hidden>
+      <legend>Where we send it</legend>
+      <label for="f-name">Full name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+      <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-tel">Phone, with country code <span class="note">Optional</span><input id="f-tel" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 123 4567"></label>
+      <label for="f-heard">Where did you hear about us? <span class="note">Optional</span><select id="f-heard" name="heard" style="display:block;width:100%;margin-top:6px;padding:11px 12px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option value="">Choose one</option><option>LinkedIn</option><option>Google or another search engine</option><option>ChatGPT, Perplexity or another AI</option><option>Instagram</option><option>A colleague, partner or friend</option><option>An email from us</option><option>Somewhere else</option></select></label>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="f-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="err" id="err" hidden role="alert">Please fill in the highlighted fields.</p>
+    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Next: your market</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
+    <p class="small">Free. No card, no contract. We don't sell your details. Your request goes straight to Ahaan Sharma, our founder. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+  </form>
+  <div id="done" hidden tabindex="-1">
+    <p class="note">Request received</p>
+    <h2>We have your request.</h2>
+    <p class="body" id="doneh"></p>
+    <ol class="next3"><li><b>Now.</b> We read your request and reply with the date your list arrives. If we can't build a good list for your market, we say so in that reply.</li><li><b>Within two working days.</b> Your list arrives, and we offer a 45-minute call to go through it.</li><li><b>Then you decide.</b> Yes, we start. No, the list is still yours.</li></ol>
+    <p class="small">Want to talk sooner? <a class="lnk" href="/call">Book a call</a></p>
+  </div>
+
+</aside>
+
+<script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "fitcheck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
+<script src="/site/ui.e62e876a5d.js"></script>
+<script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_r9ZqLOBNkpOvAutrXHJLKY"></script>
+</body></html>

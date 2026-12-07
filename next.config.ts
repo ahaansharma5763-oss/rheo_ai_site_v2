@@ -12,6 +12,7 @@ const PAGES: Record<string, string> = {
   "/privacy": "privacy",
   "/guarantee": "guarantee",
   "/guarantee-terms": "terms",
+  "/tools/fit-check": "fitcheck", // funnel, 2026-12-08
 };
 
 const nextConfig: NextConfig = {

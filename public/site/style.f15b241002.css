@@ -691,3 +691,23 @@ summary::after{color:var(--blue)}
   .g-who .body{font-size:clamp(1rem,min(1.3vw,2.3vh),1.1875rem)}
   .gp #roi .part-grid,.gp #who .part-grid{align-content:center}
 }
+/* SEO reading pages: guides and comparisons (inbound/seo, 2026-12-08) */
+.guide .crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.875rem;color:var(--mist)}
+.guide .crumbs a{color:var(--fg2)}.guide .crumbs a:hover{color:var(--fg)}
+.guide .answer{max-width:46rem;padding:18px 22px;background:rgba(5,14,29,.55);box-shadow:inset 0 0 0 1px var(--line),inset 2px 0 0 var(--gold);font-size:1.0625rem;line-height:1.55;color:var(--fg)}
+.guide .answer b{display:block;margin-bottom:6px;font-weight:500;font-size:.875rem;color:var(--fg2)}
+.guide .byline{font-size:.875rem;color:var(--mist)}
+.guide .doc-body b{font-weight:500;color:var(--fg)}
+.guide .doc-sec.wide{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}
+.doc-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.45}
+.doc-table th,.doc-table td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;box-shadow:inset 0 -1px 0 var(--line)}
+.doc-table thead th{font-size:.875rem;color:var(--mist)}
+.doc-table tbody th{font-weight:500;color:var(--fg);width:30%}
+.doc-table td{color:var(--fg2)}
+.guide ol.qs{display:grid;gap:10px;counter-reset:q}.guide ol.qs li{counter-increment:q;padding-left:28px}.guide ol.qs li::before{content:counter(q) ".";width:auto;height:auto;top:0;background:none;color:var(--mist)}
+.guide .hub{display:grid;gap:18px}.guide .hub li{padding-left:0}.guide .hub li::before{display:none}
+.guide .hub span{display:block;margin-top:6px;color:var(--fg2)}
+.guide .doc-cta .cta-row{margin-top:6px}
+.guide .src li{font-size:.9375rem}
+@media (max-width:899px){.guide .doc-sec.wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:699px){.doc-table thead{display:none}.doc-table tr{display:grid;gap:4px;padding-block:12px;box-shadow:inset 0 -1px 0 var(--line)}.doc-table th,.doc-table td,.doc-table tbody th{box-shadow:none;padding:0;width:auto}.doc-table td::before{content:attr(data-l);display:block;font-size:.8125rem;color:var(--mist)}}
