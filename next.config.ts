@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // GEO (2026-12-08): one host. www.rheoai.co.in served a 200 copy of the site; send it to the bare domain (308).
+      { source: "/:path*", has: [{ type: "host", value: "www.rheoai.co.in" }], destination: "https://rheoai.co.in/:path*", permanent: true },
       { source: "/ava", destination: "/agents", permanent: true },
       { source: "/sales-engineer", destination: "/agents", permanent: true },
       { source: "/what-we-build", destination: "/agents", permanent: true },

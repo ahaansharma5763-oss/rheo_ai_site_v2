@@ -1,0 +1,88 @@
+{
+ "_about": "GEO workstream (inbound plan 2026-12-07). Read by deep/build.py --prod when this file is in the repo being built: 'organization' replaces the default Organization block on its pages, 'pages' adds blocks per page, 'faq' builds FAQPage from the page's own <details><summary> questions, 'breadcrumbs' adds BreadcrumbList on every page but the home page. Add a profile URL to sameAs only once it is live. No areaServed (place-wording rule, Ahaan 2026-12-07). Owner: GEO session; see ~/wiki/raw/content-operator/geo-plan-2026-12-08.md",
+ "organization": {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://rheoai.co.in/#org",
+  "name": "Rheo AI",
+  "url": "https://rheoai.co.in",
+  "logo": "https://rheoai.co.in/site/logo96.png",
+  "email": "ahaan@rheoai.co.in",
+  "description": "Rheo AI builds and deploys agentic infrastructure for businesses: a managed outbound channel that books qualified sales meetings for B2B firms, and AI agents that work from a business's real records.",
+  "disambiguatingDescription": "Rheo AI of rheoai.co.in, Pune: managed outbound and AI agents for B2B firms. A different company from Rheo, the shopfloor software at rheo.ai.",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Pune",
+   "addressCountry": "IN"
+  },
+  "founder": {
+   "@type": "Person",
+   "name": "Ahaan Sharma",
+   "url": "https://rheoai.co.in/about",
+   "sameAs": [
+    "https://www.linkedin.com/in/ahaan-sharma-7b3545324/"
+   ]
+  },
+  "knowsAbout": [
+   "Managed outbound",
+   "Cold email",
+   "B2B lead generation",
+   "Appointment setting",
+   "AI agents"
+  ],
+  "sameAs": [
+   "https://www.linkedin.com/company/rheo-ai-india"
+  ]
+ },
+ "organizationPages": [
+  "index",
+  "about"
+ ],
+ "pages": {
+  "outbound": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://rheoai.co.in/outbound#service",
+    "name": "Managed outbound for B2B firms",
+    "serviceType": "Managed outbound lead generation and appointment setting",
+    "provider": {
+     "@id": "https://rheoai.co.in/#org"
+    },
+    "url": "https://rheoai.co.in/outbound",
+    "description": "A client acquisition channel run inside your business, in your name: we find B2B companies with a dated, public reason to talk, write to the person who signs, answer every reply and book the meetings. Your main email is never touched.",
+    "audience": {
+     "@type": "BusinessAudience",
+     "audienceType": "B2B firms"
+    },
+    "subjectOf": {
+     "@type": "WebPage",
+     "url": "https://rheoai.co.in/guarantee",
+     "name": "10 qualified meetings a month, or a refund"
+    }
+   }
+  ],
+  "agents": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://rheoai.co.in/agents#service",
+    "name": "AI agents that work from your real records",
+    "serviceType": "AI agent development",
+    "provider": {
+     "@id": "https://rheoai.co.in/#org"
+    },
+    "url": "https://rheoai.co.in/agents",
+    "description": "AI agents that answer enquiries, follow up and find records from a business's real prices and rules. The business keeps its number and its team, and a person stays in charge.",
+    "audience": {
+     "@type": "BusinessAudience",
+     "audienceType": "Businesses"
+    }
+   }
+  ]
+ },
+ "faq": [
+  "guarantee"
+ ],
+ "breadcrumbs": true
+}

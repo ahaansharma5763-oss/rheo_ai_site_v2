@@ -1,0 +1,17 @@
+# Rheo AI
+
+> Rheo AI (rheoai.co.in), based in Pune, builds and deploys agentic infrastructure for businesses. Two services for B2B firms: a managed outbound channel that finds companies with a dated, public reason to talk, writes to the person who signs and books qualified sales meetings; and AI agents that work from a business's real records. Not related to Rheo, the shopfloor software at rheo.ai.
+
+## Services
+
+- [Managed outbound](https://rheoai.co.in/outbound): a client acquisition channel run inside your business, in your name. Your main email is never touched.
+- [The meetings guarantee](https://rheoai.co.in/guarantee): from month two, 10 qualified meetings a month, or one tenth of the fee back for each meeting we miss.
+- [Guarantee terms](https://rheoai.co.in/guarantee-terms): what counts as a qualified meeting, how refunds are paid, how to leave early.
+- [AI agents](https://rheoai.co.in/agents): agents that answer enquiries, follow up and find records from your real prices and rules, with a person in charge.
+
+## Company
+
+- [About Rheo AI](https://rheoai.co.in/about): who you deal with and the rules we keep.
+- [Free list](https://rheoai.co.in/free-list): 10 companies in your market with a reason to talk, free.
+- [Book a call](https://rheoai.co.in/call)
+- Contact: ahaan@rheoai.co.in
