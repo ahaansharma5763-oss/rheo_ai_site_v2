@@ -14,6 +14,9 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/guarantee', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guarantee-terms', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/guides', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/compare/outsourced-sdr-vs-in-house', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/guides/choosing-a-cold-email-agency', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/tools/fit-check', priority: 0.7, changeFrequency: 'monthly' }, // funnel, 2026-12-08
 ]
 

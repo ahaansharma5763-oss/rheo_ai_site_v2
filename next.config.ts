@@ -12,6 +12,9 @@ const PAGES: Record<string, string> = {
   "/privacy": "privacy",
   "/guarantee": "guarantee",
   "/guarantee-terms": "terms",
+  "/guides": "guides",
+  "/compare/outsourced-sdr-vs-in-house": "cmp-sdr",
+  "/guides/choosing-a-cold-email-agency": "g-agency",
   "/tools/fit-check": "fitcheck", // funnel, 2026-12-08
 };
 
