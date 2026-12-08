@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
-const MARKETS = ['UAE', 'Saudi Arabia', 'Qatar', 'Rest of GCC', 'India', 'Other'] as const
-const DEALS = ['Under AED 10,000', 'AED 10,000 to 50,000', 'AED 50,000 to 200,000', 'Over AED 200,000'] as const
+// Every market and five currencies since 2026-12-08 (Ahaan). Must match the form (deep/src/parts/form.html, ui.js BANDS)
+// and RD-16's MARKETS and BANDS (raw/build-operator/specs/reply-desk/n8n/rd16-nodes.js).
+const MARKETS = ['UAE', 'Saudi Arabia', 'Qatar', 'Rest of GCC', 'India', 'UK and Ireland', 'Rest of Europe', 'North America',
+  'Australia and New Zealand', 'Rest of Asia', 'Other'] as const
+const DEALS = [
+  'Under AED 10,000', 'AED 10,000 to 50,000', 'AED 50,000 to 200,000', 'Over AED 200,000',
+  'Under USD 3,000', 'USD 3,000 to 14,000', 'USD 14,000 to 55,000', 'Over USD 55,000',
+  'Under Rs 2.5 lakh', 'Rs 2.5 lakh to 12 lakh', 'Rs 12 lakh to 50 lakh', 'Over Rs 50 lakh',
+  'Under GBP 2,500', 'GBP 2,500 to 11,000', 'GBP 11,000 to 45,000', 'Over GBP 45,000',
+  'Under EUR 2,500', 'EUR 2,500 to 12,000', 'EUR 12,000 to 50,000', 'Over EUR 50,000',
+] as const
 
 /**
  * Free list form endpoint (build b-009). The form lives in public/site, generated from raw/site-revamp-2026-10-30/deep.

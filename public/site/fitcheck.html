@@ -175,10 +175,11 @@
     <fieldset data-step="1" hidden>
       <legend>Your market</legend>
       <p class="q">Where are the buyers you want? <span class="note">Choose all that apply</span></p>
-      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div>
+      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="North America"><span>North America</span></label><label><input type="checkbox" value="Australia and New Zealand"><span>Australia and New Zealand</span></label><label><input type="checkbox" value="Rest of Asia"><span>Rest of Asia</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div>
       <p class="q">A typical first-year deal <span class="note">Choose one</span></p>
-      <div class="chips" id="c-deal"><label><input type="radio" name="deal" value="Under AED 10,000"><span>Under AED 10,000</span></label><label><input type="radio" name="deal" value="AED 10,000 to 50,000"><span>AED 10,000 to 50,000</span></label><label><input type="radio" name="deal" value="AED 50,000 to 200,000"><span>AED 50,000 to 200,000</span></label><label><input type="radio" name="deal" value="Over AED 200,000"><span>Over AED 200,000</span></label></div>
-      <p class="fitnote" id="fitnote" hidden>This list is built for deals of AED 50,000 or more. You can still ask. If we can't build a good list, we tell you in our reply.</p>
+      <label for="f-cur" class="cur">Currency <select id="f-cur" aria-label="Currency" style="margin-left:8px;padding:6px 8px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option>USD</option><option>AED</option><option value="INR">INR (Rs)</option><option>GBP</option><option>EUR</option></select></label>
+      <div class="chips" id="c-deal"><label><input type="radio" name="deal" data-band="0" value="Under USD 3,000"><span>Under USD 3,000</span></label><label><input type="radio" name="deal" data-band="1" value="USD 3,000 to 14,000"><span>USD 3,000 to 14,000</span></label><label><input type="radio" name="deal" data-band="2" value="USD 14,000 to 55,000"><span>USD 14,000 to 55,000</span></label><label><input type="radio" name="deal" data-band="3" value="Over USD 55,000"><span>Over USD 55,000</span></label></div>
+      <p class="fitnote" id="fitnote" hidden>This list is built for deals of about USD 14,000 or more, in any currency. You can still ask. If we can't build a good list, we tell you in our reply.</p>
     </fieldset>
     <fieldset data-step="2" hidden>
       <legend>Where we send it</legend>
@@ -204,7 +205,7 @@
 
 <script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "fitcheck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
 <script src="/site/funnel.058edd22e0.js"></script>
-<script src="/site/ui.0b2d992c16.js"></script>
+<script src="/site/ui.ee331474fe.js"></script>
 <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_r9ZqLOBNkpOvAutrXHJLKY"></script>
 <script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
 <script src="/site/track.05a81aace8.js"></script>
