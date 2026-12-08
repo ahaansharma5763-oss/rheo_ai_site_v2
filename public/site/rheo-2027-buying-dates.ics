@@ -1,0 +1,570 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rheo AI//2027 buying dates//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:2027 buying dates (Rheo AI)
+BEGIN:VEVENT
+UID:uae-einv-large@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:1 January 2027: E-invoicing goes live for large firms (UAE)
+DESCRIPTION:E-invoicing goes live for large firms. Who must act: Firms in s
+ cope with revenue of AED 50 million or more. What they usually buy: An Acc
+ redited Service Provider for e-invoicing\, and the link from their ERP or 
+ accounts system to it. Source: UAE Ministry of Finance\, Ministerial Decis
+ ion 244 of 2025 (as amended by Resolution 66 of 2026) https://mof.gov.ae/w
+ p-content/uploads/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-C
+ ertain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-
+ Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf The dead
+ line to appoint a provider moved from 31 July to 30 October 2026 and has p
+ assed. Go-live is unchanged. Get 10 companies that may face it: https://rh
+ eoai.co.in/tools/2027-buying-dates
+URL:https://mof.gov.ae/wp-content/uploads/2026/05/Ministerial-Resolution-No
+ .-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244
+ -of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-E
+ n-20260514.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uae-einv-large-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: E-invoicing goes live for large firms (UAE
+ \, 1 January 2027)
+DESCRIPTION:E-invoicing goes live for large firms. Who must act: Firms in s
+ cope with revenue of AED 50 million or more. What they usually buy: An Acc
+ redited Service Provider for e-invoicing\, and the link from their ERP or 
+ accounts system to it. Source: UAE Ministry of Finance\, Ministerial Decis
+ ion 244 of 2025 (as amended by Resolution 66 of 2026) https://mof.gov.ae/w
+ p-content/uploads/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-C
+ ertain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-
+ Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf The dead
+ line to appoint a provider moved from 31 July to 30 October 2026 and has p
+ assed. Go-live is unchanged. Get 10 companies that may face it: https://rh
+ eoai.co.in/tools/2027-buying-dates
+URL:https://mof.gov.ae/wp-content/uploads/2026/05/Ministerial-Resolution-No
+ .-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244
+ -of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-E
+ n-20260514.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:de-einv@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:1 January 2027: B2B e-invoices become the rule for larger firms (Ge
+ rmany)
+DESCRIPTION:B2B e-invoices become the rule for larger firms. Who must act: 
+ Firms whose turnover was over EUR 800\,000 in the year before. What they u
+ sually buy: Invoicing that issues structured e-invoices (XRechnung or ZUGF
+ eRD)\, usually an ERP or accounts software change. Source: German VAT law\
+ , UStG section 27 (38) https://www.gesetze-im-internet.de/ustg_1980/__27.h
+ tml Smaller firms follow from 1 January 2028. EDI invoices are still allow
+ ed until 31 December 2027. Get 10 companies that may face it: https://rheo
+ ai.co.in/tools/2027-buying-dates
+URL:https://www.gesetze-im-internet.de/ustg_1980/__27.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:de-einv-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: B2B e-invoices become the rule for larger 
+ firms (Germany\, 1 January 2027)
+DESCRIPTION:B2B e-invoices become the rule for larger firms. Who must act: 
+ Firms whose turnover was over EUR 800\,000 in the year before. What they u
+ sually buy: Invoicing that issues structured e-invoices (XRechnung or ZUGF
+ eRD)\, usually an ERP or accounts software change. Source: German VAT law\
+ , UStG section 27 (38) https://www.gesetze-im-internet.de/ustg_1980/__27.h
+ tml Smaller firms follow from 1 January 2028. EDI invoices are still allow
+ ed until 31 December 2027. Get 10 companies that may face it: https://rheo
+ ai.co.in/tools/2027-buying-dates
+URL:https://www.gesetze-im-internet.de/ustg_1980/__27.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pl-ksef-small@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:1 January 2027: The last small sellers join KSeF (Poland)
+DESCRIPTION:The last small sellers join KSeF. Who must act: Small sellers t
+ hat used the 2026 exemption (invoices of up to PLN 10\,000 a month). What 
+ they usually buy: Invoicing through KSeF\, the national e-invoice system: 
+ a KSeF-connected invoicing or accounting tool. The Ministry's own app is f
+ ree. Source: Polish Ministry of Finance\, KSeF roll-out stages https://kse
+ f.podatki.gov.pl/etapy-wdrozenia-ksef Large firms joined on 1 February 202
+ 6 and the rest on 1 April 2026. Get 10 companies that may face it: https:/
+ /rheoai.co.in/tools/2027-buying-dates
+URL:https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pl-ksef-small-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: The last small sellers join KSeF (Poland\,
+  1 January 2027)
+DESCRIPTION:The last small sellers join KSeF. Who must act: Small sellers t
+ hat used the 2026 exemption (invoices of up to PLN 10\,000 a month). What 
+ they usually buy: Invoicing through KSeF\, the national e-invoice system: 
+ a KSeF-connected invoicing or accounting tool. The Ministry's own app is f
+ ree. Source: Polish Ministry of Finance\, KSeF roll-out stages https://kse
+ f.podatki.gov.pl/etapy-wdrozenia-ksef Large firms joined on 1 February 202
+ 6 and the rest on 1 April 2026. Get 10 companies that may face it: https:/
+ /rheoai.co.in/tools/2027-buying-dates
+URL:https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sa-dmtt@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:1 January 2027: Domestic minimum top-up tax applies (Saudi Arabia)
+DESCRIPTION:Domestic minimum top-up tax applies. Who must act: Saudi entiti
+ es of multinational groups with consolidated revenue of EUR 750 million or
+  more in at least two of the four preceding years. What they usually buy: 
+ Tax advice and the data work to compute the top-up tax. Source: ZATCA news
+ \, 19 November 2026 https://zatca.gov.sa/en/MediaCenter/News/Pages/Domesti
+ c-Minimum-Top-Up-Tax-on-MNEs.aspx A narrow group: purely domestic firms ar
+ e outside it. Get 10 companies that may face it: https://rheoai.co.in/tool
+ s/2027-buying-dates
+URL:https://zatca.gov.sa/en/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-
+ Tax-on-MNEs.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sa-dmtt-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Domestic minimum top-up tax applies (Saudi
+  Arabia\, 1 January 2027)
+DESCRIPTION:Domestic minimum top-up tax applies. Who must act: Saudi entiti
+ es of multinational groups with consolidated revenue of EUR 750 million or
+  more in at least two of the four preceding years. What they usually buy: 
+ Tax advice and the data work to compute the top-up tax. Source: ZATCA news
+ \, 19 November 2026 https://zatca.gov.sa/en/MediaCenter/News/Pages/Domesti
+ c-Minimum-Top-Up-Tax-on-MNEs.aspx A narrow group: purely domestic firms ar
+ e outside it. Get 10 companies that may face it: https://rheoai.co.in/tool
+ s/2027-buying-dates
+URL:https://zatca.gov.sa/en/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-
+ Tax-on-MNEs.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ws2016@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:12 January 2027: Windows Server 2016 reaches end of support (Worldw
+ ide)
+DESCRIPTION:Windows Server 2016 reaches end of support. Who must act: Any o
+ rganisation still running Windows Server 2016. What they usually buy: A mi
+ gration to a newer server or the cloud\, or paid Extended Security Updates
+ . Source: Microsoft lifecycle: products ending support in 2027 https://lea
+ rn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 Micros
+ oft's product page shows 13 January\; its 2027 list and update FAQ say 12 
+ January. Get 10 companies that may face it: https://rheoai.co.in/tools/202
+ 7-buying-dates
+URL:https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-suppo
+ rt-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ws2016-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Windows Server 2016 reaches end of support
+  (Worldwide\, 12 January 2027)
+DESCRIPTION:Windows Server 2016 reaches end of support. Who must act: Any o
+ rganisation still running Windows Server 2016. What they usually buy: A mi
+ gration to a newer server or the cloud\, or paid Extended Security Updates
+ . Source: Microsoft lifecycle: products ending support in 2027 https://lea
+ rn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 Micros
+ oft's product page shows 13 January\; its 2027 list and update FAQ say 12 
+ January. Get 10 companies that may face it: https://rheoai.co.in/tools/202
+ 7-buying-dates
+URL:https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-suppo
+ rt-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uk-pstn@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:31 January 2027: Openreach analogue phone lines switch off (UK)
+DESCRIPTION:Openreach analogue phone lines switch off. Who must act: Every 
+ business still on an Openreach copper (PSTN) line\, including alarm and ca
+ rd-terminal lines. What they usually buy: Internet phone lines (VoIP or SI
+ P)\, new phone systems\, and upgraded alarms and terminals. Source: GOV.UK
+ \, telecommunications connectivity timeline https://www.gov.uk/guidance/te
+ lecommunications-modernisation-connectivity-timeline Most lines have alrea
+ dy moved\; the rest are the late ones. Get 10 companies that may face it: 
+ https://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.gov.uk/guidance/telecommunications-modernisation-connectivi
+ ty-timeline
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uk-pstn-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Openreach analogue phone lines switch off 
+ (UK\, 31 January 2027)
+DESCRIPTION:Openreach analogue phone lines switch off. Who must act: Every 
+ business still on an Openreach copper (PSTN) line\, including alarm and ca
+ rd-terminal lines. What they usually buy: Internet phone lines (VoIP or SI
+ P)\, new phone systems\, and upgraded alarms and terminals. Source: GOV.UK
+ \, telecommunications connectivity timeline https://www.gov.uk/guidance/te
+ lecommunications-modernisation-connectivity-timeline Most lines have alrea
+ dy moved\; the rest are the late ones. Get 10 companies that may face it: 
+ https://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.gov.uk/guidance/telecommunications-modernisation-connectivi
+ ty-timeline
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uae-asp-small@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:31 March 2027: Smaller firms must appoint an e-invoicing provider (
+ UAE)
+DESCRIPTION:Smaller firms must appoint an e-invoicing provider. Who must ac
+ t: Firms in scope with revenue under AED 50 million. What they usually buy
+ : An Accredited Service Provider contract\, and the ERP or accounts work t
+ o connect to it. Source: UAE Ministry of Finance\, Ministerial Decision 24
+ 4 of 2025 https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decisi
+ on-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-Syste
+ m.pdf Their go-live follows on 1 July 2027. Get 10 companies that may face
+  it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decision-No.-
+ 244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uae-asp-small-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Smaller firms must appoint an e-invoicing 
+ provider (UAE\, 31 March 2027)
+DESCRIPTION:Smaller firms must appoint an e-invoicing provider. Who must ac
+ t: Firms in scope with revenue under AED 50 million. What they usually buy
+ : An Accredited Service Provider contract\, and the ERP or accounts work t
+ o connect to it. Source: UAE Ministry of Finance\, Ministerial Decision 24
+ 4 of 2025 https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decisi
+ on-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-Syste
+ m.pdf Their go-live follows on 1 July 2027. Get 10 companies that may face
+  it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decision-No.-
+ 244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uk-mtd-30k@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:6 April 2027: Making Tax Digital for Income Tax reaches GBP 30\,000
+  (UK)
+DESCRIPTION:Making Tax Digital for Income Tax reaches GBP 30\,000. Who must
+  act: Sole traders and landlords with qualifying income over GBP 30\,000 i
+ n the 2025 to 2026 tax year. What they usually buy: Compatible bookkeeping
+  software\, or an accountant to keep digital records and send quarterly up
+ dates. Source: GOV.UK\, Making Tax Digital for Income Tax https://www.gov.
+ uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax 
+ The GBP 20\,000 step follows on 6 April 2028. Get 10 companies that may fa
+ ce it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digi
+ tal-for-income-tax
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uk-mtd-30k-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Making Tax Digital for Income Tax reaches 
+ GBP 30\,000 (UK\, 6 April 2027)
+DESCRIPTION:Making Tax Digital for Income Tax reaches GBP 30\,000. Who must
+  act: Sole traders and landlords with qualifying income over GBP 30\,000 i
+ n the 2025 to 2026 tax year. What they usually buy: Compatible bookkeeping
+  software\, or an accountant to keep digital records and send quarterly up
+ dates. Source: GOV.UK\, Making Tax Digital for Income Tax https://www.gov.
+ uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax 
+ The GBP 20\,000 step follows on 6 April 2028. Get 10 companies that may fa
+ ce it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digi
+ tal-for-income-tax
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uk-bik@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:6 April 2027: Company cars\, fuel\, vans and medical insurance must
+  go through payroll (UK)
+DESCRIPTION:Company cars\, fuel\, vans and medical insurance must go throug
+ h payroll. Who must act: Employers that give cars\, fuel\, vans or medical
+  insurance. What they usually buy: Payroll software that handles benefits 
+ in kind\, or a payroll bureau. Source: GOV.UK\, prepare for mandatory payr
+ olling of benefits in kind https://www.gov.uk/guidance/prepare-for-mandato
+ ry-payrolling-of-benefits-in-kind Other benefits\, except loans and accomm
+ odation\, follow from 6 April 2028. Get 10 companies that may face it: htt
+ ps://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.gov.uk/guidance/prepare-for-mandatory-payrolling-of-benefit
+ s-in-kind
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uk-bik-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Company cars\, fuel\, vans and medical ins
+ urance must go through payroll (UK\, 6 April 2027)
+DESCRIPTION:Company cars\, fuel\, vans and medical insurance must go throug
+ h payroll. Who must act: Employers that give cars\, fuel\, vans or medical
+  insurance. What they usually buy: Payroll software that handles benefits 
+ in kind\, or a payroll bureau. Source: GOV.UK\, prepare for mandatory payr
+ olling of benefits in kind https://www.gov.uk/guidance/prepare-for-mandato
+ ry-payrolling-of-benefits-in-kind Other benefits\, except loans and accomm
+ odation\, follow from 6 April 2028. Get 10 companies that may face it: htt
+ ps://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.gov.uk/guidance/prepare-for-mandatory-payrolling-of-benefit
+ s-in-kind
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-dpdp@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Mid-May 2027: The main data protection duties apply (India)
+DESCRIPTION:The main data protection duties apply. Who must act: Every busi
+ ness that processes digital personal data in India. What they usually buy:
+  Consent flows\, security controls\, breach handling and data retention wo
+ rk\, often with legal and IT help. Source: Digital Personal Data Protectio
+ n Rules 2025\, Gazette notice G.S.R. 846(E) https://www.meity.gov.in/stati
+ c/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf The main duties app
+ ly eighteen months after the Gazette notice of 13 November 2025. The notic
+ e prints no calendar day: 13 May 2027 is our count\, and some sources say 
+ 14 May. Get 10 companies that may face it: https://rheoai.co.in/tools/2027
+ -buying-dates
+URL:https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd786
+ 86cadad39.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-dpdp-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: The main data protection duties apply (Ind
+ ia\, Mid-May 2027)
+DESCRIPTION:The main data protection duties apply. Who must act: Every busi
+ ness that processes digital personal data in India. What they usually buy:
+  Consent flows\, security controls\, breach handling and data retention wo
+ rk\, often with legal and IT help. Source: Digital Personal Data Protectio
+ n Rules 2025\, Gazette notice G.S.R. 846(E) https://www.meity.gov.in/stati
+ c/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf The main duties app
+ ly eighteen months after the Gazette notice of 13 November 2025. The notic
+ e prints no calendar day: 13 May 2027 is our count\, and some sources say 
+ 14 May. Get 10 companies that may face it: https://rheoai.co.in/tools/2027
+ -buying-dates
+URL:https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd786
+ 86cadad39.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uae-einv-small@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:1 July 2027: E-invoicing goes live for smaller firms (UAE)
+DESCRIPTION:E-invoicing goes live for smaller firms. Who must act: Firms in
+  scope with revenue under AED 50 million. What they usually buy: A working
+  e-invoicing set-up: the provider and the ERP or accounts link. Source: UA
+ E Ministry of Finance\, Ministerial Decision 244 of 2025 https://mof.gov.a
+ e/wp-content/uploads/2025/10/Ministerial-Decision-No.-244-of-2025-on-the-I
+ mplementation-of-the-Electronic-Invoicing-System.pdf  Get 10 companies tha
+ t may face it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decision-No.-
+ 244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uae-einv-small-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Start talking to buyers: E-invoicing goes live for smaller firms (U
+ AE\, 1 July 2027)
+DESCRIPTION:E-invoicing goes live for smaller firms. Who must act: Firms in
+  scope with revenue under AED 50 million. What they usually buy: A working
+  e-invoicing set-up: the provider and the ERP or accounts link. Source: UA
+ E Ministry of Finance\, Ministerial Decision 244 of 2025 https://mof.gov.a
+ e/wp-content/uploads/2025/10/Ministerial-Decision-No.-244-of-2025-on-the-I
+ mplementation-of-the-Electronic-Invoicing-System.pdf  Get 10 companies tha
+ t may face it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decision-No.-
+ 244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fr-einv-sme@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:1 September 2027: Small and medium firms must issue e-invoices (Fra
+ nce)
+DESCRIPTION:Small and medium firms must issue e-invoices. Who must act: Sma
+ ll\, medium and micro firms. What they usually buy: An approved e-invoicin
+ g platform and the link from their accounts or ERP system. Source: impots.
+ gouv.fr\, the e-invoicing reform https://www.impots.gouv.fr/professionnel/
+ questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturatio
+ n Every firm has had to receive e-invoices since 1 September 2026. Get 10 
+ companies that may face it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis
+ -je-concerne-par-la-reforme-de-la-facturation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fr-einv-sme-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Start talking to buyers: Small and medium firms must issue e-invoic
+ es (France\, 1 September 2027)
+DESCRIPTION:Small and medium firms must issue e-invoices. Who must act: Sma
+ ll\, medium and micro firms. What they usually buy: An approved e-invoicin
+ g platform and the link from their accounts or ERP system. Source: impots.
+ gouv.fr\, the e-invoicing reform https://www.impots.gouv.fr/professionnel/
+ questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturatio
+ n Every firm has had to receive e-invoices since 1 September 2026. Get 10 
+ companies that may face it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis
+ -je-concerne-par-la-reforme-de-la-facturation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sql2017@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:12 October 2027: SQL Server 2017 reaches end of support (Worldwide)
+DESCRIPTION:SQL Server 2017 reaches end of support. Who must act: Any organ
+ isation running SQL Server 2017. What they usually buy: An upgrade to a ne
+ wer SQL Server or a cloud database\, or paid Extended Security Updates. So
+ urce: Microsoft lifecycle: products ending support in 2027 https://learn.m
+ icrosoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 Microsoft'
+ s product page shows 13 October\; its 2027 list says 12 October. Get 10 co
+ mpanies that may face it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-suppo
+ rt-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sql2017-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Start talking to buyers: SQL Server 2017 reaches end of support (Wo
+ rldwide\, 12 October 2027)
+DESCRIPTION:SQL Server 2017 reaches end of support. Who must act: Any organ
+ isation running SQL Server 2017. What they usually buy: An upgrade to a ne
+ wer SQL Server or a cloud database\, or paid Extended Security Updates. So
+ urce: Microsoft lifecycle: products ending support in 2027 https://learn.m
+ icrosoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 Microsoft'
+ s product page shows 13 October\; its 2027 list says 12 October. Get 10 co
+ mpanies that may face it: https://rheoai.co.in/tools/2027-buying-dates
+URL:https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-suppo
+ rt-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:win10-esu2@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:12 October 2027: Windows 10 extended updates\, year 2\, end (Worldw
+ ide)
+DESCRIPTION:Windows 10 extended updates\, year 2\, end. Who must act: Organ
+ isations paying for Windows 10 Extended Security Updates. What they usuall
+ y buy: Windows 11 migration and new PCs\, or a third year of updates. Sour
+ ce: Microsoft\, Extended Security Updates FAQ https://learn.microsoft.com/
+ en-us/lifecycle/faq/extended-security-updates The third and last year runs
+  to 10 October 2028. Get 10 companies that may face it: https://rheoai.co.
+ in/tools/2027-buying-dates
+URL:https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updat
+ es
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:win10-esu2-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Start talking to buyers: Windows 10 extended updates\, year 2\, end
+  (Worldwide\, 12 October 2027)
+DESCRIPTION:Windows 10 extended updates\, year 2\, end. Who must act: Organ
+ isations paying for Windows 10 Extended Security Updates. What they usuall
+ y buy: Windows 11 migration and new PCs\, or a third year of updates. Sour
+ ce: Microsoft\, Extended Security Updates FAQ https://learn.microsoft.com/
+ en-us/lifecycle/faq/extended-security-updates The third and last year runs
+  to 10 October 2028. Get 10 companies that may face it: https://rheoai.co.
+ in/tools/2027-buying-dates
+URL:https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updat
+ es
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sap-ecc@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:End of 2027: Mainstream maintenance ends for SAP ECC (Worldwide)
+DESCRIPTION:Mainstream maintenance ends for SAP ECC. Who must act: Companie
+ s running SAP ECC 6.0 (SAP Business Suite 7). What they usually buy: A mov
+ e to SAP S/4HANA\, or extended maintenance at a premium. Source: SAP News\
+ , 4 February 2020 https://news.sap.com/2020/02/sap-s4hana-maintenance-2040
+ -clarity-choice-sap-business-suite-7/ SAP's 2020 announcement says the end
+  of 2027\, not a day. Extended maintenance runs to the end of 2030. Check 
+ SAP's current terms. Get 10 companies that may face it: https://rheoai.co.
+ in/tools/2027-buying-dates
+URL:https://news.sap.com/2020/02/sap-s4hana-maintenance-2040-clarity-choice
+ -sap-business-suite-7/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sap-ecc-start@rheoai.co.in
+DTSTAMP:20261208T113940Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Start talking to buyers: Mainstream maintenance ends for SAP ECC (W
+ orldwide\, End of 2027)
+DESCRIPTION:Mainstream maintenance ends for SAP ECC. Who must act: Companie
+ s running SAP ECC 6.0 (SAP Business Suite 7). What they usually buy: A mov
+ e to SAP S/4HANA\, or extended maintenance at a premium. Source: SAP News\
+ , 4 February 2020 https://news.sap.com/2020/02/sap-s4hana-maintenance-2040
+ -clarity-choice-sap-business-suite-7/ SAP's 2020 announcement says the end
+  of 2027\, not a day. Extended maintenance runs to the end of 2030. Check 
+ SAP's current terms. Get 10 companies that may face it: https://rheoai.co.
+ in/tools/2027-buying-dates
+URL:https://news.sap.com/2020/02/sap-s4hana-maintenance-2040-clarity-choice
+ -sap-business-suite-7/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
