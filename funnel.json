@@ -1,6 +1,6 @@
 {
   "about": "Funnel features for deep/build.py (inbound funnel session, 2026-12-08). While this file exists in the repo, the build adds source capture on the form, /tools/fit-check and its link from /guarantee, and the matching /privacy text. Tracking (consent bar, GA4, Clarity) switches on only when ga4 or clarity holds an ID, and only on Ahaan's yes (ask inbound-tracking-privacy-2026-12-07). Plan: ~/wiki/raw/content-operator/inbound-funnel-plan-2026-12-08.md",
-  "ga4": "",
-  "clarity": "",
+  "ga4": "G-489F28Z46P",
+  "clarity": "zprbn7ien6",
   "privacyDate": "8 December 2026"
 }
