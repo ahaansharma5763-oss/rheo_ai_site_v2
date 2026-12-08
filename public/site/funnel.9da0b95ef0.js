@@ -18,6 +18,7 @@
     if (window.__TOOL__) out.tool = String(window.__TOOL__).slice(0, 40);
     if (window.__FIT__) out.fit = String(window.__FIT__).slice(0, 300);
     const h = document.getElementById('f-heard'); if (h && h.value) out.heard = h.value.slice(0, 60);
+    const n = document.getElementById('f-nurture'); if (n && n.checked) out.nurture = 'yes'; /* opt-in to the Loops notes, 2026-12-08 */
     return out;
   };
   function tagCalendly() {

@@ -98,11 +98,11 @@ export async function POST(req: NextRequest) {
 
   // Where the visit came from (funnel, 2026-12-08): the UTM tags, plus the referring site's name (ref), the first page
   // (landing), the page the form was sent from (page), the tool used first (tool), the fit check answers (fit) and the
-  // optional "Where did you hear about us?" (heard). RD-16 stores this object as-is in rd_forecast.utm; reply_sync turns
+  // optional "Where did you hear about us?" (heard) and the opt-in to the Loops notes (nurture=yes, 2026-12-08). RD-16 stores this object as-is in rd_forecast.utm; reply_sync turns
   // it into the deal's source. Unknown keys are dropped.
   const SOURCE_KEYS: Record<string, number> = {
     utm_source: 120, utm_medium: 120, utm_campaign: 120, utm_content: 120, utm_term: 120,
-    ref: 120, landing: 120, page: 120, tool: 40, fit: 300, heard: 60,
+    ref: 120, landing: 120, page: 120, tool: 40, fit: 300, heard: 60, nurture: 3,
   }
   const utm = typeof body.utm === 'object' && body.utm && !Array.isArray(body.utm)
     ? Object.fromEntries(
