@@ -1,5 +1,5 @@
 {
- "_about": "GEO workstream (inbound plan 2026-12-07). Read by deep/build.py --prod when this file is in the repo being built: 'organization' replaces the default Organization block on its pages, 'pages' adds blocks per page, 'faq' builds FAQPage from the page's own <details><summary> questions, 'breadcrumbs' adds BreadcrumbList on every page but the home page. Add a profile URL to sameAs only once it is live. No areaServed (place-wording rule, Ahaan 2026-12-07). Owner: GEO session; see ~/wiki/raw/content-operator/geo-plan-2026-12-08.md",
+ "_about": "GEO workstream (inbound plan 2026-12-07). Read by deep/build.py --prod when this file is in the repo being built: 'organization' replaces the default Organization block on its pages, 'pages' adds blocks per page, 'faq' builds FAQPage from the page's own <details><summary> questions, 'breadcrumbs' adds BreadcrumbList on every page but the home page. Add a profile URL to sameAs only once it is live. No areaServed (place-wording rule, Ahaan 2026-12-07). Owner: GEO session; see ~/wiki/raw/content-operator/geo-plan-2026-12-08.md 'breadcrumbParents' puts a page under another page in its BreadcrumbList (so it matches the visible crumb); 'breadcrumbNames' gives the crumb text where it differs from the page title.",
  "organization": {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -84,5 +84,14 @@
  "faq": [
   "guarantee"
  ],
- "breadcrumbs": true
+ "breadcrumbs": true,
+ "breadcrumbParents": {
+  "cmp-sdr": "guides",
+  "g-agency": "guides"
+ },
+ "breadcrumbNames": {
+  "guides": "Guides",
+  "cmp-sdr": "Outsourced SDR or in-house",
+  "g-agency": "Choosing a cold email agency"
+ }
 }
