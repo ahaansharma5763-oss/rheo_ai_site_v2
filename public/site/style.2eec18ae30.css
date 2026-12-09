@@ -109,7 +109,7 @@ main{position:relative;z-index:4}
 .sig-d,.sig-t{position:absolute;left:10px;white-space:nowrap}
 .sig-d{bottom:66px;font-weight:500;font-size:.8125rem;color:var(--hi);font-variant-numeric:tabular-nums}
 .sig-t{bottom:46px;font-size:.875rem;color:var(--foam)}
-.hero-note{position:absolute;left:var(--edge);bottom:20px}
+.hero-note{position:absolute;right:var(--edge);bottom:20px}
 
 /* more below */
 .hint{position:absolute;left:50%;bottom:22px;display:grid;justify-items:center;gap:8px;translate:-50% 0;font-size:.8125rem;color:var(--fg2)}
