@@ -15,6 +15,7 @@ const PAGES: Record<string, string> = {
   "/guides": "guides",
   "/compare/outsourced-sdr-vs-in-house": "cmp-sdr",
   "/guides/choosing-a-cold-email-agency": "g-agency",
+  "/compare/ai-sdr-vs-managed-outbound": "cmp-aisdr",
   "/tools/fit-check": "fitcheck", // funnel, 2026-12-08
   "/tools/2027-buying-dates": "dates", // funnel magnet 2, 2026-12-08
 };

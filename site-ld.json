@@ -87,11 +87,13 @@
  "breadcrumbs": true,
  "breadcrumbParents": {
   "cmp-sdr": "guides",
-  "g-agency": "guides"
+  "g-agency": "guides",
+  "cmp-aisdr": "guides"
  },
  "breadcrumbNames": {
   "guides": "Guides",
   "cmp-sdr": "Outsourced SDR or in-house",
-  "g-agency": "Choosing a cold email agency"
+  "g-agency": "Choosing a cold email agency",
+  "cmp-aisdr": "AI SDR or managed outbound"
  }
 }
