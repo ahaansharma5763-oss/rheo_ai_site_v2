@@ -14,11 +14,12 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const TIMEOUT_MS = 12_000
-const TOOLS = ['2027-buying-dates', 'agent-check'] as const
+// fit-check: "Email me this result" under the fit check answer (funnel audit fix 1, 2026-12-10)
+const TOOLS = ['2027-buying-dates', 'agent-check', 'fit-check'] as const
 const EMAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/
 const SOURCE_KEYS: Record<string, number> = {
   utm_source: 120, utm_medium: 120, utm_campaign: 120, utm_content: 120, utm_term: 120,
-  ref: 120, landing: 120, page: 120, tool: 40, heard: 60,
+  ref: 120, landing: 120, page: 120, tool: 40, heard: 60, fit: 300, nurture: 3,
 }
 
 function clean(v: unknown): string {

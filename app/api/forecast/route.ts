@@ -77,7 +77,8 @@ export async function POST(req: NextRequest) {
   const markets = pick(body.markets, MARKETS)
   const deal = DEALS.includes(clean(body.deal) as (typeof DEALS)[number]) ? clean(body.deal) : ''
 
-  const required: TextField[] = ['website', 'sells', 'buyers', 'name', 'email']
+  // "What you sell" and "who buys" are optional since 2026-12-10 (funnel audit fix 1): the website is enough to start.
+  const required: TextField[] = ['website', 'name', 'email']
   const missing: string[] = required.filter(k => !text[k])
   if (!markets.length) missing.push('markets')
   if (!deal) missing.push('deal')

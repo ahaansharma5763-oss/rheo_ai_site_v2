@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Guarantee fit check: does it fit your market? | Rheo AI"><meta property="og:description" content="Five questions, two minutes: does our guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Your answers stay on the page."><meta property="og:url" content="https://rheoai.co.in/tools/fit-check"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Guarantee fit check: does it fit your market? | Rheo AI"><meta name="twitter:description" content="Five questions, two minutes: does our guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Your answers stay on the page."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
 <link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/style.2eec18ae30.css">
+<link rel="stylesheet" href="/site/style.f03b147096.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Guarantee fit check: does it fit your market?", "item": "https://rheoai.co.in/tools/fit-check"}]}</script>
 </head><body class="plain">
 <canvas id="world" aria-hidden="true"></canvas>
@@ -56,12 +56,25 @@
     .fc .fc-why .n b{color:#D96A6A}
     .fc .fc-why .c b{color:var(--hi)}
     .fc .cta-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+    .fc .fc-mail{margin-top:clamp(22px,3.4vh,30px);padding-top:clamp(18px,3vh,24px);box-shadow:inset 0 1px 0 var(--line);display:grid;gap:12px}
+    .fc .fc-mail-h{margin:0;color:var(--fg);font-weight:500}
+    .fc .fc-mail-row{display:flex;flex-wrap:wrap;gap:10px}
+    .fc .fc-mail-row input{flex:1 1 240px;min-height:48px;padding:11px 12px;background:rgba(5,14,29,.5);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font:400 1rem/1.3 var(--sans)}
+    .fc .fc-mail-row input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--foam)}
+    .fc .fc-mail-row input.bad{box-shadow:inset 0 0 0 2px #D96A6A}
+    .fc .fc-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--fg2);font-size:.9375rem;line-height:1.4}
+    .fc .fc-tick input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--foam)}
+    .fc .fc-mail .small{margin:0;color:var(--mist);font-size:.875rem}
+    .fc .fc-mail .err{margin:0;color:#D96A6A;font-size:.9375rem}
+    .fc .fc-mail .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .fc .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .fc .fc-sent{margin:clamp(22px,3.4vh,30px) 0 0;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg)}
   </style>
   <header class="doc-head">
     <p class="label">Guarantee fit check</p>
     <h1>Does the guarantee <em>fit your market?</em></h1>
     <p class="lead">Five questions, about two minutes. You see the answer here, with the reasons, before you talk to anyone.</p>
-    <p class="note">Your answers stay on this page unless you ask for the 10 buyers below. If you allow visit counting, we count that the check was finished, not what you answered.</p>
+    <p class="note">Your answers stay on this page unless you ask for the 10 buyers or for the result by email. If you allow visit counting, we count that the check was finished, not what you answered.</p>
   </header>
   <form id="fc" onsubmit="return false" aria-label="Guarantee fit check">
     <section class="doc-sec"><h2>Who buys</h2><div class="doc-body"><fieldset><legend>Who buys what you sell?</legend><div class="opts">
@@ -101,6 +114,15 @@
         <button class="lnk" type="button" id="fc-list" data-open>See 10 of your buyers first</button>
         <a class="lnk" id="fc-alt" href="/outbound" hidden>How our outreach works</a>
       </div>
+      <form class="fc-mail" id="fc-mail" novalidate aria-label="Email me this result">
+        <p class="fc-mail-h">Not ready to talk? Keep this result.</p>
+        <div class="fc-mail-row"><label for="fc-email" class="vh">Work email</label><input id="fc-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@yourcompany.com" required><button class="btn" type="submit" id="fc-send">Email me this result</button></div>
+        <label class="fc-tick" for="fc-nurture"><input type="checkbox" id="fc-nurture" value="yes"><span>Also send me one dated fact a month that touches my buyers. <span class="note">Optional. Unsubscribe any time.</span></span></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="fc-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="fc-err" hidden role="alert"></p>
+        <p class="small">Ahaan sends it from ahaan@rheoai.co.in, with the reasons. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+      </form>
+      <p class="fc-sent" id="fc-sent" hidden tabindex="-1"></p>
     </div>
   </div></section>
   <section class="doc-sec"><h2>Your part, if you go ahead</h2><div class="doc-body"><ul>
@@ -152,6 +174,25 @@
   }
   f.addEventListener('change', show);
   show();
+  // "Email me this result" (funnel audit fix 1, 2026-12-10): sends the taps, never free text; RD-18 writes the result.
+  const MF = document.getElementById('fc-mail'), ME = document.getElementById('fc-email'), MB = document.getElementById('fc-send'), MR = document.getElementById('fc-err'), MS = document.getElementById('fc-sent');
+  const MAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/;
+  MF.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = ME.value.trim();
+    ME.classList.remove('bad'); MR.hidden = true;
+    if (!MAIL.test(em)) { ME.classList.add('bad'); MR.textContent = 'Please check the email address.'; MR.hidden = false; ME.focus(); return; }
+    const done = () => { MF.hidden = true; MS.textContent = 'Thank you. Ahaan reads your answers and sends your result to ' + em + ' from ahaan@rheoai.co.in.'; MS.hidden = false; MS.focus(); try { if (window.rheoTrack) window.rheoTrack('fit_check_email', {}); } catch (x) {} };
+    if (!window.__LIVE__) { done(); return; }
+    const src = window.rheoSource ? window.rheoSource() : {};
+    src.fit = String(window.__FIT__ || '').slice(0, 300); src.tool = 'fit-check';
+    if (document.getElementById('fc-nurture').checked) src.nurture = 'yes'; else delete src.nurture;
+    MB.disabled = true; MB.textContent = 'Sending...';
+    const fail = () => { MB.disabled = false; MB.textContent = 'Email me this result'; MR.textContent = "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in."; MR.hidden = false; };
+    fetch('/api/optin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, tool: 'fit-check', utm: src, company_url: document.getElementById('fc-cu').value }) })
+      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) done(); else fail(); }))
+      .catch(fail);
+  });
 }
 </script>
 <footer id="foot">
@@ -166,11 +207,15 @@
   <form id="form" novalidate>
     <p class="note" id="stepn">Step 1 of 3</p>
     <h2 id="dr-h">Get your free list of 10 companies.</h2>
+    <p class="fitcarry" id="fitcarry" hidden>Your five fit check answers come with this request, so you don't answer them again.</p>
     <fieldset data-step="0">
       <legend>Your business</legend>
       <label for="f-site">Company website<input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
-      <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers" required></textarea></label>
-      <label for="f-buy">Who buys it?<textarea id="f-buy" rows="3" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff" required></textarea></label>
+      <p class="note">That is all we need to start. We read your website for what you sell and who buys.</p>
+      <details class="opt"><summary>Add a line on what you sell and who buys <span class="note">Optional</span></summary>
+      <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers"></textarea></label>
+      <label for="f-buy">Who buys it?<textarea id="f-buy" rows="2" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff"></textarea></label>
+      </details>
     </fieldset>
     <fieldset data-step="1" hidden>
       <legend>Your market</legend>
@@ -206,7 +251,7 @@
 
 <script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "fitcheck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
 <script src="/site/funnel.9da0b95ef0.js"></script>
-<script src="/site/ui.ee331474fe.js"></script>
+<script src="/site/ui.5cad912253.js"></script>
 <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_r9ZqLOBNkpOvAutrXHJLKY"></script>
 <script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
 <script src="/site/track.05a81aace8.js"></script>
