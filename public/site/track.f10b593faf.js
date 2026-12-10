@@ -27,14 +27,17 @@
     if (!d.getElementById('rheo-consent-css')) {
       var s = d.createElement('style'); s.id = 'rheo-consent-css';
       s.textContent = '#rheo-consent{position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:min(520px,calc(100vw - 32px));background:#050E1D;color:#F4EDDF;box-shadow:inset 0 0 0 1px rgba(143,220,248,.32);padding:16px 18px;font:400 15px/1.5 Switzer,"Helvetica Neue",Arial,sans-serif}'
-        + '#rheo-consent p{margin:0 0 12px;color:#F4EDDF}#rheo-consent a{color:#8FDCF8}#rheo-consent .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}'
+        + '#rheo-consent p{margin:0 0 12px;color:#F4EDDF}#rheo-consent a{color:#8FDCF8}#rheo-consent .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;opacity:1;width:auto;padding:0;margin:0;box-shadow:none;background:none;font-size:inherit}#rheo-consent .row:hover{background:none}'
         + '#rheo-consent button{height:44px;padding:0 18px;font:500 15px/1 Switzer,"Helvetica Neue",Arial,sans-serif;cursor:pointer;border:0;border-radius:0}'
         + '#rheo-consent .yes{background:#F4EDDF;color:#0B2147}#rheo-consent .no{background:transparent;color:#F4EDDF;box-shadow:inset 0 0 0 1px rgba(143,220,248,.45)}'
-        + '#rheo-consent button:focus-visible{outline:2px solid #3FAEDE;outline-offset:2px}';
+        + '#rheo-consent button:focus-visible{outline:2px solid #3FAEDE;outline-offset:2px}#rheo-consent .s{display:none}'
+        /* phones: one slim strip at the bottom (funnel audit fix 2, 2026-12-10) */
+        + '@media (max-width:600px){#rheo-consent{left:0;right:0;bottom:0;max-width:none;padding:8px 84px 8px 12px;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.35}'
+        + '#rheo-consent p{flex:1 1 auto;min-width:0;margin:0}#rheo-consent .l{display:none}#rheo-consent .s{display:inline}#rheo-consent .row{flex:none;width:auto;flex-wrap:nowrap;gap:6px;margin:0;padding:0;border:0;box-shadow:none}#rheo-consent button{height:36px;padding:0 12px;font-size:13px;white-space:nowrap}}';
       d.head.appendChild(s);
     }
     el = d.createElement('div'); el.id = 'rheo-consent'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Visit counting');
-    el.innerHTML = '<p>May we count your visit? If you allow it, Google Analytics counts which pages are used, and Microsoft Clarity records how pages are scrolled and clicked. Nothing loads unless you allow it. <a href="/privacy">Privacy</a></p>'
+    el.innerHTML = '<p>May we count your visit? <span class="l">If you allow it, Google Analytics counts which pages are used, and Microsoft Clarity records how pages are scrolled and clicked. Nothing loads unless you allow it. </span><span class="s">Google Analytics and Microsoft Clarity load only if you allow. </span><a href="/privacy">Privacy</a></p>'
       + '<div class="row"><button type="button" class="yes">Allow</button><button type="button" class="no">No thanks</button></div>';
     el.querySelector('.yes').addEventListener('click', function () { save('yes'); close(); load(); });
     el.querySelector('.no').addEventListener('click', function () {
