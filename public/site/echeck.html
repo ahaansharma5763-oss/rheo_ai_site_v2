@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cold email safety check: is your domain’s email set up properly? | Rheo AI</title>
+<meta name="description" content="Type your domain and see, in plain words, whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, a few seconds, public records only.">
+<link rel="canonical" href="https://rheoai.co.in/tools/email-safety-check">
+<meta name="theme-color" content="#050E1D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Cold email safety check: is your domain’s email set up properly? | Rheo AI"><meta property="og:description" content="Type your domain and see, in plain words, whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, a few seconds, public records only."><meta property="og:url" content="https://rheoai.co.in/tools/email-safety-check"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cold email safety check: is your domain’s email set up properly? | Rheo AI"><meta name="twitter:description" content="Type your domain and see, in plain words, whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, a few seconds, public records only."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
+<link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/style.37910c0ad5.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Cold email safety check: is your domain’s email set up properly?", "item": "https://rheoai.co.in/tools/email-safety-check"}]}</script>
+</head><body class="plain">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="ring" aria-hidden="true"></div>
+<svg id="leaders" aria-hidden="true"></svg>
+<header id="nav">
+  <a class="logo" href="/"><img src="/site/logo96.png" alt=""><span>RHEO AI</span></a>
+  <nav aria-label="Main">
+    <a href="/outbound" data-page="outbound">Outreach</a>
+    <a href="/guarantee" data-page="guarantee">Guarantee</a>
+    <a href="/agents" data-page="agents">AI agents</a>
+    <a href="/about" data-page="about">About</a>
+    <a href="/call" data-page="call">Book a call</a>
+    <button class="btn btn-s" type="button" data-open>Get my free list</button>
+    <button class="m-btn" type="button" id="mbtn" aria-expanded="false" aria-controls="mlist">Menu</button>
+  </nav>
+</header>
+<div id="mlist" hidden>
+  <a href="/">Home</a>
+  <a href="/outbound">Outreach</a>
+  <a href="/guarantee">Guarantee</a>
+  <a href="/agents">AI agents</a>
+  <a href="/free-list">Free list</a>
+  <a href="/about">About</a>
+  <a href="/call">Book a call</a>
+</div>
+<aside id="rail" aria-label="Chapters"></aside>
+<main id="main" class="doc fc ec">
+  <style>
+    .ec .ec-form{display:flex;flex-wrap:wrap;gap:10px;max-width:40rem}
+    .ec .ec-form input,.ec .fc-mail-row input{flex:1 1 240px;min-height:48px;padding:11px 12px;background:rgba(5,14,29,.5);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font:400 1rem/1.3 var(--sans)}
+    .ec .ec-form input:focus,.ec .fc-mail-row input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--foam)}
+    .ec input.bad{box-shadow:inset 0 0 0 2px #D96A6A}
+    .ec .err{margin:8px 0 0;color:#D96A6A;font-size:.9375rem}
+    .ec .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 var(--gold);background:rgba(5,14,29,.62)}
+    .ec .out h2{font:400 italic clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--serif);color:var(--fg);margin:0 0 6px;letter-spacing:0}
+    .ec .ec-dom{color:var(--mist);margin:0 0 18px;font-size:.9375rem}
+    .ec .ec-rows{display:grid;gap:12px;margin:0 0 22px;padding:0;list-style:none}
+    .ec .ec-rows li{display:grid;grid-template-columns:5.2em 6.5em minmax(0,1fr);gap:12px;padding:0;align-items:baseline}
+    .ec .ec-rows li::before{display:none}
+    .ec .ec-rows b{font-weight:500;color:var(--fg)}
+    .ec .ec-rows .st{font-weight:500}
+    .ec .ec-rows .fix .st{color:#D96A6A}.ec .ec-rows .improve .st,.ec .ec-rows .unknown .st,.ec .ec-rows .note .st{color:var(--hi)}.ec .ec-rows .pass .st{color:var(--foam)}
+    @media (max-width:560px){.ec .ec-rows li{grid-template-columns:4.4em minmax(0,1fr)}.ec .ec-rows li span:last-child{grid-column:1/-1}}
+    .ec .fc-mail{margin-top:clamp(22px,3.4vh,30px);padding-top:clamp(18px,3vh,24px);box-shadow:inset 0 1px 0 var(--line);display:grid;gap:12px}
+    .ec .fc-mail-h{margin:0;color:var(--fg);font-weight:500}
+    .ec .fc-mail-row{display:flex;flex-wrap:wrap;gap:10px}
+    .ec .fc-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--fg2);font-size:.9375rem;line-height:1.4}
+    .ec .fc-tick input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--foam)}
+    .ec .fc-mail .small{margin:0;color:var(--mist);font-size:.875rem}
+    .ec .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .ec .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .ec .fc-sent{margin:clamp(22px,3.4vh,30px) 0 0;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg)}
+    .ec .cta-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:6px}
+  </style>
+  <header class="doc-head">
+    <p class="label">Cold email safety check</p>
+    <h1>Is your domain&rsquo;s email <em>set up properly?</em></h1>
+    <p class="lead">Type your domain. We read its public email records (SPF, DKIM, DMARC and MX) and tell you in plain words what passes and what to fix. It takes a few seconds.</p>
+    <p class="lead">A pass means the records are in order. It does not make cold email from your main domain a good idea.</p>
+    <p class="note">We read only public DNS records. Nothing is sent from your domain, and we keep nothing unless you ask for the fix list.</p>
+  </header>
+  <section class="doc-sec"><h2>Your domain</h2><div class="doc-body">
+    <form class="ec-form" id="ec" novalidate aria-label="Check a domain">
+      <label for="ec-d" class="vh">Your main company domain</label>
+      <input id="ec-d" name="domain" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required>
+      <button class="btn" type="submit" id="ec-go">Check my domain</button>
+    </form>
+    <p class="err" id="ec-err" hidden role="alert"></p>
+  </div></section>
+  <section class="doc-sec" aria-live="polite"><h2>Your answer</h2><div class="doc-body">
+    <p class="prog" id="ec-prog">Enter a domain to see the answer here.</p>
+    <div class="out" id="ec-out" hidden>
+      <h2 id="ec-h"></h2>
+      <p class="ec-dom" id="ec-dom"></p>
+      <ul class="ec-rows" id="ec-rows"></ul>
+      <p>When we run outreach for you, your main email is never used: we send from separate domains we set up and warm, so this check is about your own day-to-day email.</p>
+      <div class="cta-row"><button class="lnk" type="button" data-open>See 10 of your buyers first</button><a class="lnk" href="/outbound">How our outreach works</a></div>
+      <form class="fc-mail" id="ec-mail" novalidate aria-label="Email me the fix list">
+        <p class="fc-mail-h">Want the steps to fix each one?</p>
+        <div class="fc-mail-row"><label for="ec-email" class="vh">Work email</label><input id="ec-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@yourcompany.com" required><button class="btn" type="submit" id="ec-send">Email me the fix list</button></div>
+        <label class="fc-tick" for="ec-nurture"><input type="checkbox" id="ec-nurture" value="yes"><span>Also send me one dated fact a month that touches my buyers. <span class="note">Optional. Unsubscribe any time.</span></span></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="ec-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="ec-merr" hidden role="alert"></p>
+        <p class="small">Ahaan sends it from ahaan@rheoai.co.in after a person has also checked your domain against the main blocklists. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+      </form>
+      <p class="fc-sent" id="ec-sent" hidden tabindex="-1"></p>
+    </div>
+  </div></section>
+  <section class="doc-sec"><h2>What each record does</h2><div class="doc-body"><ul>
+    <li><b>SPF</b> lists the servers allowed to send email for your domain.</li>
+    <li><b>DKIM</b> signs each email, so a receiving server can tell it was not changed on the way.</li>
+    <li><b>DMARC</b> tells receiving servers what to do with email that fails those checks, and sends you reports.</li>
+    <li><b>MX</b> says where your domain receives email, including replies.</li>
+  </ul><p>We look for DKIM under the names many email providers use. If yours uses another name, we may not find it: your provider can confirm it.</p></div></section>
+</main>
+<script>
+{
+  const F = document.getElementById('ec'), D = document.getElementById('ec-d'), GO = document.getElementById('ec-go'), ERR = document.getElementById('ec-err');
+  const OUT = document.getElementById('ec-out'), PROG = document.getElementById('ec-prog'), H = document.getElementById('ec-h'), DOM = document.getElementById('ec-dom'), ROWS = document.getElementById('ec-rows');
+  const LBL = { pass: 'Passes', improve: 'Tighten', fix: 'Fix', unknown: 'Not read', note: 'Check' };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let last = null, sent = false;
+  F.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = D.value.trim(); D.classList.remove('bad'); ERR.hidden = true;
+    if (!/^([a-z]+:\/\/)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}([/:?#].*)?$/i.test(v) && !/@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(v)) { D.classList.add('bad'); ERR.textContent = 'Please enter a domain, like yourcompany.com.'; ERR.hidden = false; D.focus(); return; }
+    GO.disabled = true; GO.textContent = 'Checking...';
+    const done = () => { GO.disabled = false; GO.textContent = 'Check my domain'; };
+    fetch('/api/email-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain: v }) })
+      .then(r => r.json().catch(() => ({})).then(j => {
+        done();
+        if (!r.ok || !j.ok) { ERR.textContent = j.message || "That didn't work. Please try again."; ERR.hidden = false; return; }
+        last = j; H.textContent = j.heading; DOM.textContent = 'Checked ' + j.domain + ' just now, from its public DNS records.';
+        const order = { fix: 0, unknown: 1, improve: 2, note: 2, pass: 3 };
+        ROWS.innerHTML = j.checks.slice().sort((a, b) => order[a.status] - order[b.status]).map(c => '<li class="' + esc(c.status) + '"><b>' + esc(c.label) + '</b><span class="st">' + esc(LBL[c.status] || c.status) + '</span><span>' + esc(c.line) + '</span></li>').join('');
+        PROG.hidden = true; OUT.hidden = false;
+        window.__TOOL__ = 'email-check';
+        document.getElementById('ec-mail').hidden = false; document.getElementById('ec-sent').hidden = true;
+        if (!sent) { sent = true; try { if (window.rheoTrack) window.rheoTrack('email_check_complete', { level: j.level }); } catch (x) {} }
+      }))
+      .catch(() => { done(); ERR.textContent = "That didn't work. Please try again."; ERR.hidden = false; });
+  });
+  // "Email me the fix list": sends the domain and the short result codes, never page text; RD-18 writes the steps.
+  const MF = document.getElementById('ec-mail'), ME = document.getElementById('ec-email'), MB = document.getElementById('ec-send'), MR = document.getElementById('ec-merr'), MS = document.getElementById('ec-sent');
+  const MAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/;
+  MF.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = ME.value.trim(); ME.classList.remove('bad'); MR.hidden = true;
+    if (!MAIL.test(em)) { ME.classList.add('bad'); MR.textContent = 'Please check the email address.'; MR.hidden = false; ME.focus(); return; }
+    if (!last) return;
+    const ok = () => { MF.hidden = true; MS.textContent = 'Thank you. Ahaan checks the blocklists and sends the fix list for ' + last.domain + ' to ' + em + ' from ahaan@rheoai.co.in.'; MS.hidden = false; MS.focus(); try { if (window.rheoTrack) window.rheoTrack('email_check_email', { level: last.level }); } catch (x) {} };
+    if (!window.__LIVE__) { ok(); return; }
+    const src = window.rheoSource ? window.rheoSource() : {};
+    src.tool = 'email-check'; src.check = ('domain=' + last.domain + '; ' + last.code).slice(0, 300);
+    if (document.getElementById('ec-nurture').checked) src.nurture = 'yes'; else delete src.nurture;
+    MB.disabled = true; MB.textContent = 'Sending...';
+    const fail = () => { MB.disabled = false; MB.textContent = 'Email me the fix list'; MR.textContent = "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in."; MR.hidden = false; };
+    fetch('/api/optin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, tool: 'email-check', utm: src, company_url: document.getElementById('ec-cu').value }) })
+      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) ok(); else fail(); }))
+      .catch(fail);
+  });
+}
+</script>
+<footer id="foot">
+  <div class="f-a"><p class="tag"><em>Answers in seconds. Forgets nothing.</em></p><p><a href="mailto:ahaan@rheoai.co.in">ahaan@rheoai.co.in</a></p><p>Rheo AI, Pune, India. We answer requests Monday to Friday, 8:00 to 18:00 (UTC+4).</p></div>
+  <nav class="f-b" aria-label="Footer"><a href="/outbound">Outreach</a><a href="/guarantee">Guarantee</a><a href="/agents">AI agents</a><a href="/free-list">Free list</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
+  
+</footer>
+<div id="scrim" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h" hidden>
+  <button type="button" class="dr-x" id="drx" aria-label="Close">Close</button>
+  <div class="ten" id="ten" aria-hidden="true"></div>
+  <form id="form" novalidate>
+    <p class="note" id="stepn">Step 1 of 3</p>
+    <h2 id="dr-h">Get your free list of 10 companies.</h2>
+    <p class="fitcarry" id="fitcarry" hidden>Your five fit check answers come with this request, so you don't answer them again.</p>
+    <fieldset data-step="0">
+      <legend>Your business</legend>
+      <label for="f-site">Company website<input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
+      <p class="note">That is all we need to start. We read your website for what you sell and who buys.</p>
+      <details class="opt"><summary>Add a line on what you sell and who buys <span class="note">Optional</span></summary>
+      <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers"></textarea></label>
+      <label for="f-buy">Who buys it?<textarea id="f-buy" rows="2" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff"></textarea></label>
+      </details>
+    </fieldset>
+    <fieldset data-step="1" hidden>
+      <legend>Your market</legend>
+      <p class="q">Where are the buyers you want? <span class="note">Choose all that apply</span></p>
+      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="North America"><span>North America</span></label><label><input type="checkbox" value="Australia and New Zealand"><span>Australia and New Zealand</span></label><label><input type="checkbox" value="Rest of Asia"><span>Rest of Asia</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div>
+      <p class="q">A typical first-year deal <span class="note">Choose one</span></p>
+      <label for="f-cur" class="cur">Currency <select id="f-cur" aria-label="Currency" style="margin-left:8px;padding:6px 8px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option>USD</option><option>AED</option><option value="INR">INR (Rs)</option><option>GBP</option><option>EUR</option></select></label>
+      <div class="chips" id="c-deal"><label><input type="radio" name="deal" data-band="0" value="Under USD 3,000"><span>Under USD 3,000</span></label><label><input type="radio" name="deal" data-band="1" value="USD 3,000 to 14,000"><span>USD 3,000 to 14,000</span></label><label><input type="radio" name="deal" data-band="2" value="USD 14,000 to 55,000"><span>USD 14,000 to 55,000</span></label><label><input type="radio" name="deal" data-band="3" value="Over USD 55,000"><span>Over USD 55,000</span></label></div>
+      <p class="fitnote" id="fitnote" hidden>This list is built for deals of about USD 14,000 or more, in any currency. You can still ask. If we can't build a good list, we tell you in our reply.</p>
+    </fieldset>
+    <fieldset data-step="2" hidden>
+      <legend>Where we send it</legend>
+      <label for="f-name">Full name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+      <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-tel">Phone, with country code <span class="note">Optional</span><input id="f-tel" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 123 4567"></label>
+      <label for="f-heard">Where did you hear about us? <span class="note">Optional</span><select id="f-heard" name="heard" style="display:block;width:100%;margin-top:6px;padding:11px 12px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option value="">Choose one</option><option>LinkedIn</option><option>Google or another search engine</option><option>ChatGPT, Perplexity or another AI</option><option>Instagram</option><option>A colleague, partner or friend</option><option>An email from us</option><option>Somewhere else</option></select></label>
+      <label for="f-nurture" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" id="f-nurture" name="nurture" value="yes" style="margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)"><span>Also send me 4 short notes on using the list, within three weeks, then one dated fact a month. <span class="note">Optional. Unsubscribe any time.</span></span></label>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="f-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="err" id="err" hidden role="alert">Please fill in the highlighted fields.</p>
+    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Next: your market</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
+    <p class="promise">Free. Checked by a person. In your inbox within two working days. Yours to keep.</p>
+    <p class="small">No card, no contract. We don't sell your details. Your request is read by Ahaan Sharma, our founder. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+  </form>
+  <div id="done" hidden tabindex="-1">
+    <p class="note">Request received</p>
+    <h2>We have your request.</h2>
+    <p class="body" id="doneh"></p>
+    <ol class="next3"><li><b>Now.</b> We read your request and reply with the date your list arrives. If we can't build a good list for your market, we say so in that reply.</li><li><b>Within two working days.</b> Your list arrives, and we offer a 45-minute call to go through it.</li><li><b>Then you decide.</b> Yes, we start. No, the list is still yours.</li></ol>
+    <p class="small">Want to talk sooner? <a class="lnk" href="/call">Book a call</a></p>
+  </div>
+
+</aside>
+
+<script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "echeck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
+<script src="/site/funnel.9da0b95ef0.js"></script>
+<script src="/site/ui.1084145074.js"></script>
+<script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_r9ZqLOBNkpOvAutrXHJLKY"></script>
+<script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
+<script src="/site/track.f10b593faf.js"></script>
+</body></html>

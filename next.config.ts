@@ -18,6 +18,7 @@ const PAGES: Record<string, string> = {
   "/compare/ai-sdr-vs-managed-outbound": "cmp-aisdr",
   "/tools/fit-check": "fitcheck", // funnel, 2026-12-08
   "/tools/2027-buying-dates": "dates", // funnel magnet 2, 2026-12-08
+  "/tools/email-safety-check": "echeck", // funnel magnet 3, 2026-12-10
 };
 
 const nextConfig: NextConfig = {
