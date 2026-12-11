@@ -34,7 +34,7 @@
     if (innerWidth >= 900 || /^\/(free-list|call)\/?$/.test(location.pathname)) return;
     const src = document.querySelector('a.nav-book'); if (!src) return;
     const bar = document.createElement('div'); bar.id = 'bookbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Book a call');
-    bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a><button class="lnk" type="button" data-open>Free list</button>';
+    bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a>' + (/^\/tools\/outbound-plan\/?$/.test(location.pathname) ? '<button class="lnk" type="button" data-open>Free list</button>' : '<a class="lnk" href="/tools/outbound-plan">Free plan</a>');
     document.body.appendChild(bar);
     const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk') || document.getElementById('op');
     const inView = new Set();
