@@ -16,11 +16,12 @@ export const dynamic = 'force-dynamic'
 const TIMEOUT_MS = 12_000
 // fit-check: "Email me this result" under the fit check answer (funnel audit fix 1, 2026-12-10)
 // email-check: "Email me the fix list" on the cold email safety check (funnel audit fix 4, 2026-12-10)
-const TOOLS = ['2027-buying-dates', 'agent-check', 'fit-check', 'email-check'] as const
+// outbound-plan: the outbound plan calculator (2026-12-11), gated on name, email and website
+const TOOLS = ['2027-buying-dates', 'agent-check', 'fit-check', 'email-check', 'outbound-plan'] as const
 const EMAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/
 const SOURCE_KEYS: Record<string, number> = {
   utm_source: 120, utm_medium: 120, utm_campaign: 120, utm_content: 120, utm_term: 120,
-  ref: 120, landing: 120, page: 120, tool: 40, heard: 60, fit: 300, nurture: 3, check: 300,
+  ref: 120, landing: 120, page: 120, tool: 40, heard: 60, fit: 300, nurture: 3, check: 300, plan: 300, name: 100, site: 120,
 }
 
 function clean(v: unknown): string {

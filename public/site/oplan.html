@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Outbound plan: what it takes to book 10 sales meetings a month | Rheo AI</title>
+<meta name="description" content="Set a meetings target and see how many people to reach, the inboxes and domains to send from safely, the set-up timeline, whether your market is big enough, and how your own domain looks today. Free.">
+<link rel="canonical" href="https://rheoai.co.in/tools/outbound-plan">
+<meta name="theme-color" content="#050E1D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Outbound plan: what it takes to book 10 sales meetings a month | Rheo AI"><meta property="og:description" content="Set a meetings target and see how many people to reach, the inboxes and domains to send from safely, the set-up timeline, whether your market is big enough, and how your own domain looks today. Free."><meta property="og:url" content="https://rheoai.co.in/tools/outbound-plan"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Outbound plan: what it takes to book 10 sales meetings a month | Rheo AI"><meta name="twitter:description" content="Set a meetings target and see how many people to reach, the inboxes and domains to send from safely, the set-up timeline, whether your market is big enough, and how your own domain looks today. Free."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
+<link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/style.a144b34b40.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Outbound plan: what it takes to book 10 sales meetings a month", "item": "https://rheoai.co.in/tools/outbound-plan"}]}</script>
+</head><body class="plain">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="ring" aria-hidden="true"></div>
+<svg id="leaders" aria-hidden="true"></svg>
+<header id="nav">
+  <a class="logo" href="/"><img src="/site/logo96.png" alt=""><span>RHEO AI</span></a>
+  <nav aria-label="Main">
+    <a href="/outbound" data-page="outbound">Outreach</a>
+    <a href="/guarantee" data-page="guarantee">Guarantee</a>
+    <a href="/agents" data-page="agents">AI agents</a>
+    <a href="/about" data-page="about">About</a>
+    <a href="/free-list" data-page="list">Free list</a>
+    <a class="btn btn-s nav-book" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a>
+    <button class="m-btn" type="button" id="mbtn" aria-expanded="false" aria-controls="mlist">Menu</button>
+  </nav>
+</header>
+<div id="mlist" hidden>
+  <a class="m-book" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a>
+  <a href="/">Home</a>
+  <a href="/outbound">Outreach</a>
+  <a href="/guarantee">Guarantee</a>
+  <a href="/agents">AI agents</a>
+  <a href="/free-list">Free list</a>
+  <a href="/about">About</a>
+  <span class="m-h">Free tools</span>
+  <a href="/tools/outbound-plan">Outbound plan</a>
+  <a href="/tools/fit-check">Guarantee fit check</a>
+  <a href="/tools/email-safety-check">Cold email safety check</a>
+  <a href="/tools/2027-buying-dates">2027 buying dates</a>
+</div>
+<aside id="rail" aria-label="Chapters"></aside>
+<main id="main" class="doc fc op">
+  <style>
+    .op .opts{display:flex;flex-wrap:wrap;gap:8px}
+    .op .opts label{display:block;cursor:pointer}
+    .op .opts input{position:absolute;opacity:0;width:1px;height:1px}
+    .op .opts span{display:block;min-height:44px;padding:11px 16px;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font-size:.9375rem;line-height:1.35}
+    .op .opts input:checked+span{background:var(--foam);color:var(--navy);box-shadow:none}
+    .op .opts input:focus-visible+span{outline:2px solid var(--crest);outline-offset:2px}
+    .op .q{margin:22px 0 10px;color:var(--fg);font-weight:500}.op .q .note{font-weight:400;margin-left:6px}
+    .op .rng{display:flex;align-items:center;gap:16px;max-width:34rem}
+    .op .rng input{flex:1;accent-color:var(--foam);height:44px}
+    .op .rng output{min-width:3ch;font:400 2rem/1 var(--serif);color:var(--fg)}
+    .op .fields{display:grid;gap:12px;max-width:34rem;margin-top:8px}
+    .op .fields label{display:grid;gap:6px;color:var(--fg);font-weight:500;font-size:.9375rem}
+    .op .fields input{min-height:48px;padding:11px 12px;background:rgba(5,14,29,.5);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font:400 1rem/1.3 var(--sans)}
+    .op .fields input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--foam)}
+    .op input.bad,.op .opts.bad{box-shadow:inset 0 0 0 2px #D96A6A}
+    .op .tick{display:flex;gap:10px;align-items:flex-start;color:var(--fg2);font-size:.9375rem;line-height:1.4;cursor:pointer;margin-top:14px}
+    .op .tick input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--foam)}
+    .op .go{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+    .op .err{margin:10px 0 0;color:#D96A6A;font-size:.9375rem}
+    .op .small{color:var(--mist);font-size:.875rem;margin:10px 0 0}
+    .op .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .op .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 var(--gold);background:rgba(5,14,29,.62);scroll-margin-top:84px}
+    .op .out h2{font:400 italic clamp(1.6rem,3vw,2.2rem)/1.15 var(--serif);color:var(--fg);margin:0 0 8px;letter-spacing:0}
+    .op .out h3{margin:26px 0 10px;font-size:1rem;color:var(--fg);font-weight:500}
+    .op .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
+    @media (min-width:760px){.op .nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .op .nums div{background:rgba(5,14,29,.9);padding:14px}
+    .op .nums b{display:block;font:400 clamp(1.4rem,2.6vw,1.9rem)/1.1 var(--serif);color:var(--fg);white-space:nowrap}
+    .op .nums span{color:var(--fg2);font-size:.875rem}
+    .op .steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .op .steps li{padding:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}.op .steps li::before{display:none}
+    .op .steps b{color:var(--hi);font-weight:500}
+    .op .ramp{display:flex;gap:8px;align-items:flex-end;height:90px;margin-top:10px}
+    .op .ramp div{flex:1;background:var(--foam);opacity:.85;position:relative;min-height:6px}
+    .op .ramp span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.8rem;color:var(--fg2)}
+    .op .ramp-l{display:flex;gap:8px}.op .ramp-l span{flex:1;text-align:center;font-size:.8rem;color:var(--mist)}
+    .op .dom li{display:grid;grid-template-columns:5em 6.5em minmax(0,1fr);gap:10px;padding:0}.op .dom li::before{display:none}
+    .op .dom ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+    .op .dom .fix{color:#D96A6A}.op .dom .improve,.op .dom .unknown,.op .dom .note{color:var(--hi)}.op .dom .pass{color:var(--foam)}
+    @media (max-width:560px){.op .dom li{grid-template-columns:4.4em minmax(0,1fr)}.op .dom li span:last-child{grid-column:1/-1}.op .steps li{grid-template-columns:minmax(0,1fr)}}
+    .op .mk{padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg2)}
+    .op .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  </style>
+  <header class="doc-head">
+    <p class="label">Outbound plan</p>
+    <h1>What it takes to book <em>10 qualified sales meetings a month.</em></h1>
+    <p class="lead">Set your target. We work out how many people you need to reach, how many inboxes and domains it takes to send safely, how long the set-up takes, and whether your market is big enough. On screen now, and a copy by email.</p>
+  </header>
+  <section class="doc-sec"><h2>Your target</h2><div class="doc-body">
+    <form id="op" novalidate aria-label="Your outbound plan">
+      <p class="q" id="op-mq">Meetings a month you want</p>
+      <div class="rng"><input type="range" id="op-m" min="2" max="40" step="1" value="10" aria-labelledby="op-mq"><output id="op-mo" for="op-m">10</output></div>
+      <p class="q" id="op-pq">People you would write to at each company</p>
+      <div class="opts" role="radiogroup" aria-labelledby="op-pq"><label><input type="radio" name="people" value="1"><span>1</span></label><label><input type="radio" name="people" value="2" checked><span>2</span></label><label><input type="radio" name="people" value="3"><span>3</span></label></div>
+      <p class="q" id="op-rq">Meetings for each 1,000 people contacted</p>
+      <div class="opts" role="radiogroup" aria-labelledby="op-rq"><label><input type="radio" name="rate" value="1" checked><span>1 qualified: the rate our guarantee is sized on (10 meetings from 10,000 people)</span></label><label><input type="radio" name="rate" value="6"><span>About 6 booked: our own campaigns to 7 December 2026 (14 booked from 2,349 people, selling our own offer). Fewer are held.</span></label></div>
+      <p class="q" id="op-kq">Where are your buyers? <span class="note">Optional</span></p>
+      <div class="opts" id="op-mk" role="group" aria-labelledby="op-kq"><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="North America"><span>North America</span></label></div>
+      <p class="q">Where we send your plan</p>
+      <div class="fields">
+        <label for="op-name">Full name<input id="op-name" type="text" autocomplete="name" required></label>
+        <label for="op-mail">Work email<input id="op-mail" type="email" autocomplete="email" spellcheck="false" required></label>
+        <label for="op-site">Company website<input id="op-site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
+      </div>
+      <label class="tick" for="op-nurture"><input type="checkbox" id="op-nurture" value="yes"><span>Also send me one dated fact a month that touches my buyers. <span class="note">Optional. Unsubscribe any time.</span></span></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="op-cu" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="go"><button class="btn" type="submit" id="op-go">Show my outbound plan</button></div>
+      <p class="err" id="op-err" hidden role="alert"></p>
+      <p class="small">Free. We email you a copy from ahaan@rheoai.co.in, and check your company domain's public email (DNS) records as part of the plan. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+    </form>
+  </div></section>
+  <section class="doc-sec" aria-live="polite"><h2>Your plan</h2><div class="doc-body">
+    <p class="prog" id="op-prog">Your plan shows here once you press the button.</p>
+    <div class="out" id="op-out" hidden tabindex="-1">
+      <h2 id="op-h"></h2>
+      <p id="op-sub"></p>
+      <h3>What it takes each month</h3>
+      <div class="nums" id="op-nums"></div>
+      <h3>How long the set-up takes</h3>
+      <ul class="steps" id="op-steps"></ul>
+      <div class="ramp" id="op-ramp" aria-hidden="true"></div><div class="ramp-l"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+      <h3>Is your market big enough?</h3>
+      <p class="mk" id="op-mkt"></p>
+      <div class="dom"><h3 id="op-dh">Your company domain today</h3><ul id="op-dom"><li><span>Checking...</span></li></ul><p class="small">Never send cold email from this domain. The plan above uses separate domains, so cold sending never touches your main email.</p></div>
+      <h3>Or we run all of it for you</h3>
+      <p>We set up and warm domains registered to your company, find the people, write and send the emails, answer every reply and book the meetings, with first emails by day 21. From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month&#39;s fee back for each one we miss. Whatever target you set above, the guarantee is 10 a month.</p>
+      <div class="go"><a class="btn" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings <i>&rarr;</i></a><button class="lnk" type="button" data-open>Get your free list</button></div>
+      <p class="small">These figures are planning estimates from our sending rules and our own campaigns. The only commitment we make is the guarantee above, on its terms. Change the target above and the plan updates.</p>
+    </div>
+  </div></section>
+</main>
+<script>
+// Outbound plan maths (lead magnet "Your outbound plan", funnel session, 2026-12-11). ONE copy, used twice:
+// the site page (deep/build.py inlines it into pages/oplan.html) and RD-18 (build_desk LIBS 'OPLAN'), so the page
+// and the emailed plan can never disagree. Our own planning numbers, with sources:
+//   30 cold emails a day per warmed inbox, 30% spare inboxes, 3 inboxes a domain
+//     (raw/funnel-guarantee-2026-12-03/01c-scale-own-sending-2026-12-07.md, Tally Man 7 Dec)
+//   3 emails at most to each person (our three-touch rule)
+//   meetings per 1,000 people contacted: 1 qualified is what the guarantee is sized on (10 meetings from 10,000
+//     decision makers a month, /guarantee); about 6 booked is our own campaigns to 7 Dec 2026 (14 booked from 2,349
+//     people, selling our own offer: raw/cfo-operator/reports/scale-own-sending-2026-12-07.txt); fewer are held
+//   first emails about day 29 on new self-warmed domains (01c above; warm-up takes two to four weeks). Day 21 is our
+//     launch promise for the managed service only (/guarantee-terms), not for a plan someone runs themselves
+//   the ramp (a quarter, half, three quarters, then full over four weeks of sending) is our own rule
+//   6 months of contacts without repeating anyone sets the market size needed (the guarantee's 60,000 basis)
+function oplan(input) {
+  const num = (v, lo, hi, d) => { const n = Number(v); return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+  const meetings = Math.round(num(input.meetings, 2, 40, 10));
+  const rate = num(input.rate, 1, 10, 1);
+  const people = Math.round(num(input.people, 1, 3, 2));
+  const DAYS = 21.7, PER_INBOX = 30, SPARE = 0.3, PER_DOMAIN = 3, TOUCHES = 3;
+  const contacts = Math.ceil(meetings * 1000 / rate / 100) * 100;
+  const companies = Math.ceil(contacts / people);
+  const emails = contacts * TOUCHES;
+  const perDay = Math.ceil(emails / DAYS);
+  const sending = Math.ceil(perDay / PER_INBOX);
+  const inboxes = Math.ceil(sending * (1 + SPARE));
+  const domains = Math.ceil(inboxes / PER_DOMAIN);
+  const market = contacts * 6;
+  const ramp = [0.25, 0.5, 0.75, 1].map((f, i) => ({ week: i + 1, perDay: Math.round(perDay * f) }));
+  return { meetings, rate, people, contacts, companies, emails, perDay, sending, inboxes, domains, market, ramp,
+    firstEmailsDay: 29, fullVolumeWeek: 4, guaranteeMarket: 60000 };
+}
+function oplanCode(p, extra) {
+  return ('meetings=' + p.meetings + '; rate=' + p.rate + '; people=' + p.people + (extra || '')).slice(0, 300);
+}
+function oplanParse(code) {
+  const a = {}; String(code || '').split(';').forEach(x => { const m = x.trim().match(/^([a-z]+)=([A-Za-z0-9 .,|-]+)$/); if (m) a[m[1]] = m[2].trim(); });
+  return a;
+}
+
+{
+  const $ = id => document.getElementById(id), F = $('op'), M = $('op-m'), MO = $('op-mo'), ERR = $('op-err'), OUT = $('op-out'), GO = $('op-go');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fmt = n => Number(n).toLocaleString('en-GB');
+  const val = name => (F.querySelector('input[name=' + name + ']:checked') || {}).value;
+  const input = () => ({ meetings: M.value, rate: val('rate'), people: val('people') });
+  let unlocked = false, domDone = '';
+  function render() {
+    const p = oplan(input());
+    $('op-h').textContent = 'Your plan for ' + p.meetings + ' meetings a month.';
+    $('op-sub').textContent = 'At ' + p.rate + (p.rate === 1 ? ' qualified meeting' : ' booked meetings') + ' for each 1,000 people contacted, writing to ' + p.people + (p.people === 1 ? ' person' : ' people') + ' at each company, three emails each at most.';
+    $('op-nums').innerHTML = [[fmt(p.contacts), 'people to reach a month'], [fmt(p.companies), 'companies a month'], [fmt(p.perDay), 'emails a working day'], [fmt(p.inboxes), 'inboxes, with 30% spare'], [fmt(p.domains), 'separate domains'], [fmt(p.emails), 'emails a month'], ['About ' + p.firstEmailsDay, 'days to the first emails'], [fmt(p.market), 'decision makers in your market, for six months']].map(x => '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('');
+    $('op-steps').innerHTML = [['In the first days', 'Buy ' + p.domains + ' domains that look like yours, set up ' + p.inboxes + ' inboxes, and add the SPF, DKIM, DMARC and MX records to each.'], ['Weeks 1 to 4', 'Warm up every inbox, so mail providers learn to trust it. Build and verify the list of ' + fmt(p.contacts) + ' people in the meantime.'], ['By about day ' + p.firstEmailsDay, 'The first emails go out at about a quarter of full volume.'], ['Fourth week of sending', 'Full volume: about ' + fmt(p.perDay) + ' emails a working day, at most 30 an inbox. Our ramp: a quarter, half, three quarters, then full.']].map(s => '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>').join('');
+    const mx = Math.max(...p.ramp.map(r => r.perDay));
+    $('op-ramp').innerHTML = p.ramp.map(r => '<div style="height:' + Math.round(r.perDay / mx * 100) + '%"><span>' + fmt(r.perDay) + '</span></div>').join('');
+    $('op-mkt').textContent = 'To reach ' + fmt(p.contacts) + ' new people a month for six months without writing to anyone twice, your market needs about ' + fmt(p.market) + ' decision makers in the roles you sell to.' + (p.market >= p.guaranteeMarket ? ' That is at or above the ' + fmt(p.guaranteeMarket) + ' our guarantee needs.' : ' Our guarantee needs at least ' + fmt(p.guaranteeMarket) + '.') + ' If yours is smaller, aim for fewer meetings or widen the market. The fit check tells you more.';
+  }
+  M.addEventListener('input', () => { MO.textContent = M.value; if (unlocked) render(); });
+  F.addEventListener('change', () => { if (unlocked) render(); });
+  function domain(site) {
+    if (domDone === site) return; domDone = site;
+    const LBL = { pass: 'Passes', improve: 'Tighten', fix: 'Fix', unknown: 'Not read', note: 'Check' };
+    fetch('/api/email-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain: site }) })
+      .then(r => r.json()).then(j => {
+        if (!j.ok) { $('op-dom').innerHTML = '<li><span>We could not read ' + esc(site) + ' just now.</span></li>'; return; }
+        $('op-dh').textContent = 'Your company domain today: ' + j.domain;
+        $('op-dom').innerHTML = j.checks.map(c => '<li class="' + esc(c.status) + '"><b>' + esc(c.label) + '</b><span class="' + esc(c.status) + '">' + esc(LBL[c.status] || c.status) + '</span><span>' + esc(c.line) + '</span></li>').join('');
+      }).catch(() => { $('op-dom').innerHTML = '<li><span>We could not read ' + esc(site) + ' just now.</span></li>'; });
+  }
+  const MAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/, SITE = /^(https?:\/\/)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
+  F.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('op-name').value.trim(), em = $('op-mail').value.trim(), site = $('op-site').value.trim();
+    [$('op-name'), $('op-mail'), $('op-site')].forEach(x => x.classList.remove('bad')); ERR.hidden = true;
+    const bad = []; if (!name) bad.push($('op-name')); if (!MAIL.test(em)) bad.push($('op-mail')); if (!SITE.test(site)) bad.push($('op-site'));
+    if (bad.length) { bad.forEach(x => x.classList.add('bad')); ERR.textContent = 'Please fill in your name, work email and company website.'; ERR.hidden = false; bad[0].focus(); return; }
+    const p = oplan(input()), dom = site.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0];
+    const show = () => { unlocked = true; render(); domain(dom); $('op-prog').hidden = true; OUT.hidden = false; GO.textContent = 'Email me this plan again'; GO.disabled = false; try { OUT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} try { if (window.rheoTrack) window.rheoTrack('outbound_plan', { meetings: p.meetings }); } catch (x) {} };
+    if (!window.__LIVE__) { show(); return; }
+    const src = window.rheoSource ? window.rheoSource() : {};
+    src.tool = 'outbound-plan'; src.plan = oplanCode(p, '; domain=' + dom); src.name = name.slice(0, 100); src.site = dom.slice(0, 120);
+    const mk = [...document.querySelectorAll('#op-mk input:checked')].map(x => x.value); if (mk.length) src.plan = (src.plan + '; markets=' + mk.join('|')).slice(0, 300);
+    if ($('op-nurture').checked) src.nurture = 'yes'; else delete src.nurture;
+    GO.disabled = true; GO.textContent = 'Working out your plan...';
+    fetch('/api/optin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, tool: 'outbound-plan', utm: src, company_url: $('op-cu').value }) })
+      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) show(); else { GO.disabled = false; GO.textContent = 'Show my outbound plan'; ERR.textContent = "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in."; ERR.hidden = false; } }))
+      .catch(() => { GO.disabled = false; GO.textContent = 'Show my outbound plan'; ERR.textContent = "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in."; ERR.hidden = false; });
+  });
+}
+</script>
+<footer id="foot">
+  <div class="f-a"><p class="tag"><em>Answers in seconds. Forgets nothing.</em></p><p><a href="mailto:ahaan@rheoai.co.in">ahaan@rheoai.co.in</a></p><p>Rheo AI, Pune, India. We answer requests Monday to Friday, 8:00 to 18:00 (UTC+4).</p></div>
+  <nav class="f-b" aria-label="Footer"><a href="/outbound">Outreach</a><a href="/guarantee">Guarantee</a><a href="/agents">AI agents</a><a href="/free-list">Free list</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
+  
+</footer>
+<div id="scrim" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h" hidden>
+  <button type="button" class="dr-x" id="drx" aria-label="Close">Close</button>
+  <div class="ten" id="ten" aria-hidden="true"></div>
+  <form id="form" novalidate>
+    <p class="note" id="stepn" hidden></p>
+    <h2 id="dr-h">Get your free list of 10 companies.</h2>
+    <p class="fitcarry" id="fitcarry" hidden>Your five fit check answers come with this request, so you don't answer them again.</p>
+    <fieldset data-step="0">
+      <legend class="vh">Your request</legend>
+      <label for="f-site">Company website<input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
+      <p class="note">That is all we need to start. We read your website for what you sell and who buys.</p>
+      <details class="opt"><summary>Add a line on what you sell and who buys <span class="note">Optional</span></summary>
+      <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers"></textarea></label>
+      <label for="f-buy">Who buys it?<textarea id="f-buy" rows="2" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff"></textarea></label>
+      </details>
+      <p class="q">Where are the buyers you want? <span class="note">Choose all that apply</span></p>
+      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="North America"><span>North America</span></label><details class="more-mkt"><summary>More markets</summary><div class="chips"><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="Australia and New Zealand"><span>Australia and New Zealand</span></label><label><input type="checkbox" value="Rest of Asia"><span>Rest of Asia</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div></details></div>
+      <p class="q">A typical first-year deal <span class="note">Choose one</span></p>
+      <label for="f-cur" class="cur">Currency <select id="f-cur" aria-label="Currency" style="margin-left:8px;padding:6px 8px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option>USD</option><option>AED</option><option value="INR">INR (Rs)</option><option>GBP</option><option>EUR</option></select></label>
+      <div class="chips" id="c-deal"><label><input type="radio" name="deal" data-band="0" value="Under USD 3,000"><span>Under USD 3,000</span></label><label><input type="radio" name="deal" data-band="1" value="USD 3,000 to 14,000"><span>USD 3,000 to 14,000</span></label><label><input type="radio" name="deal" data-band="2" value="USD 14,000 to 55,000"><span>USD 14,000 to 55,000</span></label><label><input type="radio" name="deal" data-band="3" value="Over USD 55,000"><span>Over USD 55,000</span></label></div>
+      <p class="fitnote" id="fitnote" hidden>This list is built for deals of about USD 14,000 or more, in any currency. You can still ask. If we can't build a good list, we tell you in our reply.</p>
+      <label for="f-name">Full name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+      <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-heard">Where did you hear about us? <span class="note">Optional</span><select id="f-heard" name="heard" style="display:block;width:100%;margin-top:6px;padding:11px 12px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option value="">Choose one</option><option>LinkedIn</option><option>Google or another search engine</option><option>ChatGPT, Perplexity or another AI</option><option>Instagram</option><option>A colleague, partner or friend</option><option>An email from us</option><option>Somewhere else</option></select></label>
+      <label for="f-nurture" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" id="f-nurture" name="nurture" value="yes" style="margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)"><span>Also send me 4 short notes on using the list, within three weeks, then one dated fact a month. <span class="note">Optional. Unsubscribe any time.</span></span></label>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="f-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="err" id="err" hidden role="alert">Please fill in the highlighted fields.</p>
+    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Send me my list of up to 10 companies</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
+    <p class="promise">Free. Checked by a person. In your inbox within two working days. Yours to keep.</p>
+    <p class="small">No card, no contract. We don't sell your details. A person on our team reads every request. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+  </form>
+  <div id="done" hidden tabindex="-1">
+    <p class="note">Request received</p>
+    <h2>We have your request.</h2>
+    <p class="body" id="doneh"></p>
+    <ol class="next3"><li><b>Now.</b> Check your inbox: we confirm by email with the date your list arrives. If we can't build a good list for your market, we tell you instead, within 2 working hours.</li><li><b>Within two working days.</b> Your list arrives, and we offer a 45-minute call to go through it.</li><li><b>Then you decide.</b> Yes, we start. No, the list is still yours.</li></ol>
+    <p class="small">Want to talk sooner? <a class="lnk" href="https://calendly.com/ahaan-rheoai/30min">Pick a time for a call</a></p>
+  </div>
+
+</aside>
+
+<script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "oplan"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
+<script src="/site/funnel.44b6be7f0e.js"></script>
+<script src="/site/ui.581362056f.js"></script>
+<script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>
+<script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
+<script src="/site/track.f10b593faf.js"></script>
+</body></html>

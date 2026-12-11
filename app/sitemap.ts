@@ -21,6 +21,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/tools/fit-check', priority: 0.7, changeFrequency: 'monthly' }, // funnel, 2026-12-08
   { path: '/tools/2027-buying-dates', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 2, 2026-12-08
   { path: '/tools/email-safety-check', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 3, 2026-12-10
+  { path: '/tools/outbound-plan', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 5, 2026-12-11
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
