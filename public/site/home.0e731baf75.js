@@ -23,35 +23,62 @@ const dot = (x, px, py, r) => x.fillRect(px - r, py - r, r * 2, r * 2);
 
 /* ---------- 1. the still wave in the hero: the site's wave, redrawn in points ---------- */
 const waveCv = document.getElementById('hl-wave');
-let waveImg = null;
-function drawWave() {
-  if (!waveCv || !waveImg) return;
-  const { x, w, h } = fit(waveCv); x.clearRect(0, 0, w, h);
-  if (w < 20 || h < 20) return;
+let waveImg = null, WV = null;   // WV: the sampled points, rebuilt on resize
+const ptrW = { x: -999, y: -999, sx: -999, sy: -999, on: false }, ripples = [];
+function buildWave() {
+  WV = null; if (!waveCv || !waveImg) return;
+  const { w, h } = fit(waveCv); if (w < 20 || h < 20) return;
   const iw = waveImg.w, ih = waveImg.h, d = waveImg.d;
-  // the crest starts about a quarter of the way into the picture: the empty left edge may fall off the canvas
   // phones: the whole crest, anchored right. Wider screens: the crest starts just inside the canvas and the tail runs off the right edge
   const ph = PHONE(), sc = ph ? Math.min(w / (iw * .78), h / ih) : Math.min(h * .74 / ih, w / (iw * .55));
   const ox = ph ? w - iw * sc : w * .04 - iw * sc * .24, oy = h - ih * sc - (ph ? 0 : h * .08);
-  const R = rng(7), n = Math.min(ph ? 9000 : 20000, Math.round(w * h / (ph ? 7 : 11)));
-  const pr = [], oc = []; let guard = 0;
-  while (pr.length + oc.length < n && guard++ < n * 40) {
+  const R = rng(7), n = Math.min(ph ? 8000 : 18000, Math.round(w * h / (ph ? 7 : 11)));
+  const P = new Float32Array(n * 6); let k = 0, guard = 0;   // x, y, alpha, kind (1 crest, 0 body), phase, height in the picture
+  while (k < n && guard++ < n * 40) {
     const u = R(), v = R(), px = Math.floor(u * iw), py = Math.floor(v * ih), o = (py * iw + px) * 4;
     const r = d[o] / 255, g = d[o + 1] / 255, b = d[o + 2] / 255, lum = .3 * r + .55 * g + .15 * b;
     if (lum < .09) continue;
     if (R() > (lum > .7 ? .62 : Math.min(1, Math.pow(lum * 2.1, 1.4)))) continue;
     const X = ox + u * iw * sc, Y = oy + v * ih * sc; if (X < 0 || X > w) continue;
     const edge = ph ? 1 : sstep(0, w * .14, X);   // fades out before the text column
-    if (lum > .7) pr.push(X, Y, (.55 + R() * .4) * edge); else oc.push(X, Y, (.35 + R() * .45 * (1 - b * .4)) * edge);
+    const crest = lum > .7, i = k * 6;
+    P[i] = X; P[i + 1] = Y; P[i + 2] = (crest ? .55 + R() * .4 : .35 + R() * .45 * (1 - b * .4)) * edge; P[i + 3] = crest ? 1 : 0; P[i + 4] = R() * 6.283; P[i + 5] = (Y - oy) / (ih * sc);
+    k++;
   }
-  x.globalCompositeOperation = 'source-over';
-  const rad = PHONE() ? .9 : 1.05;
-  for (let i = 0; i < oc.length; i += 3) { x.fillStyle = rgba(C.ocean, oc[i + 2]); dot(x, oc[i], oc[i + 1], rad); }
-  for (let i = 0; i < pr.length; i += 3) { x.fillStyle = rgba(C.prus, pr[i + 2]); dot(x, pr[i], pr[i + 1], rad * 1.05); }
+  WV = { P, n: k, w, h, sc };
+}
+/* the wave moves: a slow swell along it, the crest shimmers, and it ripples where the pointer goes */
+const WST = [[], []]; for (let a = 0; a < 8; a++) { WST[0][a] = rgba(C.ocean, (a + .5) / 8); WST[1][a] = rgba(C.prus, (a + .5) / 8); }
+function drawWave(t) {
+  if (!WV) return;
+  const { x, w, h } = fit(waveCv); x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';
+  const P = WV.P, ph = PHONE(), rad = ph ? .9 : 1.05, B = []; for (let i = 0; i < 16; i++) B.push([]);
+  ptrW.sx += (ptrW.x - ptrW.sx) * .18; ptrW.sy += (ptrW.y - ptrW.sy) * .18;
+  for (let q = ripples.length - 1; q >= 0; q--) if (t - ripples[q].t0 > 1.6) ripples.splice(q, 1);
+  const lens = ptrW.on ? (ph ? 60 : 90) : 0, sw = STILL ? 0 : 1;
+  for (let k = 0; k < WV.n; k++) {
+    const i = k * 6, bx = P[i], by = P[i + 1], crest = P[i + 3], phs = P[i + 4], v = P[i + 5];
+    const amp = (crest ? 3.4 : 2.2) * (1.15 - v * .6) * sw;
+    let X = bx + Math.cos(t * .7 - by * .02 + phs * .25) * amp * .7, Y = by + Math.sin(t * .9 - bx * .016 + v * 2.2) * amp;
+    if (lens) { const dx = X - ptrW.sx, dy = Y - ptrW.sy, dd = Math.hypot(dx, dy); if (dd < lens && dd > .01) { const f = (1 - dd / lens); X += dx / dd * f * f * 16; Y += dy / dd * f * f * 16; } }
+    for (const r of ripples) { const age = t - r.t0, dx = X - r.x, dy = Y - r.y, dd = Math.hypot(dx, dy) || 1, e = dd - age * 240; if (e > -40 && e < 40) { const f = Math.exp(-e * e / 220) * (1 - age / 1.6) * 9; X += dx / dd * f; Y += dy / dd * f; } }
+    let a = P[i + 2]; if (crest && sw) a *= .74 + .26 * Math.sin(t * 2.3 + phs);
+    B[crest * 8 + clamp(Math.floor(a * 8), 0, 7)].push(X, Y);
+  }
+  for (let c = 0; c < 2; c++) for (let a = 0; a < 8; a++) { const L = B[c * 8 + a]; if (!L.length) continue; x.fillStyle = WST[c][a]; const r = c ? rad * 1.05 : rad; for (let i = 0; i < L.length; i += 2) dot(x, L[i], L[i + 1], r); }
+}
+const hero = { on: true };
+if (waveCv) {
+  const sec = waveCv.closest('section') || waveCv.parentElement;
+  const at = e => { const r = waveCv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  let lastRip = 0;
+  sec.addEventListener('pointermove', e => { if (STILL) return; const [px, py] = at(e); if (e.pointerType === 'mouse') { if (ptrW.x < -900) { ptrW.sx = px; ptrW.sy = py; } ptrW.x = px; ptrW.y = py; ptrW.on = true; } const now = T; if (now - lastRip > .32 && e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 6) { ripples.push({ x: px, y: py, t0: now }); lastRip = now; } }, { passive: true });
+  sec.addEventListener('pointerleave', () => { ptrW.on = false; ptrW.x = ptrW.y = -999; }, { passive: true });
+  sec.addEventListener('pointerdown', e => { if (STILL || e.target.closest('a,button')) return; const [px, py] = at(e); ripples.push({ x: px, y: py, t0: T }); go(); }, { passive: true });
 }
 if (waveCv && window.__WAVE__) {
   const im = new Image();
-  im.onload = () => { const c = document.createElement('canvas'), W = 600, H = Math.round(600 * im.height / im.width); c.width = W; c.height = H; const cx = c.getContext('2d'); cx.drawImage(im, 0, 0, W, H); waveImg = { d: cx.getImageData(0, 0, W, H).data, w: W, h: H }; drawWave(); };
+  im.onload = () => { const c = document.createElement('canvas'), W = 600, H = Math.round(600 * im.height / im.width); c.width = W; c.height = H; const cx = c.getContext('2d'); cx.drawImage(im, 0, 0, W, H); waveImg = { d: cx.getImageData(0, 0, W, H).data, w: W, h: H }; buildWave(); drawWave(T); go(); };
   im.src = window.__WAVE__;
 }
 
@@ -87,12 +114,13 @@ function loop(now) {
   if (PHONE()) { skip = !skip; if (skip) { raf = requestAnimationFrame(loop); return; } }   // phones: about 30 frames a second
   T += dt * (PHONE() ? 2 : 1);
   let any = false; seas.forEach(s => { if (s.on) { drawSea(s, T); any = true; } });
+  if (hero.on && WV) { drawWave(T); any = true; }
   if (any) raf = requestAnimationFrame(loop); else last = 0;
 }
 const go = () => { if (!raf && !STILL) raf = requestAnimationFrame(loop); };
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => { es.forEach(e => { const s = seas.find(q => q.cv === e.target); if (s) s.on = e.isIntersecting; }); go(); }, { rootMargin: '80px 0px' });
-  seas.forEach(s => io.observe(s.cv));
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.target === waveCv) { hero.on = e.isIntersecting; return; } const s = seas.find(q => q.cv === e.target); if (s) s.on = e.isIntersecting; }); go(); }, { rootMargin: '80px 0px' });
+  seas.forEach(s => io.observe(s.cv)); if (waveCv) io.observe(waveCv);
 } else seas.forEach(s => { s.on = true; });
 seas.forEach(s => drawSea(s, 0));   // a still frame first, so the band is never empty
 go();
@@ -125,7 +153,7 @@ function drawFlow() {
 }
 
 let rT = 0;
-function redraw() { drawWave(); drawFlow(); if (STILL || !raf) seas.forEach(s => drawSea(s, T)); }
+function redraw() { buildWave(); drawWave(T); drawFlow(); if (STILL || !raf) seas.forEach(s => drawSea(s, T)); }
 addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(redraw, 120); });
 drawFlow();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
