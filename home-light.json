@@ -1,0 +1,3 @@
+{
+  "about": "Home, light first (2026-12-11). While this file is in the repo, deep/build.py builds src/pages/home-light.html as the home page (with src/home.js) instead of src/pages/index.html. Branch inbound/home-light; not live until Ahaan's yes. Remove this file to build the old home page."
+}
