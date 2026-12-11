@@ -55,7 +55,7 @@
     upd();
   }
   // /free-list is where the Meta ads land (Ahaan, 11 Dec: "Keep the free list"): that page keeps to what the ad offers.
-  if (/^\/free-list\/?$/.test(location.pathname)) document.querySelectorAll('.nav-book').forEach(x => x.remove());
+  if (/^\/free-list\/?$/.test(location.pathname)) document.querySelectorAll('.nav-book, #nav a[data-page="oplan"]').forEach(x => x.remove());
   // /agents sells AI agents, not meetings: the booking buttons there say "Book a call" (copy check, 11 Dec)
   const AGENTS = /^\/agents\/?$/.test(location.pathname); if (AGENTS) document.querySelectorAll('.nav-book').forEach(x => { x.textContent = 'Book a call'; });
   // One-screen free list (Phase 2): ask "where did you hear about us" only when the visit carries no source.
