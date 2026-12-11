@@ -189,7 +189,7 @@
     const em = ME.value.trim();
     ME.classList.remove('bad'); MR.hidden = true;
     if (!MAIL.test(em)) { ME.classList.add('bad'); MR.textContent = 'Please check the email address.'; MR.hidden = false; ME.focus(); return; }
-    const done = () => { MF.hidden = true; MS.textContent = 'Thank you. We read your answers and send your result to ' + em + ' from ahaan@rheoai.co.in.'; MS.hidden = false; MS.focus(); try { if (window.rheoTrack) window.rheoTrack('fit_check_email', {}); } catch (x) {} };
+    const done = () => { MF.hidden = true; MS.textContent = 'Thank you. Your result is on its way to ' + em + ' from ahaan@rheoai.co.in.'; MS.hidden = false; MS.focus(); try { if (window.rheoTrack) window.rheoTrack('fit_check_email', {}); } catch (x) {} };
     if (!window.__LIVE__) { done(); return; }
     const src = window.rheoSource ? window.rheoSource() : {};
     src.fit = String(window.__FIT__ || '').slice(0, 300); src.tool = 'fit-check';
@@ -244,7 +244,7 @@
     <p class="note">Request received</p>
     <h2>We have your request.</h2>
     <p class="body" id="doneh"></p>
-    <ol class="next3"><li><b>Now.</b> We read your request and reply with the date your list arrives. If we can't build a good list for your market, we say so in that reply.</li><li><b>Within two working days.</b> Your list arrives, and we offer a 45-minute call to go through it.</li><li><b>Then you decide.</b> Yes, we start. No, the list is still yours.</li></ol>
+    <ol class="next3"><li><b>Now.</b> Check your inbox: we confirm by email with the date your list arrives. If we can't build a good list for your market, we tell you instead, within 2 working hours.</li><li><b>Within two working days.</b> Your list arrives, and we offer a 45-minute call to go through it.</li><li><b>Then you decide.</b> Yes, we start. No, the list is still yours.</li></ol>
     <p class="small">Want to talk sooner? <a class="lnk" href="https://calendly.com/ahaan-rheoai/30min">Pick a time for a call</a></p>
   </div>
 
@@ -252,7 +252,7 @@
 
 <script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "fitcheck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
 <script src="/site/funnel.44b6be7f0e.js"></script>
-<script src="/site/ui.426e637a9a.js"></script>
+<script src="/site/ui.581362056f.js"></script>
 <script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>
 <script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
 <script src="/site/track.f10b593faf.js"></script>
