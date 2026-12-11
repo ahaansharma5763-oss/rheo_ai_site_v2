@@ -36,7 +36,7 @@
     const bar = document.createElement('div'); bar.id = 'bookbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Book a call');
     bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a><button class="lnk" type="button" data-open>Free list</button>';
     document.body.appendChild(bar);
-    const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk');
+    const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk') || document.getElementById('op');
     const inView = new Set();
     const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); upd(); }, { threshold: 0.6 });
     document.querySelectorAll('.cta-row .btn, #fc-go .btn').forEach(b => { if (!bar.contains(b)) io.observe(b); });

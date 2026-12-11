@@ -80,7 +80,7 @@
     .op .ramp-l{display:flex;gap:8px}.op .ramp-l span{flex:1;text-align:center;font-size:.8rem;color:var(--mist)}
     .op .dom li{display:grid;grid-template-columns:5em 6.5em minmax(0,1fr);gap:10px;padding:0}.op .dom li::before{display:none}
     .op .dom ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-    .op .dom .fix{color:#D96A6A}.op .dom .improve,.op .dom .unknown,.op .dom .note{color:var(--hi)}.op .dom .pass{color:var(--foam)}
+    .op .dom li{color:var(--fg2)}.op .dom b{color:var(--fg);font-weight:500}.op .dom span.fix{color:#D96A6A}.op .dom span.improve,.op .dom span.unknown,.op .dom span.note{color:var(--hi)}.op .dom span.pass{color:var(--foam)}
     @media (max-width:560px){.op .dom li{grid-template-columns:4.4em minmax(0,1fr)}.op .dom li span:last-child{grid-column:1/-1}.op .steps li{grid-template-columns:minmax(0,1fr)}}
     .op .mk{padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg2)}
     .op .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -125,6 +125,7 @@
       <div class="ramp" id="op-ramp" aria-hidden="true"></div><div class="ramp-l"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
       <h3>Is your market big enough?</h3>
       <p class="mk" id="op-mkt"></p>
+      <p class="small"><a class="lnk" href="/tools/fit-check">Check whether the guarantee fits your market</a></p>
       <div class="dom"><h3 id="op-dh">Your company domain today</h3><ul id="op-dom"><li><span>Checking...</span></li></ul><p class="small">Never send cold email from this domain. The plan above uses separate domains, so cold sending never touches your main email.</p></div>
       <h3>Or we run all of it for you</h3>
       <p>We set up and warm domains registered to your company, find the people, write and send the emails, answer every reply and book the meetings, with first emails by day 21. From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month&#39;s fee back for each one we miss. Whatever target you set above, the guarantee is 10 a month.</p>
@@ -188,7 +189,7 @@ function oplanParse(code) {
     $('op-steps').innerHTML = [['In the first days', 'Buy ' + p.domains + ' domains that look like yours, set up ' + p.inboxes + ' inboxes, and add the SPF, DKIM, DMARC and MX records to each.'], ['Weeks 1 to 4', 'Warm up every inbox, so mail providers learn to trust it. Build and verify the list of ' + fmt(p.contacts) + ' people in the meantime.'], ['By about day ' + p.firstEmailsDay, 'The first emails go out at about a quarter of full volume.'], ['Fourth week of sending', 'Full volume: about ' + fmt(p.perDay) + ' emails a working day, at most 30 an inbox. Our ramp: a quarter, half, three quarters, then full.']].map(s => '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>').join('');
     const mx = Math.max(...p.ramp.map(r => r.perDay));
     $('op-ramp').innerHTML = p.ramp.map(r => '<div style="height:' + Math.round(r.perDay / mx * 100) + '%"><span>' + fmt(r.perDay) + '</span></div>').join('');
-    $('op-mkt').textContent = 'To reach ' + fmt(p.contacts) + ' new people a month for six months without writing to anyone twice, your market needs about ' + fmt(p.market) + ' decision makers in the roles you sell to.' + (p.market >= p.guaranteeMarket ? ' That is at or above the ' + fmt(p.guaranteeMarket) + ' our guarantee needs.' : ' Our guarantee needs at least ' + fmt(p.guaranteeMarket) + '.') + ' If yours is smaller, aim for fewer meetings or widen the market. The fit check tells you more.';
+    $('op-mkt').textContent = 'To reach ' + fmt(p.contacts) + ' new people a month for six months without writing to anyone twice, your market needs about ' + fmt(p.market) + ' decision makers in the roles you sell to.' + (p.market >= p.guaranteeMarket ? ' That is at or above the ' + fmt(p.guaranteeMarket) + ' our guarantee needs.' : ' Our guarantee needs at least ' + fmt(p.guaranteeMarket) + '.') + ' If yours is smaller, aim for fewer meetings or widen the market.';
   }
   M.addEventListener('input', () => { MO.textContent = M.value; if (unlocked) render(); });
   F.addEventListener('change', () => { if (unlocked) render(); });
@@ -199,7 +200,7 @@ function oplanParse(code) {
       .then(r => r.json()).then(j => {
         if (!j.ok) { $('op-dom').innerHTML = '<li><span>We could not read ' + esc(site) + ' just now.</span></li>'; return; }
         $('op-dh').textContent = 'Your company domain today: ' + j.domain;
-        $('op-dom').innerHTML = j.checks.map(c => '<li class="' + esc(c.status) + '"><b>' + esc(c.label) + '</b><span class="' + esc(c.status) + '">' + esc(LBL[c.status] || c.status) + '</span><span>' + esc(c.line) + '</span></li>').join('');
+        $('op-dom').innerHTML = j.checks.map(c => '<li><b>' + esc(c.label) + '</b><span class="' + esc(c.status) + '">' + esc(LBL[c.status] || c.status) + '</span><span>' + esc(c.line) + '</span></li>').join('');
       }).catch(() => { $('op-dom').innerHTML = '<li><span>We could not read ' + esc(site) + ' just now.</span></li>'; });
   }
   const MAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/, SITE = /^(https?:\/\/)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
@@ -272,7 +273,7 @@ function oplanParse(code) {
 </aside>
 
 <script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "oplan"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
-<script src="/site/funnel.44b6be7f0e.js"></script>
+<script src="/site/funnel.95020fac24.js"></script>
 <script src="/site/ui.581362056f.js"></script>
 <script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>
 <script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
