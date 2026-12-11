@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Book a call | Rheo AI"><meta property="og:description" content="One call, no payment. At the end we tell you honestly whether it fits, and a no is a perfectly good answer."><meta property="og:url" content="https://rheoai.co.in/call"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Book a call | Rheo AI"><meta name="twitter:description" content="One call, no payment. At the end we tell you honestly whether it fits, and a no is a perfectly good answer."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
 <link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/style.0698475d30.css">
+<link rel="stylesheet" href="/site/style.6007771c79.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Book a call", "item": "https://rheoai.co.in/call"}]}</script>
 </head><body>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -82,38 +82,31 @@
   <button type="button" class="dr-x" id="drx" aria-label="Close">Close</button>
   <div class="ten" id="ten" aria-hidden="true"></div>
   <form id="form" novalidate>
-    <p class="note" id="stepn">Step 1 of 3</p>
+    <p class="note" id="stepn" hidden></p>
     <h2 id="dr-h">Get your free list of 10 companies.</h2>
     <p class="fitcarry" id="fitcarry" hidden>Your five fit check answers come with this request, so you don't answer them again.</p>
     <fieldset data-step="0">
-      <legend>Your business</legend>
+      <legend class="vh">Your request</legend>
       <label for="f-site">Company website<input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
       <p class="note">That is all we need to start. We read your website for what you sell and who buys.</p>
       <details class="opt"><summary>Add a line on what you sell and who buys <span class="note">Optional</span></summary>
       <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers"></textarea></label>
       <label for="f-buy">Who buys it?<textarea id="f-buy" rows="2" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff"></textarea></label>
       </details>
-    </fieldset>
-    <fieldset data-step="1" hidden>
-      <legend>Your market</legend>
       <p class="q">Where are the buyers you want? <span class="note">Choose all that apply</span></p>
-      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="North America"><span>North America</span></label><label><input type="checkbox" value="Australia and New Zealand"><span>Australia and New Zealand</span></label><label><input type="checkbox" value="Rest of Asia"><span>Rest of Asia</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div>
+      <div class="chips" id="c-mkt"><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="North America"><span>North America</span></label><details class="more-mkt"><summary>More markets</summary><div class="chips"><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="Australia and New Zealand"><span>Australia and New Zealand</span></label><label><input type="checkbox" value="Rest of Asia"><span>Rest of Asia</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div></details></div>
       <p class="q">A typical first-year deal <span class="note">Choose one</span></p>
       <label for="f-cur" class="cur">Currency <select id="f-cur" aria-label="Currency" style="margin-left:8px;padding:6px 8px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option>USD</option><option>AED</option><option value="INR">INR (Rs)</option><option>GBP</option><option>EUR</option></select></label>
       <div class="chips" id="c-deal"><label><input type="radio" name="deal" data-band="0" value="Under USD 3,000"><span>Under USD 3,000</span></label><label><input type="radio" name="deal" data-band="1" value="USD 3,000 to 14,000"><span>USD 3,000 to 14,000</span></label><label><input type="radio" name="deal" data-band="2" value="USD 14,000 to 55,000"><span>USD 14,000 to 55,000</span></label><label><input type="radio" name="deal" data-band="3" value="Over USD 55,000"><span>Over USD 55,000</span></label></div>
       <p class="fitnote" id="fitnote" hidden>This list is built for deals of about USD 14,000 or more, in any currency. You can still ask. If we can't build a good list, we tell you in our reply.</p>
-    </fieldset>
-    <fieldset data-step="2" hidden>
-      <legend>Where we send it</legend>
       <label for="f-name">Full name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
       <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-tel">Phone, with country code <span class="note">Optional</span><input id="f-tel" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 123 4567"></label>
       <label for="f-heard">Where did you hear about us? <span class="note">Optional</span><select id="f-heard" name="heard" style="display:block;width:100%;margin-top:6px;padding:11px 12px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option value="">Choose one</option><option>LinkedIn</option><option>Google or another search engine</option><option>ChatGPT, Perplexity or another AI</option><option>Instagram</option><option>A colleague, partner or friend</option><option>An email from us</option><option>Somewhere else</option></select></label>
       <label for="f-nurture" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" id="f-nurture" name="nurture" value="yes" style="margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)"><span>Also send me 4 short notes on using the list, within three weeks, then one dated fact a month. <span class="note">Optional. Unsubscribe any time.</span></span></label>
     </fieldset>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input id="f-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
     <p class="err" id="err" hidden role="alert">Please fill in the highlighted fields.</p>
-    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Next: your market</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
+    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Send me my list of up to 10 companies</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
     <p class="promise">Free. Checked by a person. In your inbox within two working days. Yours to keep.</p>
     <p class="small">No card, no contract. We don't sell your details. A person on our team reads every request. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
   </form>
@@ -122,7 +115,7 @@
     <h2>We have your request.</h2>
     <p class="body" id="doneh"></p>
     <ol class="next3"><li><b>Now.</b> We read your request and reply with the date your list arrives. If we can't build a good list for your market, we say so in that reply.</li><li><b>Within two working days.</b> Your list arrives, and we offer a 45-minute call to go through it.</li><li><b>Then you decide.</b> Yes, we start. No, the list is still yours.</li></ol>
-    <p class="small">Want to talk sooner? <a class="lnk" href="/call">Book a call</a></p>
+    <p class="small">Want to talk sooner? <a class="lnk" href="https://calendly.com/ahaan-rheoai/30min">Pick a time for a call</a></p>
   </div>
 
 </aside>
@@ -130,8 +123,8 @@
 <script>window.__LIVE__=true;window.PAGE={"scenes": ["beacon", "strata"], "stages": [["hero", "beacon", 0, 1], ["booked", "strata", 0.1, 0.9]], "id": "call"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
 <script src="/site/lenis.0e4a1b31e6.js"></script>
 <script src="/site/world.a9893507f7.js"></script>
-<script src="/site/funnel.7e039a0d81.js"></script>
-<script src="/site/ui.1084145074.js"></script>
+<script src="/site/funnel.ad12a02a8f.js"></script>
+<script src="/site/ui.426e637a9a.js"></script>
 <script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>
 <script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
 <script src="/site/track.f10b593faf.js"></script>

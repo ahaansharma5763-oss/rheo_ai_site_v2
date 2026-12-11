@@ -58,6 +58,23 @@
   if (/^\/free-list\/?$/.test(location.pathname)) document.querySelectorAll('.nav-book').forEach(x => x.remove());
   // /agents sells AI agents, not meetings: the booking buttons there say "Book a call" (copy check, 11 Dec)
   const AGENTS = /^\/agents\/?$/.test(location.pathname); if (AGENTS) document.querySelectorAll('.nav-book').forEach(x => { x.textContent = 'Book a call'; });
+  // One-screen free list (Phase 2): ask "where did you hear about us" only when the visit carries no source.
+  if (SRC.utm_source || SRC.ref) { const h = document.getElementById('f-heard'); if (h) { const l = h.closest('label'); if (l) l.hidden = true; } }
+
+  // Phase 2 (2026-12-11): booking stays on Calendly's own page (an in-page sheet was tried and could not be shown to
+  // load reliably). The link already opens on a set day (time, then details: 3 taps); here we also fill in the name,
+  // email and website when this visit gave them, using Calendly's own link fields. A booking is counted on /call#booked,
+  // where Calendly sends people back once Ahaan sets that redirect.
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="calendly.com/"]'); if (!a) return;
+    const val = id => { const f = document.getElementById(id); return f && f.value ? f.value.trim() : ''; };
+    try {
+      const u = new URL(a.href), name = val('f-name'), email = val('f-mail') || val('fc-email') || val('ec-email'), site = val('f-site') || val('mk-site');
+      if (name) u.searchParams.set('name', name); if (email) u.searchParams.set('email', email); if (site) u.searchParams.set('a1', site);
+      a.href = u.toString();
+    } catch (x) {}
+  }, true);
+  if (/^\/call\/?$/.test(location.pathname) && location.hash === '#booked') track('call_booked', { from: 'calendly_redirect' });
   bookBar();   // before ui.js runs, so its Free list button opens the form like every other
   function tagCalendly() {
     document.querySelectorAll('a[href*="calendly.com/"]').forEach((a) => {

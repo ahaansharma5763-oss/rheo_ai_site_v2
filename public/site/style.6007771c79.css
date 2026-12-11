@@ -741,3 +741,12 @@ summary::after{color:var(--blue)}
 /* /free-list is the ad landing page (11 Dec): on phones the form comes first, the example row right after it */
 .exrow-m{display:none}
 @media (max-width:899px){.lh-copy .exrow{display:none}.exrow-m{display:block;margin:20px 0 0}}
+
+/* Phase 2 (2026-12-11): the free list on one screen */
+#form legend.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#form .more-mkt{display:block;width:100%;box-shadow:none}
+#form .more-mkt summary{display:inline-block;color:var(--navy);font-weight:500;font-size:.9375rem;padding:8px 26px 8px 0;min-height:44px}
+#form .more-mkt summary::after{color:var(--navy)}
+#form .more-mkt .chips{margin-top:8px}
+#form label[hidden]{display:none}
+
