@@ -80,7 +80,7 @@
     document.querySelectorAll('a[href*="calendly.com/"]').forEach((a) => {
       if (a.dataset.tagged) return;
       try {
-        const u = new URL(a.href), p = { utm_source: SRC.utm_source || SRC.ref || 'direct', utm_medium: SRC.utm_medium || 'website', utm_campaign: SRC.utm_campaign || '', utm_content: location.pathname.slice(0, 100) };
+        const u = new URL(a.href), p = { utm_source: SRC.utm_source || SRC.ref || 'direct', utm_medium: SRC.utm_medium || 'website', utm_campaign: SRC.utm_campaign || '', utm_content: location.pathname.slice(0, 100), utm_term: SRC.utm_content || '' };   // the ad hook (hookA..hookF) that brought the visit, so a booked call keeps it (11 Dec)
         for (const k in p) if (p[k]) u.searchParams.set(k, p[k]);
         const d = bookDay(); u.searchParams.set('month', d.slice(0, 7)); u.searchParams.set('date', d);   // opens on a day's times: one tap fewer (Phase 1)
         a.href = u.toString(); a.dataset.tagged = '1';
