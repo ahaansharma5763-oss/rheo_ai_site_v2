@@ -36,8 +36,8 @@
         + '#rheo-consent p{flex:1 1 auto;min-width:0;margin:0}#rheo-consent .l{display:none}#rheo-consent .s{display:inline}#rheo-consent .row{flex:none;width:auto;flex-wrap:nowrap;gap:6px;margin:0;padding:0;border:0;box-shadow:none}#rheo-consent button{height:36px;padding:0 12px;font-size:13px;white-space:nowrap}}';
       d.head.appendChild(s);
     }
-    el = d.createElement('div'); el.id = 'rheo-consent'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Visit counting');
-    el.innerHTML = '<p>May we count your visit? <span class="l">If you allow it, Google Analytics counts which pages are used, and Microsoft Clarity records how pages are scrolled and clicked. Nothing loads unless you allow it. </span><span class="s">Google Analytics and Microsoft Clarity load only if you allow. </span><a href="/privacy">Privacy</a></p>'
+    el = d.createElement('div'); el.id = 'rheo-consent'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Analytics choice');
+    el.innerHTML = '<p>May we use analytics tools? <span class="l">If you allow it, Google Analytics counts which pages are used, and Microsoft Clarity records how pages are scrolled and clicked. Those two load only if you allow. We also keep a simple count with no cookies either way. </span><span class="s">Google Analytics and Microsoft Clarity load only if you allow. </span><a href="/privacy">Privacy</a></p>'
       + '<div class="row"><button type="button" class="yes">Allow</button><button type="button" class="no">No thanks</button></div>';
     el.querySelector('.yes').addEventListener('click', function () { save('yes'); close(); load(); });
     el.querySelector('.no').addEventListener('click', function () {

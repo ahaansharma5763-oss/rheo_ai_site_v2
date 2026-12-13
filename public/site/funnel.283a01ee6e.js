@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   const track = (n, p) => { try { if (window.rheoTrack) window.rheoTrack(n, p || {}); } catch (x) {} };
+  let FIRST = false; try { FIRST = !sessionStorage.getItem('rheo_utm'); } catch (x) {}   // first page of this visit (tab), for the counter
   const SRC = (function () {
     const K = 'rheo_utm'; let s = {};
     try { s = JSON.parse(sessionStorage.getItem(K) || '{}') || {}; } catch (x) { s = {}; }
@@ -75,6 +76,25 @@
     } catch (x) {}
   }, true);
   if (/^\/call\/?$/.test(location.pathname) && location.hash === '#booked') track('call_booked', { from: 'calendly_redirect' });
+  // Cookieless counter (2026-12-14; Ahaan: "Yes, add it", 13 Dec). GA4 and Clarity count only people who press Allow, so
+  // ad visitors were invisible. This sends, for every visit: the page, the landing page and its tags, phone or wide screen,
+  // and when a form is opened, started (first tap or keystroke, never its contents) or sent, or a booking link is clicked.
+  // No cookie, no id, nothing stored on the device beyond the source tags above; /api/hit keeps no IP or browser details.
+  function hit(event, form) {
+    if (navigator.webdriver) return;
+    const b = JSON.stringify({ event, path: location.pathname, landing: SRC.landing || '', ref: SRC.ref || '', utm_source: SRC.utm_source || '',
+      utm_medium: SRC.utm_medium || '', utm_campaign: SRC.utm_campaign || '', utm_content: SRC.utm_content || '', form: form || '',
+      screen: innerWidth < 700 ? 'phone' : 'wide', first: event === 'view' && FIRST });
+    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([b], { type: 'text/plain' }))) return; } catch (x) {}
+    try { fetch('/api/hit', { method: 'POST', body: b, keepalive: true }); } catch (x) {}
+  }
+  window.rheoHit = hit;
+  hit('view');
+  const FORMS = /^(form|fc|fc-mail|ec|ec-mail|op|mk|bd-form|calc)$/, started = new Set();
+  const onStart = e => { const f = e.target && e.target.closest && e.target.closest('form[id]'); if (!f || !FORMS.test(f.id) || started.has(f.id)) return; started.add(f.id); hit('form_start', f.id); };
+  document.addEventListener('input', onStart, true); document.addEventListener('change', onStart, true);
+  document.addEventListener('submit', e => { const f = e.target; if (f && FORMS.test(f.id || '')) hit('form_submit', f.id); }, true);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-open]')) hit('form_open', 'form'); }, true);
   bookBar();   // before ui.js runs, so its Free list button opens the form like every other
   function tagCalendly() {
     document.querySelectorAll('a[href*="calendly.com/"]').forEach((a) => {
@@ -84,7 +104,7 @@
         for (const k in p) if (p[k]) u.searchParams.set(k, p[k]);
         const d = bookDay(); u.searchParams.set('month', d.slice(0, 7)); u.searchParams.set('date', d);   // opens on a day's times: one tap fewer (Phase 1)
         a.href = u.toString(); a.dataset.tagged = '1';
-        a.addEventListener('click', () => track('call_click', { page: location.pathname }));
+        a.addEventListener('click', () => { track('call_click', { page: location.pathname }); hit('call_click'); });
       } catch (x) {}
     });
   }
