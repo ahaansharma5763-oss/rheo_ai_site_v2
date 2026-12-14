@@ -16,9 +16,12 @@ export const SHORT = { new_company: 'new companies', took_loan: 'loans taken', r
 // What Phase 1 can scan today; the rest arrive with the nightly reader (Phase 2).
 export const LIVE_MOMENTS = ['new_company']
 
-const str = (d, n) => ({ type: 'string', description: d, maxLength: n })
+const str = (d, n) => ({ type: 'string', description: d + ' (at most ' + n + ' characters)' })
+// Structured outputs reject length, count and pattern keywords: they are dropped here and enforced in shape().
+const DROP = ['maxLength', 'minLength', 'maxItems', 'minItems', 'pattern']
+export function apiSafe(x) { if (Array.isArray(x)) return x.map(apiSafe); if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).filter(([k]) => !DROP.includes(k)).map(([k, v]) => [k, apiSafe(v)])); return x }
 export function schema() {
-  return {
+  return apiSafe({
     type: 'object', additionalProperties: false,
     required: ['readable', 'b2b', 'sells', 'buyers', 'proof', 'industries', 'size', 'titles', 'moments', 'uk_buyers'],
     properties: {
@@ -42,7 +45,7 @@ export function schema() {
         type: { type: 'string', enum: Object.keys(MOMENTS) }, why: str('Why this moment makes a buyer likely to need them now, one sentence', 200) } } },
       uk_buyers: { type: 'string', enum: ['yes', 'some', 'no', 'unclear'], description: 'are their buyers in the UK' },
     },
-  }
+  })
 }
 
 // The code list is long and the same for every call: it goes in the system prompt, which the route marks for caching.

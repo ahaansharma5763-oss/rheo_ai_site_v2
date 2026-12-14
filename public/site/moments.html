@@ -9,7 +9,7 @@
 <link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site/style.a144b34b40.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Buying Moments scan: UK companies that just registered", "item": "https://rheoai.co.in/tools/buying-moments"}]}</script>
-</head><body class="plain">
+</head><body class="plain hl">
 <canvas id="world" aria-hidden="true"></canvas>
 <div id="ring" aria-hidden="true"></div>
 <svg id="leaders" aria-hidden="true"></svg>
@@ -40,133 +40,161 @@
   <a href="/tools/2027-buying-dates">2027 buying dates</a>
 </div>
 <aside id="rail" aria-label="Chapters"></aside>
-<main id="main" class="doc fc op bm">
+<main id="main" class="bm">
   <style>
-    .bm .opts{display:flex;flex-wrap:wrap;gap:8px}
-    .bm .opts label{display:block;cursor:pointer}
-    .bm .opts input{position:absolute;opacity:0;width:1px;height:1px}
-    .bm .opts span{display:block;min-height:44px;padding:11px 14px;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font-size:.9375rem;line-height:1.35}
-    .bm .opts input:checked+span{background:var(--foam);color:var(--navy);box-shadow:none}
-    .bm .opts input:focus-visible+span{outline:2px solid var(--crest);outline-offset:2px}
-    .bm .q{margin:22px 0 10px;color:var(--fg);font-weight:500}
-    .bm .row{display:flex;flex-wrap:wrap;gap:10px;max-width:40rem}
-    .bm .row input,.bm .fields input,.bm .edit textarea{flex:1 1 240px;min-height:48px;padding:11px 12px;background:rgba(5,14,29,.5);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font:400 1rem/1.3 var(--sans)}
-    .bm .edit textarea{width:100%;min-height:64px;resize:vertical}
-    .bm input:focus,.bm textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--foam)}
-    .bm input.bad,.bm .opts.bad{box-shadow:inset 0 0 0 2px #D96A6A}
-    .bm .fields{display:grid;gap:12px;max-width:34rem;margin-top:8px}
-    .bm .fields label,.bm .edit label{display:grid;gap:6px;color:var(--fg);font-weight:500;font-size:.9375rem}
-    .bm .tick{display:flex;gap:10px;align-items:flex-start;color:var(--fg2);font-size:.9375rem;line-height:1.4;cursor:pointer;margin-top:14px}
-    .bm .tick input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--foam)}
-    .bm .go{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-    .bm .err{margin:10px 0 0;color:#D96A6A;font-size:.9375rem}
-    .bm .small{color:var(--mist);font-size:.875rem;margin:10px 0 0}
-    .bm .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    /* Light, one column, plenty of space (Ahaan, 14 Dec: "lighter, easier to read, less jargon"). White and Ink only. */
+    .bm{--ink:#050E1D;--navy:#0B2147;--txt:#0B2147;--txt2:#47597a;--rule:rgba(11,33,71,.14);--rule2:rgba(11,33,71,.28);--link:#176F9E;--gold:#B8933F;--bad:#B34A4A;
+      background:#fff;color:var(--txt);font:400 1.0625rem/1.65 var(--sans);padding:clamp(104px,14vh,140px) 20px clamp(72px,10vh,120px)}
+    .bm .wrap{max-width:38rem;margin:0 auto}
+    .bm h1{font:400 clamp(2rem,6vw,2.9rem)/1.12 var(--serif);letter-spacing:-.01em;margin:0 0 18px;color:var(--navy)}
+    .bm .lead{font-size:1.125rem;color:var(--txt2);margin:0 0 28px}
+    .bm .how{list-style:none;margin:0 0 56px;padding:0;display:grid;gap:12px;counter-reset:s}
+    .bm .how li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:4px;padding:0;color:var(--txt)}
+    .bm .how li::before{content:counter(s);font:400 1.05rem/1.65 var(--serif);color:var(--gold)}
+    .bm .step{padding-top:40px;margin-top:40px;border-top:1px solid var(--rule)}
+    .bm .step:first-of-type{border-top:0;margin-top:0;padding-top:0}
+    .bm h2{font:500 1.25rem/1.35 var(--sans);margin:0 0 6px;color:var(--navy);letter-spacing:0}
+    .bm h3{font:500 1.0625rem/1.4 var(--sans);margin:28px 0 10px;color:var(--navy)}
+    .bm p{margin:0 0 14px}
+    .bm .hint{color:var(--txt2);font-size:.9375rem;margin:6px 0 0}
     .bm .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-    .bm .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 var(--gold);background:rgba(5,14,29,.62);scroll-margin-top:84px;margin-top:18px}
-    .bm .out h2{font:400 italic clamp(1.5rem,2.8vw,2.1rem)/1.15 var(--serif);color:var(--fg);margin:0 0 8px;letter-spacing:0}
-    .bm .out h3{margin:24px 0 10px;font-size:1rem;color:var(--fg);font-weight:500}
-    .bm .proof{color:var(--fg2);font-size:.9375rem}.bm .proof q{color:var(--fg)}
-    .bm .tiles{display:grid;gap:1px;background:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
-    @media (min-width:760px){.bm .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .bm .tiles div{background:rgba(5,14,29,.9);padding:14px}.bm .tiles b{display:block;color:var(--fg);font-weight:500;margin-bottom:4px}.bm .tiles span{color:var(--fg2);font-size:.9375rem}
-    .bm .scanl{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-    .bm .scanl li{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:12px;padding:0;color:var(--fg2)}.bm .scanl li::before{display:none}
-    .bm .scanl b{font:400 1.4rem/1 var(--serif);color:var(--fg);text-align:right}.bm .scanl .soon{color:var(--mist)}
-    .bm .big{font:400 clamp(2.6rem,6vw,4rem)/1 var(--serif);color:var(--fg)}
-    .bm .bars{display:grid;gap:8px;margin-top:8px}
-    .bm .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:.9375rem;color:var(--fg2)}
-    .bm .bar i{display:block;height:14px;background:var(--foam);min-width:3px}.bm .bar b{color:var(--fg);font-weight:500;text-align:right}
-    .bm .cos{margin:0;padding:0;list-style:none;display:grid;gap:1px;background:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
-    .bm .cos li{background:rgba(5,14,29,.9);padding:12px 14px;display:grid;gap:2px}.bm .cos li::before{display:none}
-    .bm .cos b{color:var(--fg);font-weight:500}.bm .cos span{color:var(--fg2);font-size:.9rem}
-    .bm .cos .ghost{height:46px;background:linear-gradient(90deg,rgba(143,220,248,.10),rgba(143,220,248,.04));filter:blur(1px)}
-    .bm .mail{white-space:pre-wrap;padding:14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font-size:.9375rem;line-height:1.5}
-    .bm .plain{padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg2)}
+    .bm .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .bm input[type=text],.bm input[type=email],.bm textarea{width:100%;min-height:54px;padding:13px 14px;background:#fff;border:1px solid var(--rule2);border-radius:0;color:var(--txt);font:400 1.0625rem/1.4 var(--sans);box-sizing:border-box}
+    .bm textarea{min-height:76px;resize:vertical}
+    .bm input:focus,.bm textarea:focus{outline:2px solid var(--link);outline-offset:1px}
+    .bm .bad{border-color:var(--bad)!important}
+    .bm .field{display:grid;gap:8px;margin:0 0 16px;font-weight:500}
+    .bm .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--ink);color:#fff;border:0;border-radius:0;font:500 1.0625rem/1 var(--sans);cursor:pointer;text-decoration:none}
+    .bm .b:disabled{opacity:.6;cursor:default}
+    .bm .t{background:none;border:0;padding:0;color:var(--navy);font:500 1.0625rem/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .bm .row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:20px}
+    .bm .err{color:var(--bad);margin:12px 0 0}
+    .bm .opts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+    .bm .opts label{cursor:pointer}
+    .bm .opts input{position:absolute;opacity:0;width:1px;height:1px}
+    .bm .opts span{display:block;min-height:46px;padding:12px 16px;border:1px solid var(--rule2);font-size:1rem;line-height:1.3;color:var(--txt)}
+    .bm .opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+    .bm .opts input:focus-visible+span{outline:2px solid var(--link);outline-offset:2px}
+    .bm .card{border:1px solid var(--rule);padding:clamp(20px,4vw,28px);margin-top:24px}
+    .bm .card.top{border-top:2px solid var(--gold)}
+    .bm .kv{display:grid;gap:14px;margin:0}
+    .bm .kv div{display:grid;gap:2px}.bm .kv dt{color:var(--txt2);font-size:.9375rem}.bm .kv dd{margin:0}
+    .bm .quote{color:var(--txt2);font-size:.9375rem}
+    .bm .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+    .bm .list li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;gap:2px}.bm .list li::before{display:none}
+    .bm .list b{font-weight:500}.bm .list span{color:var(--txt2);font-size:.9375rem}
+    .bm .list a{color:var(--link)}
+    .bm .list .ghost{height:20px;background:linear-gradient(90deg,rgba(11,33,71,.07),rgba(11,33,71,.03))}
+    .bm .num{font:400 clamp(3rem,10vw,4.2rem)/1 var(--serif);color:var(--navy);margin:0 0 8px}
+    .bm .bars{display:grid;gap:10px;margin:18px 0 4px}
+    .bm .bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 12px;font-size:.9375rem}
+    .bm .bar i{grid-column:1/-1;display:block;height:8px;background:var(--navy);min-width:4px}
+    .bm .bar b{text-align:right;font-weight:500}
+    .bm .scan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .bm .scan li{display:flex;justify-content:space-between;gap:16px;padding:0;color:var(--txt2)}.bm .scan li::before{display:none}
+    .bm .scan b{color:var(--navy);font-weight:500}
+    .bm .mail{white-space:pre-wrap;border-left:2px solid var(--rule2);padding:4px 0 4px 16px;margin:8px 0 0}
+    .bm .steps3{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    .bm .steps3 li{padding:0;display:grid;grid-template-columns:4.5em 1fr;gap:12px}.bm .steps3 li::before{display:none}.bm .steps3 b{font-weight:500}
+    .bm .tick{display:flex;gap:12px;align-items:flex-start;color:var(--txt2);font-size:.9375rem;margin:4px 0 0;cursor:pointer}
+    .bm .tick input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ink)}
+    .bm .fine{color:var(--txt2);font-size:.875rem;margin-top:28px}
+    .bm .fine a,.bm .hint a{color:var(--navy)}
   </style>
-  <header class="doc-head">
-    <p class="label">Buying Moments scan</p>
-    <h1>Who to sell to, <em>and who just hit a reason to buy.</em></h1>
-    <p class="lead">Type your website. We read it, set out what you sell and who buys it, then scan the UK company register for businesses in your buyer industries that registered in the last 30 days. Each one comes with the date and a link to its official record.</p>
-    <p class="note">About a minute. Built for firms that sell to businesses; the company scan covers UK buyers.</p>
-  </header>
+  <div class="wrap">
+    <h1>Find UK companies that may need what you sell.</h1>
+    <p class="lead">Enter your website. We tell you who your buyers are, then list the companies in those industries that registered in the last 30 days. Free.</p>
+    <ol class="how">
+      <li>You enter your website.</li>
+      <li>We read it and say what you sell and who buys it. You confirm or correct it.</li>
+      <li>We search the UK company register and show the matching companies, each with a link to its official record.</li>
+    </ol>
 
-  <section class="doc-sec"><h2>1. Your website</h2><div class="doc-body">
-    <form id="bm" class="row" novalidate aria-label="Scan my buyers">
-      <label for="bm-site" class="vh">Your company website</label>
-      <input id="bm-site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required>
-      <button class="btn" type="submit" id="bm-go">Read my website</button>
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="bm-cu" type="text" tabindex="-1" autocomplete="off"></label></div>
-    </form>
-    <p class="err" id="bm-err" hidden role="alert"></p>
-    <p class="small">We read your homepage only, as any visitor would. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
-    <div class="out" id="bm-brief" hidden tabindex="-1" aria-live="polite">
-      <h2 id="bm-h">Here is what we read</h2>
-      <p><b>You sell</b> <span id="bm-sells"></span></p>
-      <p><b>To</b> <span id="bm-buyers"></span></p>
-      <p class="proof" id="bm-proof" hidden></p>
-      <div class="go" id="bm-ok"><button class="btn" type="button" id="bm-yes">Yes, that is right</button><button class="lnk" type="button" id="bm-fix">Let me correct it</button></div>
-      <div class="edit" id="bm-edit" hidden>
-        <label for="bm-es">What you sell<textarea id="bm-es" maxlength="200"></textarea></label>
-        <label for="bm-eb">Who buys it<textarea id="bm-eb" maxlength="200"></textarea></label>
-        <div class="go"><button class="btn" type="button" id="bm-save">Use this</button></div>
-      </div>
-      <h3>Who to target first</h3>
-      <div class="tiles" id="bm-top"></div>
-      <p class="small" id="bm-more"></p>
-    </div>
-  </div></section>
-
-  <section class="doc-sec" id="bm-s2" hidden><h2>2. Two quick questions</h2><div class="doc-body">
-    <p class="q" id="bm-rq">Where are your buyers?</p>
-    <div class="opts" id="bm-reg" role="group" aria-labelledby="bm-rq"></div>
-    <p class="q" id="bm-dq">A typical first deal is worth</p>
-    <div class="opts" id="bm-deal" role="radiogroup" aria-labelledby="bm-dq">
-      <label><input type="radio" name="deal" value="under 5k"><span>Under 5,000</span></label><label><input type="radio" name="deal" value="5k to 25k"><span>5,000 to 25,000</span></label><label><input type="radio" name="deal" value="25k to 100k"><span>25,000 to 100,000</span></label><label><input type="radio" name="deal" value="over 100k"><span>Over 100,000</span></label><label><input type="radio" name="deal" value="not sure" checked><span>Not sure</span></label>
-    </div>
-    <p class="small">In your own currency.</p>
-    <div class="go"><button class="btn" type="button" id="bm-scan">Scan the register</button></div>
-    <p class="err" id="bm-serr" hidden role="alert"></p>
-  </div></section>
-
-  <section class="doc-sec" id="bm-s3" hidden aria-live="polite"><h2>3. Your buying moments</h2><div class="doc-body">
-    <ul class="scanl" id="bm-live"></ul>
-    <div class="out" id="bm-res" hidden tabindex="-1">
-      <p class="big" id="bm-n"></p>
-      <h2 id="bm-rh"></h2>
-      <p id="bm-rsub"></p>
-      <div class="bars" id="bm-bars"></div>
-      <h3 id="bm-sh">Three of them</h3>
-      <ul class="cos" id="bm-cos"></ul>
-      <form id="bm-gate" novalidate aria-label="Unlock the full result">
-        <h3 id="bm-gh">See all of them, the rest of your target profile and your campaign</h3>
-        <div class="fields">
-          <label for="bm-name">Full name<input id="bm-name" type="text" autocomplete="name" required></label>
-          <label for="bm-mail">Work email<input id="bm-mail" type="email" autocomplete="email" spellcheck="false" required></label>
-        </div>
-        <label class="tick" for="bm-nurture"><input type="checkbox" id="bm-nurture" value="yes"><span>Also send me one dated fact a month that touches my buyers. <span class="note">Optional. Unsubscribe any time.</span></span></label>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="bm-gcu" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <div class="go"><button class="btn" type="submit" id="bm-ugo">Show me the full result</button></div>
-        <p class="err" id="bm-gerr" hidden role="alert"></p>
-        <p class="small">On screen now. A copy follows by email from ahaan@rheoai.co.in; use an address at your own website's domain and it arrives at once. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
+    <section class="step" aria-labelledby="bm-s1h">
+      <h2 id="bm-s1h">Your website</h2>
+      <form id="bm" novalidate aria-label="Read my website">
+        <label for="bm-site" class="vh">Your website</label>
+        <input id="bm-site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="bm-cu" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row"><button class="b" type="submit" id="bm-go">Start</button></div>
       </form>
-    </div>
-    <div class="out" id="bm-full" hidden tabindex="-1">
-      <h2>Your full result</h2>
-      <p class="small" id="bm-sent"></p>
-      <h3>Who to target</h3>
-      <div class="tiles" id="bm-icp"></div>
-      <p id="bm-size"></p>
-      <h3 id="bm-ah" hidden>All the companies</h3>
-      <ul class="cos" id="bm-all"></ul>
-      <h3 id="bm-ch" hidden>Your campaign</h3>
-      <div id="bm-camp"></div>
-      <h3>Or we run it for you</h3>
-      <p>We find the people who sign at companies like these, write and send the emails, answer every reply and book the meetings. From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month&#39;s fee back for each one we miss.</p>
-      <div class="go"><a class="btn" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings <i>&rarr;</i></a><a class="lnk" href="/tools/outbound-plan">Get your free outbound plan</a></div>
-      <p class="small">Every company comes from the Companies House register, with a link to its record. We have not contacted any of them. Regions are matched by postcode area, so the edges are approximate. The brief and the campaign are written by AI from your homepage, so check them before you use them.</p>
-    </div>
-  </div></section>
+      <p class="err" id="bm-err" hidden role="alert"></p>
+      <p class="hint">We read your homepage only, like any visitor. It takes about 15 seconds.</p>
+
+      <div class="card" id="bm-brief" hidden tabindex="-1" aria-live="polite">
+        <h2 id="bm-h">Is this right?</h2>
+        <dl class="kv">
+          <div><dt>You sell</dt><dd id="bm-sells"></dd></div>
+          <div><dt>To</dt><dd id="bm-buyers"></dd></div>
+        </dl>
+        <p class="quote" id="bm-proof" hidden></p>
+        <div class="row" id="bm-ok"><button class="b" type="button" id="bm-yes">Yes, continue</button><button class="t" type="button" id="bm-fix">Correct it</button></div>
+        <div id="bm-edit" hidden>
+          <label class="field" for="bm-es">What you sell<textarea id="bm-es" maxlength="200"></textarea></label>
+          <label class="field" for="bm-eb">Who buys it<textarea id="bm-eb" maxlength="200"></textarea></label>
+          <div class="row"><button class="b" type="button" id="bm-save">Save and continue</button></div>
+        </div>
+        <h3>Your best buyers</h3>
+        <dl class="kv" id="bm-top"></dl>
+        <p class="hint" id="bm-more"></p>
+      </div>
+    </section>
+
+    <section class="step" id="bm-s2" hidden aria-labelledby="bm-s2h">
+      <h2 id="bm-s2h">Where are your buyers?</h2>
+      <p class="hint">Pick the whole UK, one or more regions, or outside the UK.</p>
+      <div class="opts" id="bm-reg" role="group" aria-labelledby="bm-s2h"></div>
+      <h2 style="margin-top:32px" id="bm-dq">What is a first order usually worth?</h2>
+      <p class="hint">In your own currency. It helps us write your first email.</p>
+      <div class="opts" id="bm-deal" role="radiogroup" aria-labelledby="bm-dq">
+        <label><input type="radio" name="deal" value="under 5k"><span>Under 5,000</span></label><label><input type="radio" name="deal" value="5k to 25k"><span>5,000 to 25,000</span></label><label><input type="radio" name="deal" value="25k to 100k"><span>25,000 to 100,000</span></label><label><input type="radio" name="deal" value="over 100k"><span>Over 100,000</span></label><label><input type="radio" name="deal" value="not sure" checked><span>Not sure</span></label>
+      </div>
+      <div class="row"><button class="b" type="button" id="bm-scan">Find companies</button></div>
+      <p class="err" id="bm-serr" hidden role="alert"></p>
+    </section>
+
+    <section class="step" id="bm-s3" hidden aria-live="polite" aria-labelledby="bm-s3h">
+      <h2 id="bm-s3h">Searching the UK company register</h2>
+      <ul class="scan" id="bm-live"></ul>
+      <div class="card top" id="bm-res" hidden tabindex="-1">
+        <p class="num" id="bm-n"></p>
+        <h2 id="bm-rh"></h2>
+        <p class="hint" id="bm-rsub"></p>
+        <div class="bars" id="bm-bars"></div>
+        <h3 id="bm-sh">Here are 3</h3>
+        <ul class="list" id="bm-cos"></ul>
+        <form id="bm-gate" novalidate aria-label="See the full result">
+          <h3 id="bm-gh">See the full list</h3>
+          <p class="hint" style="margin:0 0 16px">You also get your full buyer profile and a first email you can send. We email you a copy.</p>
+          <label class="field" for="bm-name">Your name<input id="bm-name" type="text" autocomplete="name" required></label>
+          <label class="field" for="bm-mail">Work email<input id="bm-mail" type="email" autocomplete="email" spellcheck="false" required></label>
+          <label class="tick" for="bm-nurture"><input type="checkbox" id="bm-nurture" value="yes"><span>Also send me one useful dated fact about my buyers each month. You can unsubscribe at any time.</span></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input id="bm-gcu" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <div class="row"><button class="b" type="submit" id="bm-ugo">Show me the full list</button></div>
+          <p class="err" id="bm-gerr" hidden role="alert"></p>
+          <p class="hint">The email comes from ahaan@rheoai.co.in. Use an address at your own company's website and it arrives straight away; otherwise a person checks it first. <a href="/privacy" target="_blank" rel="noopener">How we use your details</a></p>
+        </form>
+      </div>
+
+      <div id="bm-full" hidden tabindex="-1">
+        <p class="hint" id="bm-sent" style="margin-top:28px"></p>
+        <h3>Your buyers</h3>
+        <dl class="kv" id="bm-icp"></dl>
+        <p class="hint" id="bm-size"></p>
+        <h3 id="bm-ah" hidden>The companies</h3>
+        <ul class="list" id="bm-all"></ul>
+        <h3 id="bm-ch" hidden>How to approach them</h3>
+        <div id="bm-camp"></div>
+        <div class="card top" style="margin-top:40px">
+          <h2>Want us to contact them for you?</h2>
+          <p>We find the person who decides at each company, write and send the emails, answer every reply and book the meetings into your calendar.</p>
+          <p>From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month&#39;s fee back for each one we miss.</p>
+          <div class="row"><a class="b" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a><a class="t" href="/tools/outbound-plan">Or get your free outbound plan</a></div>
+        </div>
+        <p class="fine">Every company comes from the official UK company register (Companies House) and links to its record. We have not contacted any of them. Regions are matched by postcode, so the edges are approximate. Your buyer summary and the email are written by AI from your homepage, so read them before you use them.</p>
+      </div>
+    </section>
+  </div>
   <button type="button" id="bm-open" data-open hidden>Get your free list</button>
 </main>
 <script>
@@ -177,15 +205,15 @@
   const REGIONS = ['London', 'South East', 'East of England', 'South West', 'West Midlands', 'East Midlands', 'North West', 'Yorkshire and the Humber', 'North East', 'Scotland', 'Wales', 'Northern Ireland'];
   const fd = d => { const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
   const MAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/;
-  let tok = '', brief = null, edits = {}, scanRes = null;
+  let tok = '', brief = null, edits = {};
   const post = (body) => fetch('/api/moments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(r => r.json().catch(() => ({ ok: false })).then(j => ({ status: r.status, j })));
   // Buttons added after load are not wired by ui.js, so they press the hidden, wired one.
-  const freeList = msg => msg + ' <button class="lnk bm-fl" type="button">Get your free list</button>';
+  const freeList = msg => msg + ' <button class="t bm-fl" type="button">Ask for a free hand-checked list</button>';
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.bm-fl')) $('bm-open').click(); });
   const err = (el, html) => { el.innerHTML = html; el.hidden = false; };
+  const kv = (a, b) => '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>';
 
-  // Regions: all of the UK, the twelve regions, or outside the UK
   $('bm-reg').innerHTML = '<label><input type="checkbox" value="all" checked><span>All of the UK</span></label>' + REGIONS.map(r => '<label><input type="checkbox" value="' + esc(r) + '"><span>' + esc(r) + '</span></label>').join('') + '<label><input type="checkbox" value="outside"><span>Outside the UK</span></label>';
   $('bm-reg').addEventListener('change', e => {
     const v = e.target.value, boxes = [...$('bm-reg').querySelectorAll('input')];
@@ -199,25 +227,25 @@
     e.preventDefault();
     const site = $('bm-site').value.trim(); $('bm-site').classList.remove('bad'); $('bm-err').hidden = true;
     if (!/^([a-z]+:\/\/)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}([/:?#].*)?$/i.test(site)) { $('bm-site').classList.add('bad'); err($('bm-err'), 'Please enter your website, like yourcompany.com.'); return; }
-    $('bm-go').disabled = true; $('bm-go').textContent = 'Reading your homepage...';
+    $('bm-go').disabled = true; $('bm-go').textContent = 'Reading your website...';
     post({ step: 'read', website: site, company_url: $('bm-cu').value }).then(({ j }) => {
-      $('bm-go').disabled = false; $('bm-go').textContent = 'Read my website';
+      $('bm-go').disabled = false; $('bm-go').textContent = 'Start';
       if (!j.ok) { err($('bm-err'), freeList(esc(j.message || "That didn't work. Please try again."))); return; }
       tok = j.token; brief = j; window.__TOOL__ = 'buying-moments';
       $('bm-sells').textContent = j.sells; $('bm-buyers').textContent = j.buyers;
-      $('bm-proof').hidden = !j.proof.length; $('bm-proof').innerHTML = j.proof.length ? 'From your site: ' + j.proof.map(p => '<q>' + esc(p) + '</q>').join('; ') : '';
-      $('bm-top').innerHTML = (j.industry ? '<div><b>' + esc(j.industry.name) + '</b><span>' + esc(j.industry.why) + '</span></div>' : '') + (j.title ? '<div><b>' + esc(j.title.title) + '</b><span>' + esc(j.title.why) + '</span></div>' : '');
-      $('bm-more').textContent = j.more ? j.more + ' more ' + (j.more === 1 ? 'line' : 'lines') + ' of your target profile come with the full result.' : '';
+      $('bm-proof').hidden = !j.proof.length; $('bm-proof').innerHTML = j.proof.length ? 'On your site: ' + j.proof.map(p => '&ldquo;' + esc(p) + '&rdquo;').join(', ') : '';
+      $('bm-top').innerHTML = (j.industry ? kv(j.industry.name, j.industry.why) : '') + (j.title ? kv('Who decides: ' + j.title.title, j.title.why) : '');
+      $('bm-more').textContent = j.more ? 'Your full buyer profile comes with the results.' : '';
       $('bm-brief').hidden = false; $('bm-brief').focus({ preventScroll: true }); $('bm-brief').scrollIntoView({ behavior: 'smooth', block: 'start' });
       track('moments_read', { b2b: j.b2b });
-    }).catch(() => { $('bm-go').disabled = false; $('bm-go').textContent = 'Read my website'; err($('bm-err'), "That didn't work. Please try again."); });
+    }).catch(() => { $('bm-go').disabled = false; $('bm-go').textContent = 'Start'; err($('bm-err'), "That didn't work. Please try again."); });
   });
   const toStep2 = () => { $('bm-ok').hidden = true; $('bm-edit').hidden = true; $('bm-s2').hidden = false; $('bm-s2').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('bm-yes').addEventListener('click', toStep2);
-  $('bm-fix').addEventListener('click', () => { $('bm-es').value = brief.sells; $('bm-eb').value = brief.buyers; $('bm-edit').hidden = false; $('bm-es').focus(); });
+  $('bm-fix').addEventListener('click', () => { $('bm-es').value = brief.sells; $('bm-eb').value = brief.buyers; $('bm-edit').hidden = false; $('bm-ok').hidden = true; $('bm-es').focus(); });
   $('bm-save').addEventListener('click', () => { edits = { sells: $('bm-es').value.trim(), buyers: $('bm-eb').value.trim() }; if (edits.sells) $('bm-sells').textContent = edits.sells; if (edits.buyers) $('bm-buyers').textContent = edits.buyers; toStep2(); });
 
-  // Step 2 and 3: scan, shown step by step
+  // Steps 2 and 3: search, shown as it happens
   const tick = (el, to, ms) => new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); el.textContent = Math.round(to * k).toLocaleString('en-GB'); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
   const wait = ms => new Promise(r => setTimeout(r, ms));
   $('bm-scan').addEventListener('click', () => {
@@ -227,16 +255,16 @@
     $('bm-scan').disabled = true; $('bm-serr').hidden = true;
     $('bm-s3').hidden = false; $('bm-res').hidden = true; $('bm-full').hidden = true;
     const soon = brief.moments.filter(m => !m.live);
-    $('bm-live').innerHTML = '<li id="bm-l1"><span>Reading 30 days of new companies on the Companies House register</span><b id="bm-c1">...</b></li>'
-      + (soon.length ? '<li class="soon"><span>Not in this scan yet: ' + esc(soon.map(m => m.short).join(', ')) + '.</span><b></b></li>' : '');
+    $('bm-live').innerHTML = '<li><span>New companies registered in the last 30 days</span><b id="bm-c1">...</b></li>'
+      + (soon.length ? '<li><span>Not searched yet: ' + esc(soon.map(m => m.short).join(', ')) + '</span><b></b></li>' : '');
     $('bm-s3').scrollIntoView({ behavior: 'smooth', block: 'start' });
     const started = performance.now();
     post({ step: 'scan', token: tok, regions, deal, sells: edits.sells || '', buyers: edits.buyers || '' }).then(async ({ j }) => {
       $('bm-scan').disabled = false;
       if (!j.ok) { $('bm-c1').textContent = ''; err($('bm-serr'), freeList(esc(j.message || "That didn't work. Please try again."))); return; }
-      tok = j.token; scanRes = j;
-      await wait(Math.max(0, 1600 - (performance.now() - started)));
-      if (j.live) await tick($('bm-c1'), j.total, 1200); else $('bm-c1').textContent = '-';
+      tok = j.token;
+      await wait(Math.max(0, 1400 - (performance.now() - started)));
+      if (j.live) await tick($('bm-c1'), j.total, 1000); else $('bm-c1').textContent = '';
       showResult(j);
       track('moments_scan', { live: !!j.live, total: j.total || 0, outside: !!j.outside });
     }).catch(() => { $('bm-scan').disabled = false; err($('bm-serr'), "That didn't work. Please try again."); });
@@ -246,56 +274,56 @@
     const n = j.total || 0;
     $('bm-bars').innerHTML = ''; $('bm-cos').innerHTML = ''; $('bm-sh').hidden = true;
     if (j.consumer) {
-      $('bm-n').textContent = ''; $('bm-rh').textContent = 'This scan is built for firms that sell to businesses.';
-      $('bm-rsub').innerHTML = 'Your homepage reads as selling to people, so there are no company buying moments to show. ' + freeList('If we have that wrong, ask for a hand-checked list instead.');
+      $('bm-n').textContent = ''; $('bm-rh').textContent = 'This tool is for businesses that sell to other businesses.';
+      $('bm-rsub').innerHTML = 'Your website reads as selling to the public, so there are no companies to list. ' + freeList('If we have that wrong:');
       $('bm-gate').hidden = true;
     } else if (j.outside) {
-      $('bm-n').textContent = ''; $('bm-rh').textContent = 'The live scan covers UK buyers.';
-      $('bm-rsub').innerHTML = 'The register we read is the UK&#39;s, so this scan lists no companies outside the UK. Sign up below for your full target profile and campaign, and reply to the email if you would like a hand-checked list of 10 companies in your market, sent within two working days.';
-      $('bm-gh').textContent = 'Get your full target profile and campaign';
+      $('bm-n').textContent = ''; $('bm-rh').textContent = 'We can only search UK companies.';
+      $('bm-rsub').textContent = 'The register we search is the UK one, so there is no list for buyers outside the UK. Enter your details below for your full buyer profile and a first email. Reply to our email and we will send you 10 hand-checked companies in your market within two working days.';
+      $('bm-gh').textContent = 'Get your buyer profile and first email';
     } else if (!j.live) {
-      $('bm-n').textContent = ''; $('bm-rh').textContent = 'The moments that matter for your buyers are not in the scan yet.';
-      $('bm-rsub').textContent = 'Today the scan reads new company registrations only. Other moments, such as loans, office moves or new directors, would matter more for your buyers, and they are not in the scan yet. Sign up below for your full target profile and campaign.';
-      $('bm-gh').textContent = 'Get your full target profile and campaign';
+      $('bm-n').textContent = ''; $('bm-rh').textContent = 'We cannot search for your buyers yet.';
+      $('bm-rsub').textContent = 'Today we search new company registrations only. For your buyers, other signs matter more, such as loans, office moves or new directors, and we do not search those yet. Enter your details below for your full buyer profile and a first email.';
+      $('bm-gh').textContent = 'Get your buyer profile and first email';
     } else {
       $('bm-n').textContent = n.toLocaleString('en-GB');
-      $('bm-rh').textContent = (n === 1 ? 'UK company' : 'UK companies') + ' in your buyer industries registered in the last 30 days.';
-      $('bm-rsub').textContent = 'From the Companies House register, ' + fd(j.from) + ' to ' + fd(j.to) + '. ' + (n < 5 ? 'That is a small number. We show what the register holds and add nothing to it.' : ((w => w && !/[.!?]$/.test(w) ? w + '.' : w || '')((brief.moments.find(m => m.type === 'new_company') || {}).why)));
+      $('bm-rh').textContent = (n === 1 ? 'new UK company matches your buyers.' : 'new UK companies match your buyers.');
+      $('bm-rsub').textContent = 'They registered between ' + fd(j.from) + ' and ' + fd(j.to) + '. ' + (n < 5 ? 'That is a small number. We show what the register holds and add nothing to it.' : ((w => w && !/[.!?]$/.test(w) ? w + '.' : w || '')((brief.moments.find(m => m.type === 'new_company') || {}).why)));
       const max = Math.max(1, ...j.counts.map(c => c.count));
-      $('bm-bars').innerHTML = j.counts.length > 1 ? j.counts.map(c => '<div class="bar"><span>' + esc(c.industry) + '</span><i style="width:' + Math.round(100 * c.count / max) + '%"></i><b>' + c.count + '</b></div>').join('') : '';
-      $('bm-sh').hidden = !j.shown.length; $('bm-sh').textContent = j.shown.length < 3 ? (j.shown.length === 1 ? 'The one we found' : 'The ones we found') : 'Three of them';
+      $('bm-bars').innerHTML = j.counts.length > 1 ? j.counts.map(c => '<div class="bar"><span>' + esc(c.industry) + '</span><b>' + c.count.toLocaleString('en-GB') + '</b><i style="width:' + Math.round(100 * c.count / max) + '%"></i></div>').join('') : '';
+      $('bm-sh').hidden = !j.shown.length; $('bm-sh').textContent = j.shown.length >= 3 ? 'Here are 3' : 'Here they are';
       $('bm-cos').innerHTML = j.shown.map(co).join('') + (n > j.shown.length ? '<li class="ghost" aria-hidden="true"></li><li class="ghost" aria-hidden="true"></li>' : '');
-      $('bm-gh').textContent = n > j.shown.length ? (n > 200 ? 'See the newest 200 of ' + n.toLocaleString('en-GB') : 'See all ' + n.toLocaleString('en-GB')) + ', the rest of your target profile and your campaign' : 'Get the rest of your target profile and your campaign';
+      $('bm-gh').textContent = n > 200 ? 'See the newest 200' : n > j.shown.length ? 'See all ' + n.toLocaleString('en-GB') : 'Get your buyer profile and first email';
     }
     $('bm-res').hidden = false; $('bm-res').focus({ preventScroll: true });
   }
-  const co = c => '<li><b>' + esc(c.name) + '</b><span>' + esc(c.sic_name || c.industry) + (c.town ? ', ' + esc(c.town) : '') + '. Registered ' + esc(fd(c.created)) + '. <a class="lnk" href="' + esc(c.link) + '" target="_blank" rel="noopener">Official record</a></span></li>';
+  const co = c => '<li><b>' + esc(c.name) + '</b><span>' + esc(c.sic_name || c.industry) + (c.town ? ', ' + esc(c.town) : '') + '. Registered ' + esc(fd(c.created)) + '. <a href="' + esc(c.link) + '" target="_blank" rel="noopener">Official record</a></span></li>';
 
-  // The gate: name and work email unlock the rest
+  // The gate: name and work email show the rest
   $('bm-gate').addEventListener('submit', e => {
     e.preventDefault();
     const name = $('bm-name').value.trim(), em = $('bm-mail').value.trim();
     ['bm-name', 'bm-mail'].forEach(id => $(id).classList.remove('bad')); $('bm-gerr').hidden = true;
     if (!name) { $('bm-name').classList.add('bad'); err($('bm-gerr'), 'Please add your name.'); $('bm-name').focus(); return; }
     if (!MAIL.test(em)) { $('bm-mail').classList.add('bad'); err($('bm-gerr'), 'Please check the email address.'); $('bm-mail').focus(); return; }
-    $('bm-ugo').disabled = true; $('bm-ugo').textContent = 'Writing your campaign...';
+    $('bm-ugo').disabled = true; $('bm-ugo').textContent = 'Writing your first email...';
     const utm = window.rheoSource ? window.rheoSource() : {};
     post({ step: 'unlock', token: tok, name, email: em, nurture: $('bm-nurture').checked, utm, company_url: $('bm-gcu').value }).then(({ j }) => {
-      $('bm-ugo').disabled = false; $('bm-ugo').textContent = 'Show me the full result';
+      $('bm-ugo').disabled = false; $('bm-ugo').textContent = 'Show me the full list';
       if (!j.ok) { err($('bm-gerr'), esc(j.message || "That didn't work. Please try again.")); return; }
       $('bm-gate').hidden = true;
       const ed = em.split('@')[1].toLowerCase(), same = ed === j.domain || ed.endsWith('.' + j.domain) || j.domain.endsWith('.' + ed);
-      $('bm-sent').textContent = !j.emailed ? 'We could not email a copy just now, so keep this page open or write to ahaan@rheoai.co.in.' : same ? 'A copy is on its way to ' + em + ' from ahaan@rheoai.co.in.' : 'We will email a copy to ' + em + ' from ahaan@rheoai.co.in once a person has read it.';
-      $('bm-icp').innerHTML = j.brief.industries.map(i => '<div><b>' + esc(i.name) + '</b><span>' + esc(i.why) + '</span></div>').join('') + j.brief.titles.map(t => '<div><b>' + esc(t.title) + '</b><span>' + esc(t.why) + '</span></div>').join('');
-      $('bm-size').textContent = j.brief.size ? 'Size: ' + j.brief.size + '.' : '';
+      $('bm-sent').textContent = !j.emailed ? 'We could not email you a copy just now. Keep this page open, or write to ahaan@rheoai.co.in.' : same ? 'A copy is on its way to ' + em + '.' : 'A person will check your copy, then email it to ' + em + '.';
+      $('bm-icp').innerHTML = j.brief.industries.map(i => kv(i.name, i.why)).join('') + j.brief.titles.map(t => kv('Who decides: ' + t.title, t.why)).join('');
+      $('bm-size').textContent = j.brief.size ? 'Typical size: ' + j.brief.size + '.' : '';
       $('bm-ah').hidden = !j.companies.length; $('bm-all').innerHTML = j.companies.map(co).join('');
-      if (j.total > j.companies.length) $('bm-all').insertAdjacentHTML('beforeend', '<li><span>And ' + (j.total - j.companies.length) + ' more on the register.</span></li>');
+      if (j.total > j.companies.length) $('bm-all').insertAdjacentHTML('beforeend', '<li><span>And ' + (j.total - j.companies.length).toLocaleString('en-GB') + ' more on the register.</span></li>');
       const c = j.campaign;
       $('bm-ch').hidden = !c;
-      $('bm-camp').innerHTML = c ? '<p><b>The angle.</b> ' + esc(c.angle) + '</p><ul class="scanl">' + c.touches.map(t => '<li><span>' + esc(t.point) + '</span><b style="font-size:1rem">' + esc(t.when) + '</b></li>').join('') + '</ul><h3>A first email you could send</h3><div class="mail">Subject: ' + esc(c.email.subject) + '\n\n' + esc(c.email.body) + '</div>' : '<p class="plain">We could not write the campaign just now. Everything else is above.</p>';
+      $('bm-camp').innerHTML = c ? '<p>' + esc(c.angle) + '</p><ul class="steps3">' + c.touches.map(t => '<li><b>' + esc(t.when) + '</b><span>' + esc(t.point) + '</span></li>').join('') + '</ul><h3>A first email you can send</h3><div class="mail">Subject: ' + esc(c.email.subject) + '\n\n' + esc(c.email.body) + '</div>' : '<p class="hint">We could not write your first email just now. Everything else is above.</p>';
       $('bm-full').hidden = false; $('bm-full').focus({ preventScroll: true }); $('bm-full').scrollIntoView({ behavior: 'smooth', block: 'start' });
       track('moments_unlock', { total: j.total || 0, emailed: !!j.emailed });
-    }).catch(() => { $('bm-ugo').disabled = false; $('bm-ugo').textContent = 'Show me the full result'; err($('bm-gerr'), "That didn't work. Please try again."); });
+    }).catch(() => { $('bm-ugo').disabled = false; $('bm-ugo').textContent = 'Show me the full list'; err($('bm-gerr'), "That didn't work. Please try again."); });
   });
 }
 </script>
@@ -347,7 +375,7 @@
 
 </aside>
 
-<script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "moments"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
+<script>window.__LIVE__=true;window.PAGE={"plain": true, "light": true, "scenes": [], "stages": [], "id": "moments"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
 <script src="/site/funnel.4609b25ec2.js"></script>
 <script src="/site/ui.581362056f.js"></script>
 <script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>

@@ -3,9 +3,12 @@
 // The model gets only register facts for that company (name, industry, town, date registered) and may not add others.
 export const GUARANTEE = "From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month's fee back for each one we miss."   // as on /tools/outbound-plan and /guarantee
 
-const str = (d, n) => ({ type: 'string', description: d, maxLength: n })
+const str = (d, n) => ({ type: 'string', description: d + ' (at most ' + n + ' characters)' })
+// Structured outputs reject length, count and pattern keywords: they are dropped here and enforced in shape().
+const DROP = ['maxLength', 'minLength', 'maxItems', 'minItems', 'pattern']
+export function apiSafe(x) { if (Array.isArray(x)) return x.map(apiSafe); if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).filter(([k]) => !DROP.includes(k)).map(([k, v]) => [k, apiSafe(v)])); return x }
 export function schema() {
-  return {
+  return apiSafe({
     type: 'object', additionalProperties: false, required: ['angle', 'touches', 'email'],
     properties: {
       angle: str('The one reason this buyer should talk now, one or two plain sentences', 300),
@@ -15,7 +18,7 @@ export function schema() {
         subject: str('Subject line, under 8 words, lower case is fine', 80),
         body: str('The first email, under 110 words, plain text, no links, signed "Best," with no name', 900) } },
     },
-  }
+  })
 }
 
 export function prompt(brief, target) {

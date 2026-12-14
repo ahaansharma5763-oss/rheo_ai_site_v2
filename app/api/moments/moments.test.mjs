@@ -1,7 +1,7 @@
 // node app/api/moments/moments.test.mjs  (Buying Moments scan, offline: no model, no network)
 import { shape, preview, schema, prompt, MOMENTS } from './brief.mjs'
 import { scan, pick, inRegions, pcArea, REGIONS } from './scan.mjs'
-import { shape as camp, prompt as campPrompt, GUARANTEE } from './campaign.mjs'
+import { shape as camp, prompt as campPrompt, GUARANTEE, schema as campSchema } from './campaign.mjs'
 import { sign, verify } from './token.mjs'
 import { SIC } from './sic.mjs'
 
@@ -68,6 +68,7 @@ ok(verify(t, 's3cret', 2000).domain === 'acme.com', 'token round trip')
 ok(verify(t, 'other', 2000) === null && verify(t.slice(0, -2) + 'xx', 's3cret', 2000) === null, 'wrong secret or tampered token refused')
 ok(verify(t, 's3cret', 1000 + 3 * 3600000) === null && verify('junk', 's3cret') === null, 'expired or junk refused')
 ok(Object.keys(MOMENTS).length === 6, 'six moment types')
+ok(!/"(maxLength|minLength|maxItems|minItems|pattern)"/.test(JSON.stringify([schema(), campSchema()])), 'schemas carry no keyword structured outputs reject (dry run 14 Dec: 400 on maxItems)')
 
 console.log(`moments: ${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
