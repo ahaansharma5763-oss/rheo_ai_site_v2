@@ -6,6 +6,7 @@ import { schema as briefSchema, prompt as briefPrompt, shape as briefShape, prev
 import { scan, pick, REGIONS } from './scan.mjs'
 import { schema as campSchema, prompt as campPrompt, shape as campShape, GUARANTEE } from './campaign.mjs'
 import { sign, verify } from './token.mjs'
+import { createHmac } from 'node:crypto'
 
 /**
  * Buying Moments scan (funnel session, 14 Dec 2026; Ahaan: "Yes, build it", "Yes, start Phase 1").
@@ -58,6 +59,27 @@ async function ask(key: string, model: string, system: string, user: string, sch
   return JSON.parse(text)
 }
 
+// The shared daily gate (n8n RD-21): one count for every server, so the caps hold. Fails closed: no answer, no call.
+// The visitor is counted by an HMAC of their IP and the day, never by the address itself.
+async function gate(req: NextRequest, kind: 'ai' | 'scan' | 'mail'): Promise<'ok' | 'who' | 'all' | 'down'> {
+  const url = process.env.GATE_URL, key = process.env.GATE_KEY, secret = process.env.MOMENTS_SECRET || ''
+  if (!url || !key) return 'down'
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
+  const day = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10)
+  const who = createHmac('sha256', secret).update(ip + '|' + day).digest('hex').slice(0, 32)
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gate-Key': key }, body: JSON.stringify({ kind, who }), signal: AbortSignal.timeout(4000), cache: 'no-store' })
+    const j = await r.json().catch(() => null) as { ok?: boolean; why?: string } | null
+    if (r.ok && j && j.ok === true) return 'ok'
+    return j && (j.why === 'who' || j.why === 'all') ? j.why : 'down'
+  } catch { return 'down' }
+}
+const GATED: Record<string, string> = {
+  who: 'You have run several scans today. Please try again tomorrow, or ask for your free list.',
+  all: 'The scan has reached its limit for today. Please try again tomorrow, or ask for your free list.',
+  down: 'The scan is not available right now. Ask for your free list instead and a person reads your site.',
+}
+
 function limited(req: NextRequest) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
   const recent = (HITS.get(ip) || []).filter(t => Date.now() - t < HOUR)
@@ -97,7 +119,7 @@ export async function POST(req: NextRequest) {
   if (clean(body.company_url, 200)) return fail(400, 'Bad request.')   // honeypot
 
   const key = process.env.MOMENTS_KEY, model = process.env.MOMENTS_MODEL, secret = process.env.MOMENTS_SECRET, chKey = process.env.COMPANIES_HOUSE_KEY
-  if (!key || !model || !secret || !chKey) return fail(503, REST, 'off')
+  if (!key || !model || !secret || !chKey || !process.env.GATE_URL || !process.env.GATE_KEY) return fail(503, REST, 'off')
   const step = clean(body.step, 10)
 
   if (step === 'read') {
@@ -106,6 +128,8 @@ export async function POST(req: NextRequest) {
     let brief = (READS.get(domain) && Date.now() - READS.get(domain)!.at < 6 * HOUR) ? READS.get(domain)!.brief : null
     if (!brief) {
       if (limited(req)) return fail(429, 'You have run a few scans in a short time. Please try again in an hour, or ask for your free list.', 'limit')
+      const g = await gate(req, 'ai')
+      if (g !== 'ok') return fail(g === 'down' ? 503 : 429, GATED[g], 'gate-' + g)
       const site = await readSite(domain)
       if (!site.ok) return fail(422, site.why === 'thin'
         ? 'Your homepage shows too little text for us to read. Ask for your free list and a person reads it.'
@@ -139,6 +163,8 @@ export async function POST(req: NextRequest) {
     if (outside) return json({ ok: true, outside: true, token: next, more: preview(tok.brief).more })
     if (!tok.brief.moments.some((m: { type: string }) => LIVE_MOMENTS.includes(m.type)) || !tok.brief.industries.length)
       return json({ ok: true, live: false, token: next, more: preview(tok.brief).more })
+    const g = await gate(req, 'scan')
+    if (g !== 'ok') return fail(g === 'down' ? 503 : 429, GATED[g], 'gate-' + g)
     try {
       const res = await runScan({ ...tok, regions }, chKey)
       // Before the gate: the count, the split and three in full. Nothing else.
@@ -153,15 +179,20 @@ export async function POST(req: NextRequest) {
     const email = clean(body.email, 254).toLowerCase(), name = clean(body.name, 80)
     if (!name) return fail(400, 'Please add your name.', 'name')
     if (!EMAIL.test(email)) return fail(400, 'Please check the email address.', 'email')
+    // Each sign-up sends an email from ahaan@rheoai.co.in: capped per visitor and per day, so it cannot be used to spam.
+    const gm = await gate(req, 'mail')
+    if (gm !== 'ok') return fail(gm === 'down' ? 503 : 429, GATED[gm], 'gate-' + gm)
     const regions = Array.isArray(tok.regions) ? tok.regions : []
     let res: Awaited<ReturnType<typeof scan>> | null = null
     const live = tok.brief.b2b !== 'no' && !(tok as { outside?: boolean }).outside && tok.brief.moments.some((m: { type: string }) => LIVE_MOMENTS.includes(m.type))
-    if (live && tok.brief.industries.length) { try { res = await runScan({ ...tok, regions }, chKey) } catch { res = null } }
+    if (live && tok.brief.industries.length && (await gate(req, 'scan')) === 'ok') { try { res = await runScan({ ...tok, regions }, chKey) } catch { res = null } }
     let campaign = null
-    try {
+    const g = await gate(req, 'ai')   // refused: the result still shows, without the AI-written campaign
+    if (g === 'ok') try {
       const target = res && res.all.length ? pick(res.all, 1)[0] : null
       const p = campPrompt(tok.brief, target)
-      campaign = { ...campShape(await ask(key, model, p.system, p.user + '\nTypical deal size: ' + (tok.deal || 'not sure'), campSchema(), 2000)), target: target ? target.number : '' }
+      const shaped = campShape(await ask(key, model, p.system, p.user + '\nTypical deal size: ' + (tok.deal || 'not sure'), campSchema(), 2000))
+      campaign = shaped ? { ...shaped, target: target ? target.number : '' } : null
     } catch (e) {
       console.error('[api/moments] campaign failed: ' + (e instanceof Anthropic.APIError ? 'api' + (e.status || '') : 'parse'))
     }

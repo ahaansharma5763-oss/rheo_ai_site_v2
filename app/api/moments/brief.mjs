@@ -64,7 +64,8 @@ export function prompt(domain, text) {
   return { system, user }
 }
 
-const clean = (s, n) => String(s || '').replace(/[–—]/g, ',').replace(/https?:\/\/\S+/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n)
+import { guard } from './guard.mjs'
+const clean = (s, n) => guard(String(s || '').replace(/\s+/g, ' '), n)
 const norm = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9%£$€' ]+/g, ' ').replace(/\s+/g, ' ').trim()
 
 // Keep only what we can stand behind: real codes, verbatim proof, known moment types.

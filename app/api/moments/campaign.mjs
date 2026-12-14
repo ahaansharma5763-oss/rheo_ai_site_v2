@@ -35,10 +35,13 @@ export function prompt(brief, target) {
   return { system, user }
 }
 
-const clean = (s, n) => String(s || '').replace(/[–—]/g, ',').replace(/https?:\/\/\S+|www\.\S+/g, '').replace(/[<>]/g, '').replace(/[ \t]+/g, ' ').trim().slice(0, n)
+import { guard, suspicious } from './guard.mjs'
+const clean = (s, n) => guard(s, n)
 export function shape(out) {
   const o = out && typeof out === 'object' ? out : {}
   const touches = (Array.isArray(o.touches) ? o.touches : []).slice(0, 3).map(t => ({ when: clean(t && t.when, 20), point: clean(t && t.point, 200) })).filter(t => t.point)
   const e = o.email && typeof o.email === 'object' ? o.email : {}
+  // An email body that echoes instructions is not shown or sent at all.
+  if (suspicious(o.angle) || suspicious(e.subject) || suspicious(e.body)) return null
   return { angle: clean(o.angle, 300), touches, email: { subject: clean(e.subject, 80), body: clean(e.body, 900) } }
 }
