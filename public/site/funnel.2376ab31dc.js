@@ -34,8 +34,9 @@
   function bookBar() {
     if (innerWidth >= 900 || /^\/(free-list|call)\/?$/.test(location.pathname)) return;
     const src = document.querySelector('a.nav-book'); if (!src) return;
+    const MAG = document.querySelector('#nav a[data-page="moments"], #nav a[data-page="oplan"]');   // the site's free offer (14 Dec)
     const bar = document.createElement('div'); bar.id = 'bookbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Book a call');
-    bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a>' + (/^\/tools\/outbound-plan\/?$/.test(location.pathname) ? '<button class="lnk" type="button" data-open>Free list</button>' : '<a class="lnk" href="/tools/outbound-plan">Free plan</a>');
+    bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a>' + (/^\/tools\/(outbound-plan|buying-moments)\/?$/.test(location.pathname) ? '<button class="lnk" type="button" data-open>Free list</button>' : (MAG && MAG.dataset.page === 'moments' ? '<a class="lnk" href="' + MAG.getAttribute('href') + '">Find companies</a>' : '<a class="lnk" href="/tools/outbound-plan">Free plan</a>'));
     document.body.appendChild(bar);
     const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk') || document.getElementById('op') || document.getElementById('bm');
     const inView = new Set();
@@ -56,7 +57,7 @@
     upd();
   }
   // /free-list is where the Meta ads land (Ahaan, 11 Dec: "Keep the free list"): that page keeps to what the ad offers.
-  if (/^\/free-list\/?$/.test(location.pathname)) document.querySelectorAll('.nav-book, #nav a[data-page="oplan"]').forEach(x => x.remove());
+  if (/^\/free-list\/?$/.test(location.pathname)) document.querySelectorAll('.nav-book, #nav a[data-page="oplan"], #nav a[data-page="moments"]').forEach(x => x.remove());
   // /agents sells AI agents, not meetings: the booking buttons there say "Book a call" (copy check, 11 Dec)
   const AGENTS = /^\/agents\/?$/.test(location.pathname); if (AGENTS) document.querySelectorAll('.nav-book').forEach(x => { x.textContent = 'Book a call'; });
   // One-screen free list (Phase 2): ask "where did you hear about us" only when the visit carries no source.
