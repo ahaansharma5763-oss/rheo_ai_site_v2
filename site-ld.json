@@ -91,6 +91,9 @@
   "cmp-aisdr": "guides"
  },
  "breadcrumbNames": {
+  "about": "About Rheo AI",
+  "privacy": "Privacy",
+  "call": "Book a call",
   "guides": "Guides",
   "cmp-sdr": "Outsourced SDR or in-house",
   "g-agency": "Choosing a cold email agency",
