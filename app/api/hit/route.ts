@@ -7,7 +7,8 @@ import { NextRequest } from 'next/server'
  *
  * What is counted: the event, the page, the landing page, the referring site's host, the utm tags, which form, phone or
  * wide screen, and whether this was the first page of the visit. Nothing that identifies a person: no IP, no user agent,
- * no cookie, no id, no form contents. The user agent is read only to skip crawlers and is never forwarded.
+ * no cookie, no id, no form contents. The user agent is read only to skip crawlers and to mark likely Meta ad checks
+ * (flag 'suspect'), and is never forwarded.
  * Always answers 204: a counter must never break or slow a page.
  */
 
@@ -19,7 +20,12 @@ const KEYS: Record<string, number> = {
   event: 20, path: 80, landing: 80, ref: 120, utm_source: 120, utm_medium: 120, utm_campaign: 120, utm_content: 120,
   form: 20, screen: 8,
 }
-const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|vercel-screenshot|curl|wget|python/i
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|meta-external|facebookcatalog|vercel-screenshot|curl|wget|python/i
+// Meta's own landing-page checks (seen 13 Dec after an ad edit: same script twice, no referrer, a form sent before it
+// was started) carry the ad's tags but come neither from instagram.com or facebook.com nor from their in-app browsers.
+// Such hits are kept and marked 'suspect', never dropped, so a real visit opened outside the app still counts.
+const META_TAG = /^(meta|facebook|fb|instagram|ig)$/i
+const META_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/
 
 const none = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
 
@@ -47,6 +53,7 @@ export async function POST(req: NextRequest) {
     Object.entries(KEYS).map(([k, n]) => [k, clean(body[k], n)]).filter(([, v]) => v)
   )
   hit.first = body.first === true
+  if (META_TAG.test(String(hit.utm_source || '')) && !hit.ref && !META_APP.test(req.headers.get('user-agent') || '')) hit.flag = 'suspect'
   // Local runs only: FORECAST_FORCE_TEST is never set in Vercel. Marks the hit TEST.
   hit.test = process.env.FORECAST_FORCE_TEST === '1'
 

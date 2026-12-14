@@ -90,6 +90,13 @@
   }
   window.rheoHit = hit;
   hit('view');
+  // Engaged (14 Dec, dashboard request): once per page, after 15 seconds on screen or a scroll past the first screen,
+  // so a bounce can be told from a read.
+  let engaged = false, seen = 0;
+  const engage = () => { if (engaged) return; engaged = true; clearInterval(tick); removeEventListener('scroll', onScroll); hit('engaged'); };
+  const onScroll = () => { if (scrollY > innerHeight) engage(); };
+  const tick = setInterval(() => { if (document.visibilityState === 'visible' && ++seen >= 15) engage(); }, 1000);
+  addEventListener('scroll', onScroll, { passive: true });
   const FORMS = /^(form|fc|fc-mail|ec|ec-mail|op|mk|bd-form|calc)$/, started = new Set();
   const onStart = e => { const f = e.target && e.target.closest && e.target.closest('form[id]'); if (!f || !FORMS.test(f.id) || started.has(f.id)) return; started.add(f.id); hit('form_start', f.id); };
   document.addEventListener('input', onStart, true); document.addEventListener('change', onStart, true);
