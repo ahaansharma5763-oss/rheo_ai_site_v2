@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { gate, ownOrigin, GATE_MESSAGE } from '@/lib/gate'
 
 /**
  * Email-only sign-up for the free tools (funnel, 2026-12-08; Ahaan approved decision 4.2). First tool: the 2027 buying
@@ -33,6 +34,7 @@ const bad = (message: string, fields?: string[]) => NextResponse.json({ ok: fals
 const notForwarded = () => NextResponse.json({ ok: false, message: 'Not forwarded.' }, { status: 502 })
 
 export async function POST(req: NextRequest) {
+  if (!ownOrigin(req)) return NextResponse.json({ ok: false, message: 'Not allowed.' }, { status: 403 })   // security audit, 14 Dec
   let body: Record<string, unknown>
   try {
     const raw = await req.text()
@@ -60,6 +62,12 @@ export async function POST(req: NextRequest) {
       )
     : {}
 
+  // Every sign-up makes ahaan@rheoai.co.in send an email: a daily cap per visitor and for the site, so a script cannot
+  // use this form to mail strangers (security audit, 14 Dec). If the gate cannot be reached the sign-up still goes
+  // through: losing a real lead costs more, and RD-18/RD-16 run on the same server anyway.
+  const g = await gate(req, 'mail')
+  if (g === 'who' || g === 'all') return NextResponse.json({ ok: false, message: GATE_MESSAGE }, { status: 429 })
+  if (g === 'down') console.error('[api] gate unreachable; sign-up allowed')
   const target = process.env.OPTIN_WEBHOOK_URL
   const key = process.env.OPTIN_WEBHOOK_KEY
   if (!target || !key) {

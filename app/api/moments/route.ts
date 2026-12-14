@@ -6,7 +6,8 @@ import { schema as briefSchema, prompt as briefPrompt, shape as briefShape, prev
 import { scan, pick, REGIONS } from './scan.mjs'
 import { schema as campSchema, prompt as campPrompt, shape as campShape, GUARANTEE } from './campaign.mjs'
 import { sign, verify } from './token.mjs'
-import { createHmac } from 'node:crypto'
+import { gate } from '@/lib/gate'
+import { guard } from './guard.mjs'
 
 /**
  * Buying Moments scan (funnel session, 14 Dec 2026; Ahaan: "Yes, build it", "Yes, start Phase 1").
@@ -59,21 +60,6 @@ async function ask(key: string, model: string, system: string, user: string, sch
   return JSON.parse(text)
 }
 
-// The shared daily gate (n8n RD-21): one count for every server, so the caps hold. Fails closed: no answer, no call.
-// The visitor is counted by an HMAC of their IP and the day, never by the address itself.
-async function gate(req: NextRequest, kind: 'ai' | 'scan' | 'mail'): Promise<'ok' | 'who' | 'all' | 'down'> {
-  const url = process.env.GATE_URL, key = process.env.GATE_KEY, secret = process.env.MOMENTS_SECRET || ''
-  if (!url || !key) return 'down'
-  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
-  const day = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10)
-  const who = createHmac('sha256', secret).update(ip + '|' + day).digest('hex').slice(0, 32)
-  try {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gate-Key': key }, body: JSON.stringify({ kind, who }), signal: AbortSignal.timeout(4000), cache: 'no-store' })
-    const j = await r.json().catch(() => null) as { ok?: boolean; why?: string } | null
-    if (r.ok && j && j.ok === true) return 'ok'
-    return j && (j.why === 'who' || j.why === 'all') ? j.why : 'down'
-  } catch { return 'down' }
-}
 const GATED: Record<string, string> = {
   who: 'You have run several scans today. Please try again tomorrow, or ask for your free list.',
   all: 'The scan has reached its limit for today. Please try again tomorrow, or ask for your free list.',
@@ -109,7 +95,7 @@ function purge() {
 export async function POST(req: NextRequest) {
   purge()
   const origin = req.headers.get('origin') || ''
-  if (origin && !/^https?:\/\/(localhost(:\d+)?|(www\.)?rheoai\.co\.in|[a-z0-9-]+\.vercel\.app)$/i.test(origin)) return fail(403, 'Not allowed.')
+  if (!/^(https:\/\/(www\.)?rheoai\.co\.in|http:\/\/localhost(:\d+)?)$/i.test(origin)) return fail(403, 'Not allowed.')   // own site only (audit, 14 Dec)
   let body: Record<string, unknown> = {}
   try {
     const raw = await req.text()
@@ -152,13 +138,15 @@ export async function POST(req: NextRequest) {
 
   if (step === 'scan') {
     // The visitor may correct the two lines we read; codes and moments stay as read.
-    const sells = clean(body.sells, 200), buyers = clean(body.buyers, 200)
+    // Visitor corrections get the same filter as AI text, and an edited result never sends on its own (security audit, 14 Dec).
+    const sells = guard(clean(body.sells, 200), 200), buyers = guard(clean(body.buyers, 200), 200)
+    const edited = !!(sells || buyers) || !!(tok as { edited?: boolean }).edited
     if (sells) tok.brief.sells = sells
     if (buyers) tok.brief.buyers = buyers
     const outside = body.regions === 'outside'
     const regions = Array.isArray(body.regions) ? [...new Set(body.regions.map(String).filter(r => r in REGIONS))] : []
     const deal = DEALS.includes(String(body.deal)) ? String(body.deal) : 'not sure'
-    const next = sign({ domain: tok.domain, brief: tok.brief, regions, deal, outside }, secret)
+    const next = sign({ domain: tok.domain, brief: tok.brief, regions, deal, outside, edited }, secret)
     if (tok.brief.b2b === 'no') return json({ ok: true, consumer: true, token: next })
     if (outside) return json({ ok: true, outside: true, token: next, more: preview(tok.brief).more })
     if (!tok.brief.moments.some((m: { type: string }) => LIVE_MOMENTS.includes(m.type)) || !tok.brief.industries.length)
@@ -176,7 +164,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (step === 'unlock') {
-    const email = clean(body.email, 254).toLowerCase(), name = clean(body.name, 80)
+    const email = clean(body.email, 254).toLowerCase(), name = guard(clean(body.name, 80), 80).replace(/[^\p{L}\p{M}' .-]/gu, '').trim()
     if (!name) return fail(400, 'Please add your name.', 'name')
     if (!EMAIL.test(email)) return fail(400, 'Please check the email address.', 'email')
     // Each sign-up sends an email from ahaan@rheoai.co.in: capped per visitor and per day, so it cannot be used to spam.
@@ -197,7 +185,7 @@ export async function POST(req: NextRequest) {
       console.error('[api/moments] campaign failed: ' + (e instanceof Anthropic.APIError ? 'api' + (e.status || '') : 'parse'))
     }
     const companies = res ? res.all.slice(0, 200) : []
-    const result = { domain: tok.domain, brief: tok.brief, regions, deal: tok.deal || 'not sure', from: res ? res.from : '', to: res ? res.to : '',
+    const result = { domain: tok.domain, edited: !!(tok as { edited?: boolean }).edited, brief: tok.brief, regions, deal: tok.deal || 'not sure', from: res ? res.from : '', to: res ? res.to : '',
       total: res ? res.total : 0, counts: res ? res.counts : [], companies, campaign, guarantee: GUARANTEE }
 
     // RD-18 saves the sign-up and emails the full result (Loops for the Monday update comes with Phase 2).

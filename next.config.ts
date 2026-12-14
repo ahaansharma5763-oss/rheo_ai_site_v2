@@ -38,6 +38,17 @@ const nextConfig: NextConfig = {
         source: "/site/:file([a-z-]+\\.[0-9a-f]{10}\\.(?:css|js|png))",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // Security audit (14 Dec 2026): safe headers on every response. A full script CSP is a separate, tested step.
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        ],
+      },
     ];
   },
   async redirects() {

@@ -16,7 +16,7 @@ export function privateIp(ip) {
   }
   const x = ip.toLowerCase()
   if (x.startsWith('::ffff:')) return privateIp(x.slice(7))
-  return x === '::1' || x === '::' || x.startsWith('fc') || x.startsWith('fd') || x.startsWith('fe80') || x.startsWith('ff')
+  return x === '::1' || x === '::' || x.startsWith('fc') || x.startsWith('fd') || x.startsWith('fe80') || x.startsWith('ff') || x.startsWith('64:ff9b:')   // NAT64 too (audit)
 }
 
 async function publicHost(host) {
@@ -53,7 +53,8 @@ export function htmlText(html) {
 export async function readSite(domain, fetchImpl = fetch) {
   let url = 'https://' + domain + '/'
   for (let hop = 0; hop < 4; hop++) {
-    const host = new URL(url).hostname
+    const u0 = new URL(url), host = u0.hostname
+    if (!/^https?:$/.test(u0.protocol) || (u0.port && !['80', '443'].includes(u0.port))) return { ok: false, why: 'host' }   // web ports only (audit, 14 Dec)
     if (!(await publicHost(host))) return { ok: false, why: 'host' }
     let res
     try {

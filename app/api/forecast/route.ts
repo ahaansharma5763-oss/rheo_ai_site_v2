@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { gate, ownOrigin, GATE_MESSAGE } from '@/lib/gate'
 // Every market and five currencies since 2026-12-08 (Ahaan). Must match the form (deep/src/parts/form.html, ui.js BANDS)
 // and RD-16's MARKETS and BANDS (raw/build-operator/specs/reply-desk/n8n/rd16-nodes.js).
 const MARKETS = ['UAE', 'Saudi Arabia', 'Qatar', 'Rest of GCC', 'India', 'UK and Ireland', 'Rest of Europe', 'North America',
@@ -52,6 +53,7 @@ function bad(message: string, fields?: string[]) {
 const notForwarded = () => NextResponse.json({ ok: false, message: 'Not forwarded.' }, { status: 502 })
 
 export async function POST(req: NextRequest) {
+  if (!ownOrigin(req)) return NextResponse.json({ ok: false, message: 'Not allowed.' }, { status: 403 })   // security audit, 14 Dec
   let body: Record<string, unknown>
   try {
     const raw = await req.text()
@@ -90,6 +92,12 @@ export async function POST(req: NextRequest) {
   if (!SITE.test(text.website)) return bad('Please check the website address.', ['website'])
   if (text.phone && !PHONE.test(text.phone)) return bad('Please check the phone number.', ['phone'])
 
+  // Every sign-up makes ahaan@rheoai.co.in send an email: a daily cap per visitor and for the site, so a script cannot
+  // use this form to mail strangers (security audit, 14 Dec). If the gate cannot be reached the sign-up still goes
+  // through: losing a real lead costs more, and RD-18/RD-16 run on the same server anyway.
+  const g = await gate(req, 'mail')
+  if (g === 'who' || g === 'all') return NextResponse.json({ ok: false, message: GATE_MESSAGE }, { status: 429 })
+  if (g === 'down') console.error('[api] gate unreachable; sign-up allowed')
   const target = process.env.FORECAST_WEBHOOK_URL
   const key = process.env.FORECAST_WEBHOOK_KEY
   if (!target || !key) {
