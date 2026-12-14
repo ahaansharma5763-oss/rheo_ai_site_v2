@@ -2,6 +2,11 @@ import type { MetadataRoute } from 'next'
 
 const BASE = 'https://rheoai.co.in'
 
+/* Real last-change dates per page, kept by deep/build.py --prod (site-lastmod.json: a fingerprint of each built
+ * page and the day it last changed). A page with no entry gets no lastmod rather than the build time. */
+import LASTMOD from '../site-lastmod.json'
+const LM: Record<string, { date: string | null }> = LASTMOD
+
 /* The live routes only. Redirected and dark routes (/kai, /nami, /pilot,
  * /managed-outbound and the rest in next.config.ts) stay out. */
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
@@ -25,10 +30,9 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
   return ROUTES.map(r => ({
     url: `${BASE}${r.path === '/' ? '' : r.path}`,
-    lastModified,
+    ...(LM[r.path]?.date ? { lastModified: LM[r.path].date as string } : {}),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }))

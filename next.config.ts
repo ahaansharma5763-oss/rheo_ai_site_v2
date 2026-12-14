@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
       // The old /work case studies were illustrative, never client results. They stay gone.
       { source: "/work", destination: "/agents", permanent: true },
       { source: "/work/:slug*", destination: "/agents", permanent: true },
+      // SEO (2026-12-14): /case-studies was planned in July and never built; Google found it and logged a 404 (GSC audit, 14 Dec).
+      { source: "/case-studies", destination: "/agents", permanent: true },
+      { source: "/case-studies/:slug*", destination: "/agents", permanent: true },
       { source: "/kai", destination: "/", permanent: false },
       { source: "/nami", destination: "/", permanent: false },
       { source: "/pulse", destination: "/", permanent: true },
