@@ -11,8 +11,7 @@ const LM: Record<string, { date: string | null }> = LASTMOD
  * /managed-outbound and the rest in next.config.ts) stay out. */
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
-  { path: '/outbound', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/agents', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/process', priority: 0.9, changeFrequency: 'weekly' }, // paper and ink, 2026-12-15: replaces /outbound
   { path: '/free-list', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/call', priority: 0.6, changeFrequency: 'monthly' },

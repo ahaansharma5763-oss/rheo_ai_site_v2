@@ -123,17 +123,17 @@
     "inLanguage": "en"
    }
   ],
-  "outbound": [
+  "process": [
    {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://rheoai.co.in/outbound#service",
+    "@id": "https://rheoai.co.in/process#service",
     "name": "Managed outbound for B2B firms",
     "serviceType": "Managed outbound lead generation and appointment setting",
     "provider": {
      "@id": "https://rheoai.co.in/#org"
     },
-    "url": "https://rheoai.co.in/outbound",
+    "url": "https://rheoai.co.in/process",
     "description": "A client acquisition channel run inside your business, in your name: we find B2B companies with a dated, public reason to talk, write to the person who signs, answer every reply and book the meetings. Your main email is never touched.",
     "audience": {
      "@type": "BusinessAudience",
@@ -143,24 +143,6 @@
      "@type": "WebPage",
      "url": "https://rheoai.co.in/guarantee",
      "name": "10 qualified meetings a month, or a refund"
-    }
-   }
-  ],
-  "agents": [
-   {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": "https://rheoai.co.in/agents#service",
-    "name": "AI agents that work from your real records",
-    "serviceType": "AI agent development",
-    "provider": {
-     "@id": "https://rheoai.co.in/#org"
-    },
-    "url": "https://rheoai.co.in/agents",
-    "description": "AI agents that answer enquiries, follow up and find records from a business's real prices and rules. The business keeps its number and its team, and a person stays in charge.",
-    "audience": {
-     "@type": "BusinessAudience",
-     "audienceType": "Businesses"
     }
    }
   ]
@@ -175,6 +157,7 @@
   "cmp-aisdr": "guides"
  },
  "breadcrumbNames": {
+  "process": "Our process",
   "about": "About Rheo AI",
   "privacy": "Privacy",
   "call": "Book a call",

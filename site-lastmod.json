@@ -1,11 +1,11 @@
 {
  "/": {
   "date": "2026-12-15",
-  "hash": "6305052fa42a"
+  "hash": "62299846c0c2"
  },
  "/about": {
   "date": "2026-12-15",
-  "hash": "7547935a6029"
+  "hash": "e12b00bbcdd4"
  },
  "/agents": {
   "date": "2026-12-15",
@@ -13,35 +13,35 @@
  },
  "/call": {
   "date": "2026-12-15",
-  "hash": "8bc7e0cd9597"
+  "hash": "ecdb78bd645f"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
   "date": "2026-12-15",
-  "hash": "dc7ba39c761a"
+  "hash": "762ffef410f9"
  },
  "/compare/outsourced-sdr-vs-in-house": {
   "date": "2026-12-15",
-  "hash": "82dd54d1eb5c"
+  "hash": "3abac6383ef6"
  },
  "/free-list": {
   "date": "2026-12-15",
-  "hash": "6f6e4fa3d8d2"
+  "hash": "fec211965d28"
  },
  "/guarantee": {
   "date": "2026-12-15",
-  "hash": "ef9ccd28b4f0"
+  "hash": "05631538e0b4"
  },
  "/guarantee-terms": {
   "date": "2026-12-15",
-  "hash": "b4f0ca83a247"
+  "hash": "2f4c9c99af6d"
  },
  "/guides": {
   "date": "2026-12-15",
-  "hash": "446f520e120e"
+  "hash": "33a008929f09"
  },
  "/guides/choosing-a-cold-email-agency": {
   "date": "2026-12-15",
-  "hash": "9876e1819871"
+  "hash": "198f59446323"
  },
  "/outbound": {
   "date": "2026-12-15",
@@ -49,26 +49,30 @@
  },
  "/privacy": {
   "date": "2026-12-15",
-  "hash": "43b37680c904"
+  "hash": "f14232210a4c"
+ },
+ "/process": {
+  "date": "2026-12-15",
+  "hash": "f4207f1645ce"
  },
  "/tools/2027-buying-dates": {
   "date": "2026-12-15",
-  "hash": "8bf7b2a2a9ae"
+  "hash": "712299747916"
  },
  "/tools/buying-moments": {
   "date": "2026-12-15",
-  "hash": "42db94c6a0d4"
+  "hash": "44f5de58f3a9"
  },
  "/tools/email-safety-check": {
   "date": "2026-12-15",
-  "hash": "f89b6b5d7122"
+  "hash": "4d6d92850274"
  },
  "/tools/fit-check": {
   "date": "2026-12-15",
-  "hash": "39445c341208"
+  "hash": "78be60b0550f"
  },
  "/tools/outbound-plan": {
   "date": "2026-12-15",
-  "hash": "1cab51a8a95d"
+  "hash": "1603c7082d7e"
  }
 }

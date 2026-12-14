@@ -4,8 +4,7 @@ import type { NextConfig } from "next";
 // raw/site-revamp-2026-10-30/deep/build.py --prod (see README).
 const PAGES: Record<string, string> = {
   "/": "index",
-  "/outbound": "outbound",
-  "/agents": "agents",
+  "/process": "process", // paper and ink, 2026-12-15: replaces /outbound
   "/free-list": "list",
   "/about": "about",
   "/call": "call",
@@ -55,22 +54,25 @@ const nextConfig: NextConfig = {
     return [
       // GEO (2026-12-08): one host. www.rheoai.co.in served a 200 copy of the site; send it to the bare domain (308).
       { source: "/:path*", has: [{ type: "host", value: "www.rheoai.co.in" }], destination: "https://rheoai.co.in/:path*", permanent: true },
-      { source: "/ava", destination: "/agents", permanent: true },
-      { source: "/sales-engineer", destination: "/agents", permanent: true },
-      { source: "/what-we-build", destination: "/agents", permanent: true },
+      { source: "/ava", destination: "/", permanent: true },
+      { source: "/sales-engineer", destination: "/", permanent: true },
+      { source: "/what-we-build", destination: "/", permanent: true },
       // The old /work case studies were illustrative, never client results. They stay gone.
-      { source: "/work", destination: "/agents", permanent: true },
-      { source: "/work/:slug*", destination: "/agents", permanent: true },
+      { source: "/work", destination: "/", permanent: true },
+      { source: "/work/:slug*", destination: "/", permanent: true },
       // SEO (2026-12-14): /case-studies was planned in July and never built; Google found it and logged a 404 (GSC audit, 14 Dec).
-      { source: "/case-studies", destination: "/agents", permanent: true },
-      { source: "/case-studies/:slug*", destination: "/agents", permanent: true },
+      { source: "/case-studies", destination: "/", permanent: true },
+      { source: "/case-studies/:slug*", destination: "/", permanent: true },
       { source: "/kai", destination: "/", permanent: false },
       { source: "/nami", destination: "/", permanent: false },
       { source: "/pulse", destination: "/", permanent: true },
       { source: "/pilot", destination: "/", permanent: true },
       { source: "/okeanos", destination: "/", permanent: true },
       { source: "/revival-sprint", destination: "/", permanent: true },
-      { source: "/managed-outbound", destination: "/outbound", permanent: true },
+      // Paper and ink (2026-12-15, Ahaan): the home page is the outreach page, /process says how the work is done, and the AI agents page is gone for now.
+      { source: "/outbound", destination: "/process", permanent: true },
+      { source: "/managed-outbound", destination: "/process", permanent: true },
+      { source: "/agents", destination: "/", permanent: false },
       // Decks and posts say /forecast; the page is the free list. Not permanent, in case the name changes back.
       { source: "/forecast", destination: "/free-list", permanent: false },
       { source: "/book", destination: "/call", permanent: false },

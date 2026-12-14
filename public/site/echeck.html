@@ -3,24 +3,30 @@
 <title>Cold email safety check: SPF, DKIM, DMARC | Rheo AI</title>
 <meta name="description" content="Type your domain and see, in plain words, whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, a few seconds, public records only.">
 <link rel="canonical" href="https://rheoai.co.in/tools/email-safety-check">
-<meta name="theme-color" content="#050E1D">
+<meta name="theme-color" content="#F4EDDF">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Cold email safety check: SPF, DKIM, DMARC | Rheo AI"><meta property="og:description" content="Type your domain and see, in plain words, whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, a few seconds, public records only."><meta property="og:url" content="https://rheoai.co.in/tools/email-safety-check"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cold email safety check: SPF, DKIM, DMARC | Rheo AI"><meta name="twitter:description" content="Type your domain and see, in plain words, whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, a few seconds, public records only."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
 <link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/style.a144b34b40.css">
+<link rel="stylesheet" href="/site/style.36d80fea73.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Cold email safety check: SPF, DKIM, DMARC", "item": "https://rheoai.co.in/tools/email-safety-check"}]}</script>
-</head><body class="plain">
-<canvas id="world" aria-hidden="true"></canvas>
-<div id="ring" aria-hidden="true"></div>
-<svg id="leaders" aria-hidden="true"></svg>
+</head><body class="plain hl pp">
 <header id="nav">
   <a class="logo" href="/"><img src="/site/logo96.png" alt=""><span>RHEO AI</span></a>
   <nav aria-label="Main">
-    <a href="/outbound" data-page="outbound">Outreach</a>
+    <a href="/process" data-page="process">Our process</a>
     <a href="/guarantee" data-page="guarantee">Guarantee</a>
-    <a href="/agents" data-page="agents">AI agents</a>
+    <div class="nav-dd"><button type="button" aria-haspopup="true">Free tools<i></i></button>
+      <div class="dd">
+        <a href="/tools/buying-moments">Find companies<span>New companies in your buyer industries, on screen in about a minute.</span></a>
+        <a href="/tools/outbound-plan">Outbound plan<span>How many people to reach for your meetings target.</span></a>
+        <a href="/free-list">Free list<span>Up to 10 companies, in two working days.</span></a>
+        <a href="/tools/fit-check">Fit check<span>Five questions. The answer shows on screen.</span></a>
+        <a href="/tools/email-safety-check">Email safety check<span>Type your domain and see how it is set up.</span></a>
+        <a href="/tools/2027-buying-dates">2027 buying dates<span>Public deadlines that make businesses buy.</span></a>
+      </div>
+    </div>
+    <a href="/guides" data-page="guides">Guides</a>
     <a href="/about" data-page="about">About</a>
-    <a href="/tools/buying-moments" data-page="moments">Find companies, free</a>
     <a class="btn btn-s nav-book" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a>
     <button class="m-btn" type="button" id="mbtn" aria-expanded="false" aria-controls="mlist">Menu</button>
   </nav>
@@ -28,71 +34,51 @@
 <div id="mlist" hidden>
   <a class="m-book" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a>
   <a href="/">Home</a>
-  <a href="/outbound">Outreach</a>
+  <a href="/process">Our process</a>
   <a href="/guarantee">Guarantee</a>
-  <a href="/agents">AI agents</a>
-  <a href="/tools/buying-moments">Find companies, free</a>
+  <a href="/guides">Guides</a>
   <a href="/about">About</a>
   <span class="m-h">Free tools</span>
+  <a href="/tools/buying-moments">Find companies</a>
+  <a href="/tools/outbound-plan">Outbound plan</a>
   <a href="/free-list">Free list</a>
-  <a href="/tools/fit-check">Guarantee fit check</a>
-  <a href="/tools/email-safety-check">Cold email safety check</a>
+  <a href="/tools/fit-check">Fit check</a>
+  <a href="/tools/email-safety-check">Email safety check</a>
   <a href="/tools/2027-buying-dates">2027 buying dates</a>
 </div>
-<aside id="rail" aria-label="Chapters"></aside>
-<main id="main" class="doc fc ec">
-  <style>
-    .ec .ec-form{display:flex;flex-wrap:wrap;gap:10px;max-width:40rem}
-    .ec .ec-form input,.ec .fc-mail-row input{flex:1 1 240px;min-height:48px;padding:11px 12px;background:rgba(5,14,29,.5);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34);color:var(--fg);font:400 1rem/1.3 var(--sans)}
-    .ec .ec-form input:focus,.ec .fc-mail-row input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--foam)}
-    .ec input.bad{box-shadow:inset 0 0 0 2px #D96A6A}
-    .ec .err{margin:8px 0 0;color:#D96A6A;font-size:.9375rem}
-    .ec .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 var(--gold);background:rgba(5,14,29,.62)}
-    .ec .out h2{font:400 italic clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--serif);color:var(--fg);margin:0 0 6px;letter-spacing:0}
-    .ec .ec-dom{color:var(--mist);margin:0 0 18px;font-size:.9375rem}
-    .ec .ec-rows{display:grid;gap:12px;margin:0 0 22px;padding:0;list-style:none}
-    .ec .ec-rows li{display:grid;grid-template-columns:5.2em 6.5em minmax(0,1fr);gap:12px;padding:0;align-items:baseline}
-    .ec .ec-rows li::before{display:none}
-    .ec .ec-rows b{font-weight:500;color:var(--fg)}
-    .ec .ec-rows .st{font-weight:500}
-    .ec .ec-rows .fix .st{color:#D96A6A}.ec .ec-rows .improve .st,.ec .ec-rows .unknown .st,.ec .ec-rows .note .st{color:var(--hi)}.ec .ec-rows .pass .st{color:var(--foam)}
-    @media (max-width:560px){.ec .ec-rows li{grid-template-columns:4.4em minmax(0,1fr)}.ec .ec-rows li span:last-child{grid-column:1/-1}}
-    .ec .fc-mail{margin-top:clamp(22px,3.4vh,30px);padding-top:clamp(18px,3vh,24px);box-shadow:inset 0 1px 0 var(--line);display:grid;gap:12px}
-    .ec .fc-mail-h{margin:0;color:var(--fg);font-weight:500}
-    .ec .fc-mail-row{display:flex;flex-wrap:wrap;gap:10px}
-    .ec .fc-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--fg2);font-size:.9375rem;line-height:1.4}
-    .ec .fc-tick input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--foam)}
-    .ec .fc-mail .small{margin:0;color:var(--mist);font-size:.875rem}
-    .ec .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-    .ec .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-    .ec .fc-sent{margin:clamp(22px,3.4vh,30px) 0 0;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg)}
-    .ec .cta-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:6px}
-  </style>
-  <header class="doc-head">
-    <p class="label">Cold email safety check</p>
-    <h1>Is your domain&rsquo;s email <em>set up properly?</em></h1>
-    <p class="lead">Type your domain. We read its public email records (SPF, DKIM, DMARC and MX) and tell you in plain words what passes and what to fix. It takes a few seconds.</p>
-    <p class="lead">A pass means the records are in order. It does not make cold email from your main domain a good idea.</p>
-    <p class="note">We read only public DNS records. Nothing is sent from your domain, and we keep nothing unless you ask for the fix list.</p>
-  </header>
-  <section class="doc-sec"><h2>Your domain</h2><div class="doc-body">
+<main id="main" class="pp-main fc ec ecp">
+
+<section class="pp-hero ecp-hero" aria-labelledby="ec-h1">
+  <canvas class="pp-ink" data-ink="river" aria-hidden="true"></canvas>
+  <div class="pp-wrap">
+    <p class="pp-eye">Email safety check</p>
+    <h1 id="ec-h1">Is your company email <em>set up properly?</em></h1>
+    <p class="pp-line">Type your domain. In a few seconds, see in plain words which email records pass and what to fix.</p>
+    <div class="ecp-tool">
     <form class="ec-form" id="ec" novalidate aria-label="Check a domain">
       <label for="ec-d" class="vh">Your main company domain</label>
       <input id="ec-d" name="domain" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required>
       <button class="btn" type="submit" id="ec-go">Check my domain</button>
     </form>
     <p class="err" id="ec-err" hidden role="alert"></p>
-  </div></section>
-  <section class="doc-sec" aria-live="polite"><h2>Your answer</h2><div class="doc-body">
-    <p class="prog" id="ec-prog">Enter a domain to see the answer here.</p>
+    </div>
+    <p class="note ecp-priv">We read only public DNS records. Nothing is sent from your domain, and we keep nothing unless you ask for the fix list.</p>
+  </div>
+</section>
+
+<section class="pp-sec ecp-res-sec" id="answer" aria-labelledby="ec-ans">
+  <div class="pp-wrap pp-narrow">
+  <div class="ecp-res" aria-live="polite">
+    <h2 id="ec-ans">Your answer</h2>
+    <p class="prog" id="ec-prog">Your answer shows here once you check a domain.</p>
     <div class="out" id="ec-out" hidden>
       <h2 id="ec-h"></h2>
       <p class="ec-dom" id="ec-dom"></p>
       <ul class="ec-rows" id="ec-rows"></ul>
-      <p>When we run outreach for you, your main email is never used: we send from separate domains we set up and warm, so this check is about your own day-to-day email.</p>
-      <div class="cta-row"><a class="lnk" href="/tools/buying-moments">Find companies to sell to, free</a><a class="lnk" href="/outbound">How our outreach works</a></div>
+      <p class="ec-ours">When we run outreach for you, we never use your main email. We send from separate domains we set up and warm, so this check is about your day-to-day email.</p>
+      <div class="cta-row"><a class="lnk" href="/tools/buying-moments">Find companies to sell to, free</a><a class="lnk" href="/process">See our process</a></div>
       <form class="fc-mail" id="ec-mail" novalidate aria-label="Email me the fix list">
-        <p class="fc-mail-h">Want the steps to fix each one?</p>
+        <p class="fc-mail-h">Get the steps to fix each one.</p>
         <div class="fc-mail-row"><label for="ec-email" class="vh">Work email</label><input id="ec-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@yourcompany.com" required><button class="btn" type="submit" id="ec-send">Email me the fix list</button></div>
         <label class="fc-tick" for="ec-nurture"><input type="checkbox" id="ec-nurture" value="yes"><span>Also send me one dated fact a month that touches my buyers. <span class="note">Optional. Unsubscribe any time.</span></span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input id="ec-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -101,13 +87,46 @@
       </form>
       <p class="fc-sent" id="ec-sent" hidden tabindex="-1"></p>
     </div>
-  </div></section>
-  <section class="doc-sec"><h2>What each record does</h2><div class="doc-body"><ul>
-    <li><b>SPF</b> lists the servers allowed to send email for your domain.</li>
-    <li><b>DKIM</b> signs each email, so a receiving server can tell it was not changed on the way.</li>
-    <li><b>DMARC</b> tells receiving servers what to do with email that fails those checks, and sends you reports.</li>
-    <li><b>MX</b> says where your domain receives email, including replies.</li>
-  </ul><p>We look for DKIM under the names many email providers use. If yours uses another name, we may not find it: your provider can confirm it.</p></div></section>
+  </div>
+    <p class="pp-body">A pass means the records are in order. It does not make cold email from your main domain a good idea.</p>
+  </div>
+</section>
+
+<section class="pp-sec" id="get" aria-labelledby="ec-get">
+  <div class="pp-wrap">
+    <p class="pp-eye">What you get</p>
+    <h2 id="ec-get">Four records, <em>in plain words.</em></h2>
+    <ul class="pp-items" data-n="3">
+      <li><b>Four records checked</b><span>SPF, DKIM, DMARC and MX, each marked as passing, to tighten or to fix.</span></li>
+      <li><b>Plain words</b><span>One line on what each result means for your email.</span></li>
+      <li><b>The fix list</b><span>The steps for each one, emailed within a few minutes if you ask.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pp-sec" id="records" aria-labelledby="ec-rec">
+  <div class="pp-wrap">
+    <p class="pp-eye">The four records</p>
+    <h2 id="ec-rec">What each record does.</h2>
+    <ul class="pp-items" data-n="4">
+      <li><b>SPF</b><span>Lists the servers allowed to send email for your domain.</span></li>
+      <li><b>DKIM</b><span>Signs each email, so a receiving server can tell it was not changed on the way.</span></li>
+      <li><b>DMARC</b><span>Tells receiving servers what to do with email that fails those checks, and sends you reports.</span></li>
+      <li><b>MX</b><span>Says where your domain receives email, including replies.</span></li>
+    </ul>
+    <p class="pp-body">We look for DKIM under the names many email providers use. If yours uses another name, we may miss it, and your provider can confirm it.</p>
+  </div>
+</section>
+
+<section class="pp-close" id="close" aria-labelledby="ec-close">
+  <canvas class="pp-ink" data-ink="still" aria-hidden="true"></canvas>
+  <div class="pp-wrap">
+    <span class="pp-seal" aria-hidden="true"><img src="/site/logo96.png" alt=""></span>
+    <h2 id="ec-close">See it run on your market.</h2>
+    <p class="pp-line">We size your market before the call, so we arrive with names and a count.</p>
+    <div class="cta"><div class="cta-row"><a class="btn" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings <i>&rarr;</i></a><a class="lnk" href="/tools/buying-moments">Find companies to sell to, free</a></div></div>
+  </div>
+</section>
 </main>
 <script>
 {
@@ -158,8 +177,8 @@
 }
 </script>
 <footer id="foot">
-  <div class="f-a"><p class="tag"><em>Answers in seconds. Forgets nothing.</em></p><p><a href="mailto:ahaan@rheoai.co.in">ahaan@rheoai.co.in</a></p><p>Rheo AI, Pune, India.</p></div>
-  <nav class="f-b" aria-label="Footer"><a href="/outbound">Outreach</a><a href="/guarantee">Guarantee</a><a href="/agents">AI agents</a><a href="/free-list">Free list</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
+  <div class="f-a"><p class="tag"><em>Answers in seconds. Forgets nothing.</em></p><p class="f-line">Rheo, from the Greek for flow. We keep your sales conversations moving.</p><p><a href="mailto:ahaan@rheoai.co.in">ahaan@rheoai.co.in</a></p><p>Rheo AI, Pune, India.</p></div>
+  <nav class="f-b" aria-label="Footer"><a href="/process">Our process</a><a href="/guarantee">Guarantee</a><a href="/free-list">Free list</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
   
 </footer>
 <div id="scrim" hidden></div>
@@ -168,30 +187,30 @@
   <div class="ten" id="ten" aria-hidden="true"></div>
   <form id="form" novalidate>
     <p class="note" id="stepn" hidden></p>
-    <h2 id="dr-h">Get your free list of 10 companies.</h2>
+    <h2 id="dr-h">Your free list of up to 10 companies.</h2>
     <p class="fitcarry" id="fitcarry" hidden>Your five fit check answers come with this request, so you don't answer them again.</p>
     <fieldset data-step="0">
       <legend class="vh">Your request</legend>
       <label for="f-site">Company website<input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
-      <p class="note">That is all we need to start. We read your website for what you sell and who buys.</p>
+      <p class="note">That is all we need to start. We read your site to see what you sell and who buys it.</p>
       <details class="opt"><summary>Add a line on what you sell and who buys <span class="note">Optional</span></summary>
       <label for="f-sell">What do you sell?<textarea id="f-sell" rows="2" placeholder="For example: Odoo implementation and support for manufacturers"></textarea></label>
       <label for="f-buy">Who buys it?<textarea id="f-buy" rows="2" placeholder="The kind of company, and the role that signs. For example: finance directors at distributors with 50 to 500 staff"></textarea></label>
       </details>
       <p class="q">Where are the buyers you want? <span class="note">Choose all that apply</span></p>
       <div class="chips" id="c-mkt"><label><input type="checkbox" value="UK and Ireland"><span>UK and Ireland</span></label><label><input type="checkbox" value="Rest of Europe"><span>Rest of Europe</span></label><label><input type="checkbox" value="UAE"><span>UAE</span></label><label><input type="checkbox" value="Rest of GCC"><span>Rest of GCC</span></label><label><input type="checkbox" value="North America"><span>North America</span></label><details class="more-mkt"><summary>More markets</summary><div class="chips"><label><input type="checkbox" value="Saudi Arabia"><span>Saudi Arabia</span></label><label><input type="checkbox" value="Qatar"><span>Qatar</span></label><label><input type="checkbox" value="India"><span>India</span></label><label><input type="checkbox" value="Australia and New Zealand"><span>Australia and New Zealand</span></label><label><input type="checkbox" value="Rest of Asia"><span>Rest of Asia</span></label><label><input type="checkbox" value="Other"><span>Other</span></label></div></details></div>
-      <p class="q">A typical first-year deal <span class="note">Choose one</span></p>
-      <label for="f-cur" class="cur">Currency <select id="f-cur" aria-label="Currency" style="margin-left:8px;padding:6px 8px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option>USD</option><option>AED</option><option value="INR">INR (Rs)</option><option>GBP</option><option>EUR</option></select></label>
+      <p class="q">What is a first-year deal usually worth? <span class="note">Choose one</span></p>
+      <label for="f-cur" class="cur">Currency <select id="f-cur" aria-label="Currency"><option>USD</option><option>AED</option><option value="INR">INR (Rs)</option><option>GBP</option><option>EUR</option></select></label>
       <div class="chips" id="c-deal"><label><input type="radio" name="deal" data-band="0" value="Under USD 3,000"><span>Under USD 3,000</span></label><label><input type="radio" name="deal" data-band="1" value="USD 3,000 to 14,000"><span>USD 3,000 to 14,000</span></label><label><input type="radio" name="deal" data-band="2" value="USD 14,000 to 55,000"><span>USD 14,000 to 55,000</span></label><label><input type="radio" name="deal" data-band="3" value="Over USD 55,000"><span>Over USD 55,000</span></label></div>
       <p class="fitnote" id="fitnote" hidden>This list is built for deals of about USD 14,000 or more, in any currency. You can still ask. If we can't build a good list, we tell you in our reply.</p>
       <label for="f-name">Full name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
       <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-heard">Where did you hear about us? <span class="note">Optional</span><select id="f-heard" name="heard" style="display:block;width:100%;margin-top:6px;padding:11px 12px;background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 1px rgba(11,33,71,.22);color:var(--navy);font:inherit;font-size:16px"><option value="">Choose one</option><option>LinkedIn</option><option>Google or another search engine</option><option>ChatGPT, Perplexity or another AI</option><option>Instagram</option><option>A colleague, partner or friend</option><option>An email from us</option><option>Somewhere else</option></select></label>
-      <label for="f-nurture" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" id="f-nurture" name="nurture" value="yes" style="margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)"><span>Also send me 4 short notes on using the list, within three weeks, then one dated fact a month. <span class="note">Optional. Unsubscribe any time.</span></span></label>
+      <label for="f-heard">Where did you hear about us? <span class="note">Optional</span><select id="f-heard" name="heard"><option value="">Choose one</option><option>LinkedIn</option><option>Google or another search engine</option><option>ChatGPT, Perplexity or another AI</option><option>Instagram</option><option>A colleague, partner or friend</option><option>An email from us</option><option>Somewhere else</option></select></label>
+      <label for="f-nurture" class="tick"><input type="checkbox" id="f-nurture" name="nurture" value="yes"><span>Also send me 4 short notes on using the list, within three weeks, then one dated fact a month. <span class="note">Optional. Unsubscribe any time.</span></span></label>
     </fieldset>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input id="f-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
     <p class="err" id="err" hidden role="alert">Please fill in the highlighted fields.</p>
-    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Send me my list of up to 10 companies</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
+    <div class="dr-go"><button class="btn btn-n" type="submit" id="next">Get my free list</button><button type="button" class="lnk" id="back" hidden>Back</button></div>
     <p class="promise">Free. Checked by a person. In your inbox within two working days. Yours to keep.</p>
     <p class="small">No card, no contract. We don't sell your details. A person on our team reads every request. <a class="lnk" href="/privacy" target="_blank" rel="noopener">How we handle your details</a></p>
   </form>
@@ -205,9 +224,10 @@
 
 </aside>
 
-<script>window.__LIVE__=true;window.PAGE={"plain": true, "scenes": [], "stages": [], "id": "echeck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
+<script>window.__LIVE__=true;window.PAGE={"plain": true, "light": true, "scenes": [], "stages": [], "id": "echeck"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
 <script src="/site/funnel.2376ab31dc.js"></script>
-<script src="/site/ui.581362056f.js"></script>
+<script src="/site/ui.de19b814ab.js"></script>
+<script src="/site/paper.a969d1e573.js"></script>
 <script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>
 <script>window.__TRACK__={"ga4": "G-489F28Z46P", "clarity": "zprbn7ien6", "preview": false};</script>
 <script src="/site/track.b6f3753dfa.js"></script>
