@@ -28,7 +28,7 @@ const SCANS = new Map<string, { at: number; res: Awaited<ReturnType<typeof scan>
 const EMAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/
 const SOURCE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'landing', 'page']
 const DEALS = ['under 5k', '5k to 25k', '25k to 100k', 'over 100k', 'not sure']
-const REST = 'The scan is resting right now. Ask for your free list instead and a person reads your site.'
+const REST = 'The scan is not available right now. Ask for your free list instead and a person reads your site.'
 
 const json = (d: unknown, status = 200) => NextResponse.json(d, { status, headers: { 'Cache-Control': 'no-store' } })
 const fail = (status: number, message: string, why = '') => json({ ok: false, message, why }, status)
@@ -75,7 +75,16 @@ async function runScan(tok: { domain: string; brief: ReturnType<typeof briefShap
   return res
 }
 
+// Expired entries are deleted, so nothing is kept longer than the privacy page says.
+function purge() {
+  const now = Date.now()
+  for (const [k, v] of READS) if (now - v.at > 6 * HOUR) READS.delete(k)
+  for (const [k, v] of SCANS) if (now - v.at > 2 * HOUR) SCANS.delete(k)
+  for (const [k, v] of HITS) { const r = v.filter(t => now - t < HOUR); if (r.length) HITS.set(k, r); else HITS.delete(k) }
+}
+
 export async function POST(req: NextRequest) {
+  purge()
   const origin = req.headers.get('origin') || ''
   if (origin && !/^https?:\/\/(localhost(:\d+)?|(www\.)?rheoai\.co\.in|[a-z0-9-]+\.vercel\.app)$/i.test(origin)) return fail(403, 'Not allowed.')
   let body: Record<string, unknown> = {}

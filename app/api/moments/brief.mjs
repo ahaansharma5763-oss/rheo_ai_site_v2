@@ -12,6 +12,7 @@ export const MOMENTS = {
   new_director: 'A company appointed a new director',
   new_food_business: 'A new food business registered with its council',
 }
+export const SHORT = { new_company: 'new companies', took_loan: 'loans taken', repaid_loan: 'loans repaid', moved_office: 'office moves', new_director: 'new directors', new_food_business: 'new food businesses' }
 // What Phase 1 can scan today; the rest arrive with the nightly reader (Phase 2).
 export const LIVE_MOMENTS = ['new_company']
 
@@ -90,5 +91,5 @@ export function preview(b) {
   return { readable: b.readable, b2b: b.b2b, sells: b.sells, buyers: b.buyers, proof: b.proof, uk_buyers: b.uk_buyers,
     industry: b.industries[0] ? { name: b.industries[0].name, why: b.industries[0].why } : null,
     title: b.titles[0] || null, more: Math.max(0, b.industries.length - 1) + Math.max(0, b.titles.length - 1),
-    moments: b.moments.map(m => ({ type: m.type, label: MOMENTS[m.type], why: m.why, live: LIVE_MOMENTS.includes(m.type) })) }
+    moments: b.moments.map(m => ({ type: m.type, label: MOMENTS[m.type], short: SHORT[m.type], why: m.why, live: LIVE_MOMENTS.includes(m.type) })) }
 }

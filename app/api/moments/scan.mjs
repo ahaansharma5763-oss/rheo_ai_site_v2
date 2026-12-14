@@ -51,8 +51,8 @@ export async function scan(industries, regions, { key, now = new Date(), fetchIm
       for (const c of items) {
         const pc = c.registered_office_address && c.registered_office_address.postal_code
         if (!c.company_number || !inRegions(pc, regions)) continue
-        n++
         if (!byNumber.has(c.company_number)) {
+          n++   // counted once, under the first industry it matched
           const code = (c.sic_codes || []).find(s => ind.codes.includes(s)) || (c.sic_codes || [])[0] || ''
           byNumber.set(c.company_number, {
             name: String(c.company_name || '').slice(0, 160), number: c.company_number, created: c.date_of_creation || '',

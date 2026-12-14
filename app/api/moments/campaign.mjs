@@ -1,7 +1,7 @@
 // Buying Moments scan, part 3 (after the gate): Claude call 2 writes the campaign: one angle, a three-touch outline and
 // one first email to one real company from the scan (or, with none, to the kind of company in their profile).
 // The model gets only register facts for that company (name, industry, town, date registered) and may not add others.
-export const GUARANTEE = 'From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month’s fee back for each one we miss.'   // as on /tools/outbound-plan and /guarantee
+export const GUARANTEE = "From your second month, for firms that pass our fit check: 10 qualified meetings a month, or a tenth of that month's fee back for each one we miss."   // as on /tools/outbound-plan and /guarantee
 
 const str = (d, n) => ({ type: 'string', description: d, maxLength: n })
 export function schema() {
