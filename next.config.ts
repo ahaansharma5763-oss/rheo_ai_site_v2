@@ -20,6 +20,7 @@ const PAGES: Record<string, string> = {
   "/tools/2027-buying-dates": "dates", // funnel magnet 2, 2026-12-08
   "/tools/email-safety-check": "echeck", // funnel magnet 3, 2026-12-10
   "/tools/outbound-plan": "oplan", // funnel magnet 5, 2026-12-11
+  "/tools/buying-moments": "moments", // funnel magnet 6, 2026-12-14
 };
 
 const nextConfig: NextConfig = {

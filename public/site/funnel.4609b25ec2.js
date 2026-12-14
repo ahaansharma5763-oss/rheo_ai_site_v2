@@ -37,7 +37,7 @@
     const bar = document.createElement('div'); bar.id = 'bookbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Book a call');
     bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a>' + (/^\/tools\/outbound-plan\/?$/.test(location.pathname) ? '<button class="lnk" type="button" data-open>Free list</button>' : '<a class="lnk" href="/tools/outbound-plan">Free plan</a>');
     document.body.appendChild(bar);
-    const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk') || document.getElementById('op');
+    const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk') || document.getElementById('op') || document.getElementById('bm');
     const inView = new Set();
     const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); upd(); }, { threshold: 0.6 });
     document.querySelectorAll('.cta-row .btn, #fc-go .btn').forEach(b => { if (!bar.contains(b)) io.observe(b); });
@@ -97,7 +97,7 @@
   const onScroll = () => { if (scrollY > innerHeight) engage(); };
   const tick = setInterval(() => { if (document.visibilityState === 'visible' && ++seen >= 15) engage(); }, 1000);
   addEventListener('scroll', onScroll, { passive: true });
-  const FORMS = /^(form|fc|fc-mail|ec|ec-mail|op|mk|bd-form|calc)$/, started = new Set();
+  const FORMS = /^(form|fc|fc-mail|ec|ec-mail|op|mk|bd-form|calc|bm|bm-gate)$/, started = new Set();
   const onStart = e => { const f = e.target && e.target.closest && e.target.closest('form[id]'); if (!f || !FORMS.test(f.id) || started.has(f.id)) return; started.add(f.id); hit('form_start', f.id); };
   document.addEventListener('input', onStart, true); document.addEventListener('change', onStart, true);
   document.addEventListener('submit', e => { const f = e.target; if (f && FORMS.test(f.id || '')) hit('form_submit', f.id); }, true);
