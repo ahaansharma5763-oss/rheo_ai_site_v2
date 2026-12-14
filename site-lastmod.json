@@ -1,74 +1,74 @@
 {
  "/": {
   "date": "2026-12-15",
-  "hash": "bfd7f325eec9"
+  "hash": "6305052fa42a"
  },
  "/about": {
   "date": "2026-12-15",
-  "hash": "33867c8951b7"
+  "hash": "7547935a6029"
  },
  "/agents": {
-  "date": "2026-12-14",
-  "hash": "49aef2824961"
+  "date": "2026-12-15",
+  "hash": "2ff6a2cff806"
  },
  "/call": {
-  "date": "2026-12-14",
-  "hash": "eb8e6c171c76"
+  "date": "2026-12-15",
+  "hash": "8bc7e0cd9597"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
-  "date": "2026-12-14",
-  "hash": "1528c107f761"
+  "date": "2026-12-15",
+  "hash": "dc7ba39c761a"
  },
  "/compare/outsourced-sdr-vs-in-house": {
-  "date": "2026-12-14",
-  "hash": "41631d9a0625"
+  "date": "2026-12-15",
+  "hash": "82dd54d1eb5c"
  },
  "/free-list": {
-  "date": "2026-12-14",
-  "hash": "7f63ee89ea09"
+  "date": "2026-12-15",
+  "hash": "6f6e4fa3d8d2"
  },
  "/guarantee": {
-  "date": "2026-12-14",
-  "hash": "05522f92b55c"
+  "date": "2026-12-15",
+  "hash": "ef9ccd28b4f0"
  },
  "/guarantee-terms": {
-  "date": "2026-12-14",
-  "hash": "edf10a77221b"
+  "date": "2026-12-15",
+  "hash": "b4f0ca83a247"
  },
  "/guides": {
-  "date": "2026-12-14",
-  "hash": "68b022b91518"
+  "date": "2026-12-15",
+  "hash": "446f520e120e"
  },
  "/guides/choosing-a-cold-email-agency": {
-  "date": "2026-12-14",
-  "hash": "bdc9d342dcd6"
+  "date": "2026-12-15",
+  "hash": "9876e1819871"
  },
  "/outbound": {
-  "date": "2026-12-14",
-  "hash": "4d5d9e20310c"
+  "date": "2026-12-15",
+  "hash": "2bdcd02dd5c4"
  },
  "/privacy": {
-  "date": "2026-12-14",
-  "hash": "d6ffd42666fc"
+  "date": "2026-12-15",
+  "hash": "43b37680c904"
  },
  "/tools/2027-buying-dates": {
-  "date": "2026-12-14",
-  "hash": "02c5b73ba29a"
+  "date": "2026-12-15",
+  "hash": "8bf7b2a2a9ae"
  },
  "/tools/buying-moments": {
-  "date": "2026-12-14",
-  "hash": "7808d394d34a"
+  "date": "2026-12-15",
+  "hash": "42db94c6a0d4"
  },
  "/tools/email-safety-check": {
-  "date": "2026-12-14",
-  "hash": "4e88c59de68d"
+  "date": "2026-12-15",
+  "hash": "f89b6b5d7122"
  },
  "/tools/fit-check": {
-  "date": "2026-12-14",
-  "hash": "75083e9a5c38"
+  "date": "2026-12-15",
+  "hash": "39445c341208"
  },
  "/tools/outbound-plan": {
-  "date": "2026-12-14",
-  "hash": "9d9d804d8306"
+  "date": "2026-12-15",
+  "hash": "1cab51a8a95d"
  }
 }
