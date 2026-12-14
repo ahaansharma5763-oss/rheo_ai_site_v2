@@ -70,7 +70,8 @@ async function runScan(tok: { domain: string; brief: ReturnType<typeof briefShap
   const k = tok.domain + '|' + tok.regions.join(',')
   const hit = SCANS.get(k)
   if (hit && Date.now() - hit.at < 2 * HOUR) return hit.res
-  const res = await scan(tok.brief.industries, tok.regions, { key: chKey })
+  // Only the two buyer groups the model ranks first: broader scans run into thousands and stop meaning much (dry run, 14 Dec).
+  const res = await scan(tok.brief.industries.slice(0, 2), tok.regions, { key: chKey })
   SCANS.set(k, { at: Date.now(), res })
   return res
 }
@@ -107,7 +108,7 @@ export async function POST(req: NextRequest) {
       if (limited(req)) return fail(429, 'You have run a few scans in a short time. Please try again in an hour, or ask for your free list.', 'limit')
       const site = await readSite(domain)
       if (!site.ok) return fail(422, site.why === 'thin'
-        ? 'Your homepage shows too little text for us to read (it may load in the browser only). Ask for your free list and a person reads it.'
+        ? 'Your homepage shows too little text for us to read. Ask for your free list and a person reads it.'
         : 'We could not open ' + domain + '. Check the address, or ask for your free list and a person reads it.', site.why)
       try {
         const p = briefPrompt(domain, site.text)
