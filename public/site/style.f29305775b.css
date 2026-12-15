@@ -1378,6 +1378,99 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp .pg-guar .pp-hero{padding-top:clamp(96px,13vh,128px)}
 .pp .pg-guar .pp-hero .pp-scene{margin-top:clamp(14px,2.2vh,22px)}
 
+/* home page (15 Dec 2026): one thread, ten gold dots, from the wave to the skylines, the calendar and the guarantee */
+.pp-home .hm-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,4vw,72px);align-items:end}
+.pp-home .hm-head h2{max-width:15ch}
+.pp-home .hm-head p{margin:0 0 .35em;max-width:30em;color:var(--fg2);font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.pp-home .hm-proof{padding-top:clamp(56px,9vh,104px)}
+.hm-cities{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(28px,5vh,56px)}
+.hm-cities canvas{display:block;width:100%;aspect-ratio:2/1.02}
+.hm-cities article{display:grid;align-content:start}
+.pp-home .hm-cities h3{margin:22px 0 0;padding-top:18px;box-shadow:inset 0 1px 0 var(--hair2);font:500 1.0625rem/1.3 var(--sans);letter-spacing:-.012em;color:var(--fg2)}
+.hm-n{margin:8px 0 0;font-size:1.1875rem;line-height:1.35;letter-spacing:-.014em;color:var(--sumi)}
+.hm-n b{display:block;font:500 clamp(2.5rem,min(4.6vw,9vh),4.25rem)/1 var(--sans);letter-spacing:-.05em;margin-bottom:8px}
+.hm-d{margin:6px 0 0;color:var(--fg2);font-size:1.0625rem;line-height:1.45}
+.hm-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-top:clamp(32px,5.4vh,56px)}
+.hm-foot p{margin:0;max-width:36em;color:var(--fg2);font-size:1rem;line-height:1.5}
+.pp-home .hm-how{background:var(--washi2)}
+.hm-steps{list-style:none;margin:clamp(34px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.8vw,44px)}
+.hm-steps canvas{display:block;width:100%;height:clamp(150px,13vw,200px)}
+.hm-steps li>div{margin-top:24px;padding-top:18px;box-shadow:inset 0 1px 0 var(--hair2)}
+.hm-steps b{display:block;font:500 .9375rem/1 var(--sans);color:var(--fg2)}
+.pp-home .hm-steps h3{margin:14px 0 8px;font:500 clamp(1.1875rem,1.55vw,1.4375rem)/1.16 var(--sans);letter-spacing:-.026em;color:var(--sumi);text-wrap:balance}
+.hm-steps p{margin:0;color:var(--fg2);font-size:1.0313rem;line-height:1.48;text-wrap:pretty}
+.pp-home .hm-g .hm-head p{color:var(--cream)}
+.hm-ten{position:relative;margin-top:clamp(36px,7vh,76px);touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.hm-dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,1.1vw,18px)}
+.hm-dots i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;box-shadow:inset 0 0 0 1px rgba(143,220,248,.34)}
+.hm-dots i.on{background:#D4AF5E;box-shadow:none}
+.hm-dots u{text-decoration:none;font:500 clamp(.6875rem,1.5vw,1.375rem)/1 var(--sans);letter-spacing:-.03em;color:#8FDCF8}
+.hm-ten input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.hm-ten:focus-within:has(:focus-visible){outline:2px solid var(--crest);outline-offset:12px}
+.hm-out{margin:clamp(22px,4vh,38px) 0 0;font:500 clamp(1.5rem,min(2.7vw,5vh),2.375rem)/1.16 var(--sans);letter-spacing:-.036em;color:var(--foam)}
+.hm-out b{display:block;font-weight:500;color:rgba(244,237,223,.62)}
+.hm-terms{list-style:none;margin:clamp(40px,7vh,76px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3.4vw,56px)}
+.hm-terms li{padding-top:18px;box-shadow:inset 0 1px 0 rgba(143,220,248,.24);display:grid;align-content:start;gap:8px}
+.hm-terms b{font:500 1.125rem/1.3 var(--sans);letter-spacing:-.018em;color:var(--foam)}
+.hm-terms span{color:var(--cream);font-size:1.0313rem;line-height:1.5;text-wrap:pretty}
+.pp-home .hm-g .hl-fine{margin-top:30px;max-width:52em}
+.hm-tool{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pp-home .hm-ask h2{max-width:13ch}
+.hm-p{margin:clamp(16px,2.6vh,24px) 0 0;max-width:29em;color:var(--fg2);font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.hm-form{margin-top:clamp(24px,4vh,36px);max-width:34rem}
+.hm-form label{display:block;margin-bottom:10px;font:500 1rem/1.3 var(--sans);color:var(--sumi)}
+.hm-form div{display:grid;grid-template-columns:minmax(0,1fr) auto;box-shadow:inset 0 0 0 1px rgba(11,33,71,.4);background:#FBF6EB}
+.hm-form div:focus-within{box-shadow:inset 0 0 0 2px var(--sumi)}
+.hm-form input{border:0;background:none;min-width:0;min-height:60px;padding:0 20px;font:400 1.125rem/1.2 var(--sans);color:var(--sumi);outline:0;border-radius:0}
+.hm-form input::placeholder{color:#68779a;opacity:1}
+.hm-form button{border:0;border-radius:0;margin:6px;padding:0 24px;min-height:48px;background:var(--sumi);color:#FBF6EB;font:500 1.0313rem/1 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background-color .2s var(--ease)}
+.hm-form button:hover{background:var(--navy)}
+.hm-form button:focus-visible{outline:2px solid #B8933F;outline-offset:3px}
+.hm-rep{margin:0;background:var(--washi2);padding:clamp(20px,2.4vw,34px)}
+.hm-rep figcaption{color:var(--fg2);font-size:.9375rem;line-height:1.4;padding-bottom:18px}
+.hm-rep ol{list-style:none;margin:0;padding:0}
+.hm-rep li{padding:20px 0;box-shadow:inset 0 1px 0 var(--hair2)}
+.hm-rep li:last-child{padding-bottom:0}
+.hm-rep p{display:flex;justify-content:space-between;gap:16px;margin:0;font-size:.9375rem;line-height:1.4;color:var(--fg2)}
+.hm-rep p b{font-weight:500}
+.hm-rep time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp-home .hm-rep h3{margin:6px 0 4px;font:500 1.25rem/1.25 var(--sans);letter-spacing:-.024em;color:var(--sumi)}
+.hm-rep span{color:var(--fg2);font-size:1rem;line-height:1.45}
+.hm-more{margin-top:clamp(48px,8vh,88px)}
+.hm-more>p{margin:0 0 16px;color:var(--fg2);font:500 .9375rem/1.3 var(--sans)}
+.hm-more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.8vw,44px)}
+.hm-more li{display:grid;justify-items:start;align-content:start;gap:6px;padding-top:12px;box-shadow:inset 0 1px 0 var(--hair2)}
+.hm-more span{color:var(--fg2);font-size:.9688rem;line-height:1.45}
+@media (max-width:1099px){.hm-steps,.hm-more ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:40px}.hm-more ul{row-gap:24px}}
+@media (max-width:899px){
+  .pp-home .hm-head,.hm-tool{grid-template-columns:minmax(0,1fr)}
+  .hm-terms{grid-template-columns:minmax(0,1fr);gap:22px}
+  .hm-ten{margin-inline:-4px}
+}
+@media (max-width:699px){
+  .hm-cities{grid-template-columns:minmax(0,1fr);gap:52px}
+  .hm-steps,.hm-more ul{grid-template-columns:minmax(0,1fr)}
+  .hm-steps{row-gap:0;margin-top:30px}
+  .hm-steps li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;padding:22px 0;box-shadow:inset 0 1px 0 var(--hair2)}
+  .hm-steps canvas{height:96px}
+  .hm-steps li>div{margin:0;padding:0;box-shadow:none}
+  .pp-home .hm-steps h3{margin:8px 0 6px}
+  .hm-dots{gap:5px}
+  .hm-dots u{font-size:.625rem}
+  .hm-form div{grid-template-columns:minmax(0,1fr);background:none;box-shadow:none;gap:12px}
+  .hm-form div:focus-within{box-shadow:none}
+  .hm-form input{background:#FBF6EB;box-shadow:inset 0 0 0 1px rgba(11,33,71,.4)}.hm-form input:focus{box-shadow:inset 0 0 0 2px var(--sumi)}
+  .hm-form button{margin:0;min-height:56px;text-align:center;justify-content:center}
+}
+/* headline breaks and the one-screen guarantee */
+@media (min-width:900px){
+  .pp-home .hm-head{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(18px,3vw,56px)}
+  .pp-home .hm-head h2{max-width:none}.pp-home .hm-head h2 em{display:block}
+  .pp-home .hm-g{padding-block:clamp(52px,9vh,104px)}
+  .hm-ten{margin-top:clamp(28px,5.4vh,60px)}.hm-out{margin-top:clamp(18px,3.2vh,32px)}.hm-terms{margin-top:clamp(28px,5vh,60px)}
+  .pp-home .hm-g .hl-fine{margin-top:22px;max-width:none}.pp-home .hm-g .cta{margin-top:26px}
+}
+
 /* ===== Free list (/free-list): hero, then the form in a paper panel straight under it, so it is the first thing to act on. ===== */
 .pp .lp-hero{min-height:0;padding-bottom:clamp(44px,7vh,80px)}
 .pp .lp-hero h1{font-size:clamp(2.25rem,min(4.6vw,8.6vh),4.25rem);max-width:17ch}
@@ -1858,3 +1951,6 @@ body.pp{--hair:rgba(11,33,71,.15);--hair2:rgba(10,15,26,.82);--wide:76rem}
 }
 @media (max-width:560px){.pp-items[data-n],.pp .pp-checks{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.pp .btn{animation:none}}
+
+/* the phone bar's quiet link: its line sits under the words, the whole height stays tappable */
+.pp #bookbar .lnk{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}

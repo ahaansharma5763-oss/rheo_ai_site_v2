@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rheo AI"><meta property="og:title" content="Cold email case studies: London and Singapore | Rheo AI"><meta property="og:description" content="Two cold email campaigns, about 48,000 emails and about 32 booked meetings: a London technology firm, a Singapore cleaning company, and what each taught us."><meta property="og:url" content="https://rheoai.co.in/case-studies"><meta property="og:image" content="https://rheoai.co.in/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cold email case studies: London and Singapore | Rheo AI"><meta name="twitter:description" content="Two cold email campaigns, about 48,000 emails and about 32 booked meetings: a London technology firm, a Singapore cleaning company, and what each taught us."><meta name="twitter:image" content="https://rheoai.co.in/og-share.jpg">
 <link rel="icon" href="/site/logo96.png"><link rel="preload" href="/fonts/Switzer-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/style.047f79a334.css">
+<link rel="stylesheet" href="/site/style.f29305775b.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rheoai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Cold email case studies: London and Singapore", "item": "https://rheoai.co.in/case-studies"}]}</script>
 </head><body class="plain hl pp">
 <header id="nav">
@@ -18,8 +18,8 @@
     <a href="/case-studies" data-page="cases">Case studies</a>
     <div class="nav-dd"><button type="button" aria-haspopup="true">Free tools<i></i></button>
       <div class="dd">
-        <a href="/tools/buying-moments">Find companies<span>Companies in any country with a reason to buy now.</span></a>
-        <a href="/tools/outbound-plan">Outbound plan<span>How many people to reach for your meetings target.</span></a>
+        <a href="/tools/buying-moments" data-page="moments">Find companies<span>Companies in any country with a reason to buy now.</span></a>
+        <a href="/tools/outbound-plan" data-page="oplan">Outbound plan<span>How many people to reach for your meetings target.</span></a>
         <a href="/free-list">Free list<span>Up to 10 companies, in two working days.</span></a>
         <a href="/tools/fit-check">Fit check<span>Five questions. The answer shows on screen.</span></a>
         <a href="/tools/email-safety-check">Email safety check<span>Type your domain and see how it is set up.</span></a>
@@ -201,14 +201,14 @@
       g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 5; i++) { R(94, 152 + i * 46, 52, 6); R(214, 200 + i * 40, 44, 5); } g.globalCompositeOperation = 'source-over';
     },
   };
-  const SET = { london: { months: 2, per: 1000, meet: 20, ratio: 100, cols: 5 }, singapore: { months: 4, per: 700, meet: 12, ratio: 233, cols: 4 } };
-  const INK = { o: '46,116,172', p: '30,64,128', g: '184,147,63' };
   function citySpots(name, n) {
     const c = document.createElement('canvas'), W = c.width = 960, H = c.height = 400, g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#000'; CITY[name](g);
     const d = g.getImageData(0, 0, W, H).data, at = (x, y) => d[((y | 0) * W + (x | 0)) * 4 + 3] > 120; let area = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 120) area++;
     const take = p => { const o = []; for (let y = H - p / 2; y > 0; y -= p) for (let x = p / 2; x < W; x += p) if (at(x, y)) o.push([x, y]); return o; };
     let p = Math.sqrt(area / n), o = take(p); for (let k = 0; k < 12 && o.length > n; k++) { p *= 1.01; o = take(p); } return { o, W, H };
   }
+  const SET = { london: { months: 2, per: 1000, meet: 20, ratio: 100, cols: 5 }, singapore: { months: 4, per: 700, meet: 12, ratio: 233, cols: 4 } };
+  const INK = { o: '46,116,172', p: '30,64,128', g: '184,147,63' };
   // where every dot sits in each of the four shapes: x, y, half size, strength, colour
   function shapes(name, w, h) {
     const S = SET[name], N = S.months * S.per, R = rng(name.length), out = [], txt = [[], [], [], []], phone = w < 620;

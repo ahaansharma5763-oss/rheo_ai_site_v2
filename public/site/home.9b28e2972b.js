@@ -19,6 +19,8 @@ function fit(cv) {
   if (cv.width !== Math.round(w * DPR) || cv.height !== Math.round(h * DPR)) { cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); }
   const x = cv.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return { x, w, h };
 }
+// a booked meeting: a gold dot with a thin ring that breathes, cleared of the points around it
+function gold(x, X, Y, r, glow, ground) { x.fillStyle = 'rgba(' + ground + ',.9)'; x.beginPath(); x.arc(X, Y, r * 2.3, 0, 7); x.fill(); x.fillStyle = '#B8933F'; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); x.strokeStyle = rgba(C.gold, .62 * glow); x.lineWidth = 1; x.beginPath(); x.arc(X, Y, r * 2, 0, 7); x.stroke(); }
 const dot = (x, px, py, r) => x.fillRect(px - r, py - r, r * 2, r * 2);
 
 /* ---------- 1. the still wave in the hero: the site's wave, redrawn in points ---------- */
@@ -45,7 +47,10 @@ function buildWave() {
     P[i] = X; P[i + 1] = Y; P[i + 2] = (crest ? .55 + R() * .4 : .35 + R() * .45 * (1 - b * .4)) * edge; P[i + 3] = crest ? 1 : 0; P[i + 4] = R() * 6.283; P[i + 5] = (Y - oy) / (ih * sc);
     k++;
   }
-  WV = { P, n: k, w, h, sc };
+  // the ten: gold dots spread along the upper edge of the wave, the same ten the rest of the page follows
+  const G = [], top = []; for (let i = 0; i < k; i++) if (P[i * 6 + 5] < .34 && P[i * 6] < w * .97) top.push(i); top.sort((a, b) => P[a * 6] - P[b * 6]);
+  for (let j = 0; j < 10 && top.length > 99; j++) G.push(top[Math.floor((.05 + j * .1) * top.length)]);
+  WV = { P, n: k, w, h, sc, G };
 }
 /* the wave moves: a slow swell along it, the crest shimmers, and it ripples where the pointer goes */
 const WST = [[], []]; for (let a = 0; a < 8; a++) { WST[0][a] = rgba(C.ocean, (a + .5) / 8); WST[1][a] = rgba(C.prus, (a + .5) / 8); }
@@ -66,6 +71,7 @@ function drawWave(t) {
     B[crest * 8 + clamp(Math.floor(a * 8), 0, 7)].push(X, Y);
   }
   for (let c = 0; c < 2; c++) for (let a = 0; a < 8; a++) { const L = B[c * 8 + a]; if (!L.length) continue; x.fillStyle = WST[c][a]; const r = c ? rad * 1.05 : rad; for (let i = 0; i < L.length; i += 2) dot(x, L[i], L[i + 1], r); }
+  WV.G.forEach((i, j) => { const bx = P[i * 6], by = P[i * 6 + 1], v = P[i * 6 + 5], r = ph ? 2.6 : 4; gold(x, bx + Math.cos(t * .7 - by * .02) * 2 * sw, by + Math.sin(t * .9 - bx * .016 + v * 2.2) * 2.6 * sw, r, STILL ? .6 : .6 + .4 * Math.sin(t * 1.6 + j * 2.1), '251,246,235'); });
 }
 const hero = { on: true };
 if (waveCv) {
@@ -125,36 +131,83 @@ if ('IntersectionObserver' in window) {
 seas.forEach(s => drawSea(s, 0));   // a still frame first, so the band is never empty
 go();
 
-/* ---------- 3. the process drawing: your market, the reasons, the emails, the calls ---------- */
-const flowCv = document.getElementById('hl-flow');
-function drawFlow() {
-  if (!flowCv) return;
-  const { x, w, h } = fit(flowCv); x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';
-  const R = rng(11), zw = w / 4, mid = h * .5, rr = PHONE() ? .9 : 1.1;
-  // 1: the whole market, and the buyers you describe ringed inside it
-  const c1 = [zw * .5, mid], rad = Math.min(zw * .26, h * .3);
-  for (let i = 0; i < 520; i++) { const a = R() * 6.283, d = Math.pow(R(), .6) * Math.min(zw * .46, h * .46); const px = c1[0] + Math.cos(a) * d * 1.35, py = c1[1] + Math.sin(a) * d * .9; const inside = Math.hypot(px - c1[0] - rad * .2, py - c1[1]) < rad * .55; x.fillStyle = rgba(inside ? C.prus : C.ocean, inside ? .8 : .28); dot(x, px, py, rr); }
-  for (let i = 0; i < 90; i++) { const a = i / 90 * 6.283; x.fillStyle = rgba(C.prus, .85); dot(x, c1[0] + rad * .2 + Math.cos(a) * rad * .62, c1[1] + Math.sin(a) * rad * .62, rr * .9); }
-  // 2: companies in a field; the ten with a dated reason picked out (this section's one gold)
-  const g0 = zw * 1.12, gw = zw * .76, cols = 12, rows = 7, TEN = [3, 9, 14, 22, 31, 40, 47, 58, 66, 77];
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const k = r * cols + c, px = g0 + (c + .5) / cols * gw, py = mid - h * .36 + (r + .5) / rows * h * .72; if (TEN.includes(k)) { x.fillStyle = rgba(C.gold, 1); dot(x, px, py, rr * 2.3); } else { x.fillStyle = rgba(C.ocean, .32); dot(x, px, py, rr); } }
-  // 3: three short emails, each a line of points, to the one person who signs
-  const e0 = zw * 2.1, e1 = zw * 2.82, ty = mid;
-  [-.28, 0, .28].forEach((o, j) => { const y0 = mid + o * h; for (let i = 0; i <= 60; i++) { const q = i / 60, px = e0 + (e1 - e0) * q, py = y0 + (ty - y0) * q * q; x.fillStyle = rgba(C.ocean, .35 + q * .5); dot(x, px, py, rr); } });
-  for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283; x.fillStyle = rgba(C.prus, .9); dot(x, e1 + Math.cos(a) * 7, ty + Math.sin(a) * 7, rr * .9); }
-  x.fillStyle = rgba(C.prus, 1); dot(x, e1, ty, rr * 2.2);
-  // 4: your week, with the calls in it
-  const k0 = zw * 3.1, kw = zw * .8, kh = h * .62, ky = mid - kh / 2, cw = kw / 5, ch = kh / 4, FILL = [[1, 0], [3, 1], [0, 2], [2, 2], [4, 3]];
-  for (let c = 0; c <= 5; c++) for (let i = 0; i <= 30; i++) { x.fillStyle = rgba(C.ocean, .3); dot(x, k0 + c * cw, ky + i / 30 * kh, rr * .8); }
-  for (let r = 0; r <= 4; r++) for (let i = 0; i <= 40; i++) { x.fillStyle = rgba(C.ocean, .3); dot(x, k0 + i / 40 * kw, ky + r * ch, rr * .8); }
-  FILL.forEach(([c, r]) => { for (let i = 0; i < 26; i++) { x.fillStyle = rgba(C.prus, .9); dot(x, k0 + c * cw + cw * (.22 + R() * .56), ky + r * ch + ch * (.22 + R() * .56), rr); } });
-  // the flow between them
-  for (let i = 0; i < 3; i++) { const a0 = zw * (i + 1) - zw * .1, a1 = zw * (i + 1) + zw * .1; for (let q = 0; q <= 8; q++) { x.fillStyle = rgba(C.prus, .55); dot(x, a0 + (a1 - a0) * q / 8, mid, rr * .8); } }
+/* ---------- 3. the two skylines: a dot for every 10 emails, a gold one for every booked meeting ---------- */
+const ease = v => { v = clamp(v, 0, 1); return 1 - Math.pow(1 - v, 3); };
+const CNUM = { london: [2000, 20], singapore: [2800, 12] };
+const cities = $$('canvas[data-city]').map((cv, q) => ({ cv, name: cv.dataset.city, on: false, t0: 0, D: null, key: '', q }));
+function drawCity(c, now) {
+  if (!window.__CITY__) return false;
+  const { x, w, h } = fit(c.cv), k = w + 'x' + h, [n, g] = CNUM[c.name];
+  if (k !== c.key) {
+    c.key = k; const { o, W, H } = window.__CITY__(c.name, Math.round(n * .84)), R = rng(5 + c.q), s = Math.min(w / W, h * .84 / H), x0 = (w - W * s) / 2, y0 = h * .84 - H * s, P = [], Z = [], G = [];
+    o.forEach(p => P.push([x0 + p[0] * s, y0 + p[1] * s, R()]));
+    for (let i = o.length; i < n; i++) { const v = Math.pow(R(), 1.2); Z.push([x0 + R() * W * s, h * .862 + v * h * .13, 1 - v * .75, R() * 6.283]); }
+    const band = o.map((p, i) => i).filter(i => o[i][1] > 60 && o[i][1] < 370).sort((a, b) => o[a][0] - o[b][0]);   // one window in each strip of the city
+    for (let j = 0; j < g; j++) G.push(band[Math.floor((j + .2 + R() * .6) / g * band.length)]);
+    c.D = { P, Z, G, r: Math.max(.95, 19 * s * .145) };
+  }
+  if (!c.t0) c.t0 = now; const p = STILL ? 1 : clamp((now - c.t0) / 1900, 0, 1), t = STILL ? 0 : now / 1000, { P, Z, G, r } = c.D; x.clearRect(0, 0, w, h);
+  x.fillStyle = rgba(C.prus, .92); for (const a of P) { const e = ease((p - a[2] * .35 - (1 - a[1] / h) * .2) / .45); if (e <= 0) continue; dot(x, a[0], h * .86 + (a[1] - h * .86) * e, r); }
+  for (const a of Z) { x.fillStyle = rgba(C.ocean, .6 * a[2] * p); dot(x, a[0] + Math.sin(t * .6 + a[3]) * 2.4, a[1] + Math.sin(t * .9 + a[0] * .03) * 1.4, r * .9); }
+  G.forEach((i, j) => { const e = ease((p - .62 - j / G.length * .22) / .16); if (e > 0) gold(x, P[i][0], P[i][1], Math.max(2.6, r * 2.5) * e, STILL ? .8 : .6 + .4 * Math.sin(t * 1.5 + j * 1.9), '251,246,235'); });
+  return true;
 }
 
+/* ---------- 4. the four steps: your market, the reasons, the emails, the calls ---------- */
+const TEN = [3, 9, 14, 22, 31, 40, 47, 58, 66, 77], CALLS = [[1, 0], [3, 0], [0, 1], [2, 1], [4, 1], [1, 2], [3, 2], [0, 3], [2, 3], [4, 3]];
+const steps = $$('canvas[data-flow]').map(cv => ({ cv, k: +cv.dataset.flow, on: false, t0: 0 }));
+function drawStep(s, now) {
+  const { x, w, h } = fit(s.cv), R = rng(11 + s.k), mid = h / 2, u = Math.min(w, h * 1.45), l = (w - u) / 2, rr = 1.15; x.clearRect(0, 0, w, h);
+  if (!s.t0) s.t0 = now; const t = STILL ? 9 : (now - s.t0) / 1000, p = STILL ? 1 : clamp((t - s.k * .22) / 1.3, 0, 1);
+  if (s.k === 0) {   // the whole market, and the buyers you describe ringed inside it
+    const cx = w / 2, rad = h * .25;
+    for (let i = 0; i < 620; i++) { const a = R() * 6.283, d = Math.pow(R(), .6), px = cx + Math.cos(a + (1 - ease(p)) * .7) * d * u * .46, py = mid + Math.sin(a + (1 - ease(p)) * .7) * d * h * .46, inn = Math.hypot(px - cx, py - mid) < rad * .9; x.fillStyle = rgba(inn ? C.prus : C.ocean, (inn ? .3 + .6 * p : .3)); dot(x, px, py, rr); }
+    const e = ease((p - .3) / .7); x.strokeStyle = rgba(C.prus, .9); x.lineWidth = 1.5; x.beginPath(); x.arc(cx, mid, rad, -1.57, -1.57 + 6.283 * e); x.stroke();
+  } else if (s.k === 1) {   // a field of companies; ten have a dated reason
+    const cols = 12, rows = 7, gw = u * .92, gh = h * .84;
+    for (let i = 0; i < cols * rows; i++) { if (TEN.includes(i)) continue; x.fillStyle = rgba(C.ocean, .42); dot(x, l + u * .04 + (i % cols + .5) / cols * gw, h * .08 + (Math.floor(i / cols) + .5) / rows * gh, rr * 1.1); }
+    TEN.forEach((i, j) => { const e = ease((p - j * .07) / .3); if (e > 0) { const X = l + u * .04 + (i % cols + .5) / cols * gw, Y = h * .08 + (Math.floor(i / cols) + .5) / rows * gh; x.fillStyle = '#B8933F'; x.beginPath(); x.arc(X, Y, 4 * e, 0, 7); x.fill(); } });
+  } else if (s.k === 2) {   // three short emails, each a line of points, to the one person who signs
+    const e0 = l + u * .06, e1 = l + u * .86;
+    [-.32, 0, .32].forEach((o, j) => { const y0 = mid + o * h, at = q => [e0 + (e1 - e0) * q, y0 + (mid - y0) * q * q]; for (let i = 0; i <= 54; i++) { const q = i / 54; if (q > ease(p) + .001) break; x.fillStyle = rgba(C.ocean, .35 + q * .5); dot(x, ...at(q), rr); }
+      if (p === 1 && !STILL) { const q = ((t * .32 + j / 3) % 1), [X, Y] = at(q); x.fillStyle = rgba(C.prus, Math.min(1, (1 - q) * 6, q * 6)); x.fillRect(X - 5, Y - 3.5, 10, 7); } });
+    x.fillStyle = 'rgb(251,246,235)'; x.beginPath(); x.arc(e1, mid, 13, 0, 7); x.fill(); x.strokeStyle = rgba(C.prus, .9); x.lineWidth = 1.5; x.stroke(); x.fillStyle = rgba(C.prus, 1); x.beginPath(); x.arc(e1, mid, 4.5, 0, 7); x.fill();
+  } else {   // your month, with the ten calls in it
+    const kh = h * .84, ch = kh / 4, cw = Math.min(u * .92 / 5, ch * 1.5), x0 = (w - cw * 5) / 2, y0 = (h - kh) / 2; x.strokeStyle = rgba(C.prus, .26); x.lineWidth = 1;
+    for (let c = 0; c <= 5; c++) { x.beginPath(); x.moveTo(x0 + c * cw, y0); x.lineTo(x0 + c * cw, y0 + kh); x.stroke(); } for (let r = 0; r <= 4; r++) { x.beginPath(); x.moveTo(x0, y0 + r * ch); x.lineTo(x0 + cw * 5, y0 + r * ch); x.stroke(); }
+    CALLS.forEach(([c, r], j) => { const e = ease((p - j * .07) / .3); if (e > 0) { x.fillStyle = '#B8933F'; x.beginPath(); x.arc(x0 + (c + .5) * cw, y0 + (r + .5) * ch - (1 - e) * 14, 4.6 * e, 0, 7); x.fill(); } });
+  }
+  return s.k === 2 || p < 1;
+}
+const art = [...cities.map(c => [c, drawCity]), ...steps.map(s => [s, drawStep])]; let aRaf = 0;
+function artLoop(now) { aRaf = 0; let more = false; art.forEach(([o, f]) => { if (o.on && (f(o, now) || f === drawCity)) more = true; }); if (more && !STILL) aRaf = requestAnimationFrame(artLoop); }
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { es.forEach(e => { const o = art.find(([a]) => a.cv === e.target); o[0].on = e.isIntersecting; }); if (!aRaf) aRaf = requestAnimationFrame(artLoop); }, { threshold: .15 }); art.forEach(([o]) => io.observe(o.cv)); }
+else art.forEach(([o]) => { o.on = true; });
+setTimeout(() => { if (document.hidden) art.forEach(([o, f]) => { o.t0 = -1e6; f(o, 0); }); }, 2600);   // a hidden tab still gets finished drawings
+
+/* ---------- 5. the ten dots of the guarantee ---------- */
+const ten = document.getElementById('hm-ten'), held = document.getElementById('hm-held'), out = document.getElementById('hm-out');
+if (ten && held && out) {
+  const dots = [...ten.querySelectorAll('i')];
+  const say = () => {
+    const n = +held.value, m = 10 - n; dots.forEach((d, i) => { const on = i < n; d.classList.toggle('on', on); if (on) d.textContent = ''; else if (!d.firstChild) d.innerHTML = '<u>1/10</u>'; });
+    held.setAttribute('aria-valuetext', n + (n === 1 ? ' meeting held' : ' meetings held'));
+    out.firstElementChild.textContent = m === 0 ? 'All 10 meetings held.' : n === 0 ? 'No meetings held.' : n + (n === 1 ? ' meeting' : ' meetings') + ' held, ' + m + ' missed.';
+    out.lastElementChild.textContent = m === 0 ? 'You pay that month\'s fee, and nothing comes back.' : n === 0 ? 'You get all of that month\'s fee back.' : 'You get ' + m + (m === 1 ? ' tenth' : ' tenths') + ' of that month\'s fee back.';
+  };
+  let down = false; const at = e => { const r = ten.firstElementChild.getBoundingClientRect(), v = clamp(Math.ceil((e.clientX - r.left) / r.width * 10), 0, 10); if (v !== +held.value) { held.value = v; say(); } };
+  ten.addEventListener('pointerdown', e => { down = true; ten.setPointerCapture(e.pointerId); at(e); held.focus({ preventScroll: true }); e.preventDefault(); });
+  ten.addEventListener('pointermove', e => { if (down) at(e); }); ['pointerup', 'pointercancel'].forEach(k => ten.addEventListener(k, () => { down = false; }));
+  held.addEventListener('input', say); say();
+}
+
+/* ---------- 6. the free tool's first question, asked here ---------- */
+const form = document.getElementById('hm-form');
+if (form) form.addEventListener('submit', () => { try { sessionStorage.setItem('bm-site', document.getElementById('hm-site').value.trim().slice(0, 120)); } catch (e) { /* private mode: they type it again */ } });   // handed over in the tab, never in the address
+
 let rT = 0;
-function redraw() { buildWave(); drawWave(T); drawFlow(); if (STILL || !raf) seas.forEach(s => drawSea(s, T)); }
+function redraw() { buildWave(); drawWave(T); if (STILL || !raf) seas.forEach(s => drawSea(s, T)); art.forEach(([o, f]) => { if (o.t0 || STILL) f(o, performance.now()); }); }
 addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(redraw, 120); });
-drawFlow();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+if (STILL) art.forEach(([o, f]) => f(o, 0));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildWave(); drawWave(T); });
 })();
