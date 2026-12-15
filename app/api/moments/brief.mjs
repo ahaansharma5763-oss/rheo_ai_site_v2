@@ -23,10 +23,12 @@ export function apiSafe(x) { if (Array.isArray(x)) return x.map(apiSafe); if (x 
 export function schema() {
   return apiSafe({
     type: 'object', additionalProperties: false,
-    required: ['readable', 'b2b', 'sells', 'buyers', 'proof', 'industries', 'size', 'titles', 'moments', 'uk_buyers'],
+    required: ['readable', 'b2b', 'company', 'country', 'sells', 'buyers', 'proof', 'industries', 'size', 'titles', 'moments', 'uk_buyers'],
     properties: {
       readable: { type: 'boolean', description: 'false if the text does not make clear what they sell' },
       b2b: { type: 'string', enum: ['yes', 'mixed', 'no'], description: 'do they sell to businesses (yes), to people (no), or both (mixed)' },
+      company: str('The company name as the homepage writes it', 80),
+      country: str('The ISO two-letter code of the country where most of their customers are, only if the homepage makes it clear; otherwise empty', 2),
       sells: str('What they sell, one plain sentence, under 25 words', 200),
       buyers: str('Who buys it, one plain sentence, under 25 words', 200),
       proof: { type: 'array', maxItems: 3, items: str('A short phrase copied word for word from the homepage that shows proof: clients, results, years, accreditations. Copy exactly; no paraphrase.', 160) },
@@ -65,6 +67,9 @@ export function prompt(domain, text) {
 }
 
 import { guard } from './guard.mjs'
+import { CC } from './places.mjs'
+// A long size line is cut at a comma or "with", never mid-word.
+const sizeOf = s => s.length <= 80 ? s : (s.slice(0, 80).replace(/\s+\S*$/, '').replace(/(?:,| with| and| or| of)[^,]*$/, '').trim())
 const clean = (s, n) => guard(String(s || '').replace(/\s+/g, ' '), n)
 const norm = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9%£$€' ]+/g, ' ').replace(/\s+/g, ' ').trim()
 
@@ -84,15 +89,16 @@ export function shape(out, siteText) {
   return {
     readable: o.readable !== false,
     b2b: ['yes', 'mixed', 'no'].includes(o.b2b) ? o.b2b : 'mixed',
+    company: clean(o.company, 80), country: CC.includes(String(o.country || '').toUpperCase()) ? String(o.country).toUpperCase() : '',
     sells: clean(o.sells, 200), buyers: clean(o.buyers, 200), proof, industries,
-    size: clean(o.size, 60), titles, moments,
+    size: sizeOf(clean(o.size, 200)), titles, moments,
     uk_buyers: ['yes', 'some', 'no', 'unclear'].includes(o.uk_buyers) ? o.uk_buyers : 'unclear',
   }
 }
 
 // Before the gate the page gets the brief and the top of the profile only.
 export function preview(b) {
-  return { readable: b.readable, b2b: b.b2b, sells: b.sells, buyers: b.buyers, proof: b.proof, uk_buyers: b.uk_buyers,
+  return { readable: b.readable, b2b: b.b2b, company: b.company, country: b.country, sells: b.sells, buyers: b.buyers, proof: b.proof, uk_buyers: b.uk_buyers,
     industry: b.industries[0] ? { name: b.industries[0].name, why: b.industries[0].why } : null,
     title: b.titles[0] || null, more: Math.max(0, b.industries.length - 1) + Math.max(0, b.titles.length - 1),
     moments: b.moments.map(m => ({ type: m.type, label: MOMENTS[m.type], short: SHORT[m.type], why: m.why, live: LIVE_MOMENTS.includes(m.type) })) }

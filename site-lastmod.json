@@ -1,11 +1,11 @@
 {
  "/": {
   "date": "2026-12-15",
-  "hash": "1cfd4b6b4c54"
+  "hash": "9f1ebfd4fb95"
  },
  "/about": {
   "date": "2026-12-15",
-  "hash": "65a776bcfdb6"
+  "hash": "39dc501ebc92"
  },
  "/agents": {
   "date": "2026-12-15",
@@ -13,39 +13,39 @@
  },
  "/call": {
   "date": "2026-12-15",
-  "hash": "341a8e699e29"
+  "hash": "3acc06872edc"
  },
  "/case-studies": {
   "date": "2026-12-15",
-  "hash": "0d440e7172fb"
+  "hash": "95f25abbafd9"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
   "date": "2026-12-15",
-  "hash": "1f1d26c406a7"
+  "hash": "c2c07745acd5"
  },
  "/compare/outsourced-sdr-vs-in-house": {
   "date": "2026-12-15",
-  "hash": "eaa68753dba3"
+  "hash": "14dce6535a8c"
  },
  "/free-list": {
   "date": "2026-12-15",
-  "hash": "bd8aca488a86"
+  "hash": "4a6fcbfca9dc"
  },
  "/guarantee": {
   "date": "2026-12-15",
-  "hash": "2abbceb81271"
+  "hash": "61161fcd8ee8"
  },
  "/guarantee-terms": {
   "date": "2026-12-15",
-  "hash": "234ef7e14be7"
+  "hash": "e050db6964d5"
  },
  "/guides": {
   "date": "2026-12-15",
-  "hash": "e5c88636675e"
+  "hash": "fad18bf10217"
  },
  "/guides/choosing-a-cold-email-agency": {
   "date": "2026-12-15",
-  "hash": "ce2e3baa3f3c"
+  "hash": "5ff039d961a3"
  },
  "/outbound": {
   "date": "2026-12-15",
@@ -53,30 +53,30 @@
  },
  "/privacy": {
   "date": "2026-12-15",
-  "hash": "eb2aad9f94ca"
+  "hash": "d55b4c2f4cf0"
  },
  "/process": {
   "date": "2026-12-15",
-  "hash": "1eaafd28765d"
+  "hash": "33afaeac3c18"
  },
  "/tools/2027-buying-dates": {
   "date": "2026-12-15",
-  "hash": "3c14a6a781b0"
+  "hash": "22bc74214251"
  },
  "/tools/buying-moments": {
   "date": "2026-12-15",
-  "hash": "96e89baf61dd"
+  "hash": "d1b15a366cdc"
  },
  "/tools/email-safety-check": {
   "date": "2026-12-15",
-  "hash": "69ed93e01bb7"
+  "hash": "39b3b8d2be89"
  },
  "/tools/fit-check": {
   "date": "2026-12-15",
-  "hash": "06b76c96581a"
+  "hash": "bd442c14af51"
  },
  "/tools/outbound-plan": {
   "date": "2026-12-15",
-  "hash": "5f40be6aa387"
+  "hash": "b9682ff81be7"
  }
 }

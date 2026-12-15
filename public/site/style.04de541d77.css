@@ -1459,7 +1459,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp .bm .bm-hint a,.pp .bm .bm-fine a{color:#176F9E;text-decoration:underline;text-underline-offset:3px}
 
 /* fields: large, plain, paper */
-.pp .bm input[type=text],.pp .bm input[type=email],.pp .bm textarea{width:100%;min-height:56px;padding:14px 16px;background:#FBF6EB;border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--rule2);color:var(--sumi);font:400 1.125rem/1.4 var(--sans);box-sizing:border-box}
+.pp .bm input[type=text],.pp .bm input[type=email],.pp .bm input[type=tel],.pp .bm select,.pp .bm textarea{width:100%;min-height:56px;padding:14px 16px;background:#FBF6EB;border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--rule2);color:var(--sumi);font:400 1.125rem/1.4 var(--sans);box-sizing:border-box}
 .pp .bm #bm-site{min-height:60px;font-size:1.25rem;text-align:center}
 .pp .bm input::placeholder,.pp .bm textarea::placeholder{color:#47597a}
 .pp .bm textarea{min-height:80px;resize:vertical}
@@ -1541,6 +1541,35 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   .pp .bm .bm-b{width:100%;min-width:0}
   .pp .bm .bm-step.bm-first{padding-inline:16px}
 }
+
+/* worldwide, with the details step before the report (15 Dec 2026) */
+.pp .bm #bm-more{display:block;width:auto;min-width:min(100%,18rem);margin:10px auto 0;padding-right:44px;font-size:1rem;min-height:48px;cursor:pointer;-webkit-appearance:none;appearance:none;background:var(--washi) linear-gradient(45deg,transparent 50%,var(--sumi) 50%) right 22px center/6px 6px no-repeat;background-image:linear-gradient(45deg,transparent 50%,var(--sumi) 50%),linear-gradient(135deg,var(--sumi) 50%,transparent 50%);background-position:right 21px center,right 15px center;background-size:6px 6px}
+.pp .bm select:focus{outline:0;box-shadow:inset 0 0 0 2px #176F9E}
+.pp .bm .bm-city{max-width:26rem;margin:26px auto 0}
+.pp .bm .bm-field small{font:400 .9375rem/1.3 var(--sans);color:var(--fg2);margin-left:.35em}
+.pp .bm #bm-res>h2,.pp .bm #bm-sum{text-align:center}
+.pp .bm .bm-in{list-style:none;margin:20px 0 0;padding:0;box-shadow:inset 0 1px 0 var(--rule)}
+.pp .bm .bm-in li{padding:12px 0;box-shadow:inset 0 -1px 0 var(--rule);color:var(--navy)}
+.pp .bm .bm-in li::before{display:none}
+.pp .bm #bm-gate{margin-top:0;box-shadow:none}
+.pp .bm .bm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:16px}
+.pp .bm .bm-mh{margin:0 0 16px;font-size:.9375rem}
+.pp .bm .bm-row+.bm-err+.bm-mh,.pp .bm #bm-gate>.bm-mh:last-child{margin:16px 0 0;text-align:center}
+.pp .bm .bm-wait{text-align:center;padding:10px 0 30px}
+.pp .bm .bm-wait canvas{display:block;width:100%;height:240px;margin:0 auto 8px}
+.pp .bm #bm-full>.bm-num,.pp .bm #bm-full>#bm-rh,.pp .bm #bm-full>.bm-sent{text-align:center}
+.pp .bm #bm-full>.bm-sent{margin:10px auto 26px;max-width:32rem}
+.pp .bm .bm-sig li{padding:22px 0;gap:6px}
+.pp .bm .bm-sig b{font-size:1.375rem;letter-spacing:-.02em;line-height:1.2}
+.pp .bm .bm-sig p{margin:0;color:var(--navy);font-size:1.0625rem;line-height:1.5}
+.pp .bm .bm-sig p.bm-why{color:var(--fg2)}
+.pp .bm .bm-sig a{font-size:.9375rem;justify-self:start;overflow-wrap:anywhere}
+.pp .bm .bm-uk{margin-top:28px;box-shadow:inset 0 1px 0 var(--rule),inset 0 -1px 0 var(--rule)}
+.pp .bm .bm-uk summary{padding:18px 0;font:600 1.0625rem/1.4 var(--sans);color:var(--sumi);cursor:pointer}
+.pp .bm .bm-honest{max-width:38rem;margin:26px auto 0;text-align:center;font-size:.9688rem}
+@media (max-width:699px){.pp .bm .bm-two{grid-template-columns:minmax(0,1fr)}.pp .bm .bm-wait canvas{height:190px}}
+.pp .bm .bm-step,.pp .bm .bm-card,.pp .bm .bm-wait,.pp .bm #bm-full{scroll-margin-top:96px}
+.pp .bm .bm-un{font-size:.9375rem;color:var(--fg2)}
 
 /* Outbound plan (oplan.html, paper and ink, 15 Dec): a compact top, then the form and the plan in one centred 46rem column.
    The page was built for a dark ground; every rule here is under .pp .op and redraws it in paper colours. */

@@ -50,6 +50,24 @@ export function htmlText(html) {
   return out.join('\n').slice(0, MAX_TEXT)
 }
 
+// Open one public page (15 Dec 2026): the source of a company in the worldwide report. Same host, port and redirect checks
+// as readSite; returns the page's plain text (up to 1.5 MB read), or '' when it cannot be read.
+export async function readPage(start, { fetchImpl = fetch, ms = 6000 } = {}) {
+  const signal = AbortSignal.timeout(ms)
+  let url = start
+  for (let hop = 0; hop < 4; hop++) {
+    const u = new URL(url)
+    if (!/^https?:$/.test(u.protocol) || u.username || u.password || (u.port && !['80', '443'].includes(u.port)) || !(await publicHost(u.hostname))) return ''
+    const res = await fetchImpl(url, { redirect: 'manual', signal, headers: { 'User-Agent': 'RheoAI-SourceCheck/1.0 (+https://rheoai.co.in/tools/buying-moments)', Accept: 'text/html' } })
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) { url = new URL(res.headers.get('location'), url).toString(); continue }
+    if (!res.ok || !/text\/html|application\/xhtml/i.test(res.headers.get('content-type') || '')) return ''
+    const reader = res.body.getReader(), chunks = []; let n = 0
+    while (true) { const { done, value } = await reader.read(); if (done) break; n += value.length; chunks.push(value); if (n > 1_500_000) { try { reader.cancel() } catch {} break } }
+    return Buffer.concat(chunks.map(c => Buffer.from(c))).toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&(?:#39|#x27|rsquo|apos);/gi, "'").replace(/&amp;/gi, '&').replace(/&nbsp;/gi, ' ')
+  }
+  return ''
+}
+
 export async function readSite(domain, fetchImpl = fetch) {
   let url = 'https://' + domain + '/'
   for (let hop = 0; hop < 4; hop++) {

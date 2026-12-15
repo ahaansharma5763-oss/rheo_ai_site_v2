@@ -75,3 +75,11 @@ const shell = n => /\b(holdings?|nominees?|ventures)\b|\b[0-9]{3,}\b/i.test(n)
 export function pick(all, n = 3) {
   return [...all.filter(c => !shell(c.name)), ...all.filter(c => shell(c.name))].slice(0, n)
 }
+
+// The visitor named a town or city: keep the companies registered there, and count again.
+export function near(res, city) {
+  const w = String(city || '').toLowerCase().split(',')[0].trim()
+  if (!w) return res
+  const all = res.all.filter(c => String(c.town || '').toLowerCase().includes(w))
+  return { ...res, all, total: all.length, counts: res.counts.map(c => ({ ...c, count: all.filter(x => x.industry === c.industry).length })) }
+}
