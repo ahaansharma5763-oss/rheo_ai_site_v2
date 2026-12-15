@@ -1570,6 +1570,8 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 @media (max-width:699px){.pp .bm .bm-two{grid-template-columns:minmax(0,1fr)}.pp .bm .bm-wait canvas{height:190px}}
 .pp .bm .bm-step,.pp .bm .bm-card,.pp .bm .bm-wait,.pp .bm #bm-full{scroll-margin-top:96px}
 .pp .bm .bm-un{font-size:.9375rem;color:var(--fg2)}
+.pp .bm .bm-offer+.bm-fine{margin-top:20px}
+.pp .bm #bm+.bm-err+.bm-hint{margin-top:18px}
 
 /* Outbound plan (oplan.html, paper and ink, 15 Dec): a compact top, then the form and the plan in one centred 46rem column.
    The page was built for a dark ground; every rule here is under .pp .op and redraws it in paper colours. */
