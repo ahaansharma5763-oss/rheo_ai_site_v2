@@ -98,7 +98,7 @@
   const onScroll = () => { if (scrollY > innerHeight) engage(); };
   const tick = setInterval(() => { if (document.visibilityState === 'visible' && ++seen >= 15) engage(); }, 1000);
   addEventListener('scroll', onScroll, { passive: true });
-  const FORMS = /^(form|fc|fc-mail|ec|ec-mail|op|mk|bd-form|calc|bm|bm-gate)$/, started = new Set();
+  const FORMS = /^(form|fc|fc-mail|ec|ec-mail|op|mk|bd-form|calc|bm|bm-gate|hm-form)$/, started = new Set();
   const onStart = e => { const f = e.target && e.target.closest && e.target.closest('form[id]'); if (!f || !FORMS.test(f.id) || started.has(f.id)) return; started.add(f.id); hit('form_start', f.id); };
   document.addEventListener('input', onStart, true); document.addEventListener('change', onStart, true);
   document.addEventListener('submit', e => { const f = e.target; if (f && FORMS.test(f.id || '')) hit('form_submit', f.id); }, true);
