@@ -876,7 +876,7 @@ body.hl{background:#fff;color:var(--navy);--fg:var(--navy);--fg2:#47597a;--mist:
    One gold and one blue per screen. 0 radius. The only glow on the site is the halo on the main button. ===== */
 html:has(body.pp){background:#F4EDDF}
 body.pp{
-  --washi:#F4EDDF;--washi2:#FBF6EB;--washi3:#EAE0C9;--sumi:#0A0F1A;--ai:#1E4080;--kin:#B8933F;--kin-t:#7A6128;
+  --washi:#F4EDDF;--washi2:#FBF6EB;--washi3:#EAE0C9;--sumi:#0A0F1A;--ai:#1E4080;--kin:#B8933F;--kin-t:#7A6128;--kin-h:#8F7130;
   --fg:var(--navy);--fg2:#3d4d6c;--mist:#47597a;--line:rgba(11,33,71,.18);--paper:var(--washi2);
   background:var(--washi);color:var(--navy);
 }
@@ -940,17 +940,20 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp-sec{position:relative;padding-block:clamp(56px,10vh,112px)}
 .pp-sec+.pp-sec::before{content:"";position:absolute;top:0;left:50%;width:min(9rem,30vw);height:2px;translate:-50% 0;background:linear-gradient(90deg,transparent,rgba(10,15,26,.62) 18%,rgba(10,15,26,.8) 50%,rgba(10,15,26,.5) 82%,transparent)}
 .pp-hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:center;padding:calc(104px + env(safe-area-inset-top,0px)) 0 clamp(48px,8vh,88px);overflow:hidden}
-.pp-eye{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kin-t);margin-bottom:clamp(14px,2.4vh,22px)}
+.pp-eye{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg2);margin-bottom:clamp(14px,2.4vh,22px)}
 .pp-eye::before,.pp-eye::after{content:"";width:22px;height:1.5px;background:var(--kin)}
 .pp-main h1{font:600 clamp(2.5rem,min(5.6vw,10.4vh),5rem)/1.02 var(--sans);letter-spacing:-.04em;color:var(--sumi);max-width:15ch;text-wrap:balance}
 .pp-main h2{font:600 clamp(2rem,min(3.8vw,7.4vh),3.375rem)/1.06 var(--sans);letter-spacing:-.035em;color:var(--sumi);max-width:20ch;text-wrap:balance}
 .pp-main h3{font:600 1.1875rem/1.25 var(--sans);letter-spacing:-.015em;color:var(--sumi)}
-.pp-main h1 em,.pp-main h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--ai)}
+/* Ahaan, 15 Dec: no italic serif (it read as childish) and no blue. The accent phrase is the heading's own Switzer, in gold. */
+.pp em{font:inherit;letter-spacing:inherit;color:var(--kin-h)}
+.pp .hl-dark em{color:#D4AF5E}.pp #foot em{color:inherit}
+.pp .hl-kick{font-weight:600;letter-spacing:-.03em}
 .pp-line{margin-top:clamp(14px,2.4vh,22px);max-width:34em;font-size:var(--t-lead);line-height:1.5;color:var(--navy);text-wrap:pretty}
 .pp-body{margin-top:14px;max-width:36em;font-size:1.0625rem;line-height:1.6;color:var(--fg2);text-wrap:pretty}
 .pp .cta{justify-items:center;margin-top:clamp(26px,4.2vh,40px)}.pp .cta-row{justify-content:center}
 /* the small scene: a few true-to-life lines, set apart like a note pinned to the page */
-.pp-scene{position:relative;margin-top:clamp(22px,3.6vh,34px);max-width:33em;padding:20px 26px;background:var(--washi2);box-shadow:inset 0 0 0 1px rgba(11,33,71,.14),inset 3px 0 0 var(--ai);text-align:left;font:400 1.125rem/1.55 var(--serif);font-style:italic;color:var(--navy)}
+.pp-scene{position:relative;margin-top:clamp(22px,3.6vh,34px);max-width:33em;padding:20px 26px;background:var(--washi2);box-shadow:inset 0 0 0 1px rgba(11,33,71,.14),inset 3px 0 0 var(--ai);text-align:left;font:400 1.0625rem/1.6 var(--sans);color:var(--navy)}
 /* ink drawings sit behind the copy of a section */
 .pp-ink{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .pp-hero>.pp-ink,.pp-sec>.pp-ink{-webkit-mask-image:linear-gradient(90deg,#000 10%,rgba(0,0,0,.3) 30%,rgba(0,0,0,.3) 70%,#000 90%);mask-image:linear-gradient(90deg,#000 10%,rgba(0,0,0,.3) 30%,rgba(0,0,0,.3) 70%,#000 90%)}
@@ -979,7 +982,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp-nums li{display:grid;align-content:start;gap:6px;padding:22px 14px}
 .pp-nums li+li{box-shadow:inset 1px 0 0 rgba(11,33,71,.14)}
 .pp-nums b{font:600 clamp(2.25rem,min(4.2vw,8vh),3.5rem)/1 var(--sans);letter-spacing:-.04em;color:var(--sumi);font-variant-numeric:tabular-nums}
-.pp-nums li:first-child b{color:var(--kin-t)}
+
 .pp-nums span{font-size:.9375rem;line-height:1.4;color:var(--fg2)}
 /* dates on one line */
 .pp-time{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0 clamp(10px,1.4vw,18px);width:100%;margin-top:clamp(30px,5vh,50px);text-align:left}
@@ -1033,7 +1036,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 /* ---------- reading pages (guides, terms, privacy): the same paper, one calm column ---------- */
 .pp .doc{padding-top:clamp(112px,17vh,160px);max-width:72rem;margin-inline:auto}
 .pp .doc-head h1{font:600 clamp(2.25rem,min(4.2vw,8.6vh),3.75rem)/1.05 var(--sans);letter-spacing:-.038em;color:var(--sumi);text-wrap:balance}
-.pp .doc-head h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ai)}
+
 .pp .doc-sec h2{color:var(--sumi);font-weight:600}
 .pp .doc-body{color:var(--navy)}
 .pp .doc-body li::before{background:var(--sumi);height:2px}
@@ -1073,7 +1076,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* About (paper and ink, 15 Dec): the Greek word set large beside its meaning, and a wave drawn behind the mark section */
 .pp .ab-page .ab-word{display:inline-flex;align-items:center;gap:clamp(16px,2.2vw,28px);margin-top:clamp(16px,2.8vh,28px)}
-.pp .ab-page .ab-gr{font:italic 400 clamp(3.75rem,min(8.4vw,14vh),7.5rem)/.9 var(--serif);letter-spacing:-.02em;color:var(--ai)}
+.pp .ab-page .ab-gr{font:600 clamp(3.75rem,min(8.4vw,14vh),7.5rem)/.9 var(--sans);letter-spacing:-.03em;color:var(--sumi)}
 .pp .ab-page .ab-mean{display:grid;gap:4px;padding-left:clamp(14px,1.8vw,22px);box-shadow:inset 1.5px 0 0 rgba(11,33,71,.28);text-align:left;font-size:1.0625rem;line-height:1.3;color:var(--fg2)}
 .pp .ab-page .ab-mean b{font:600 .8125rem/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi)}
 .pp .ab-page .ab-wave{min-height:min(86svh,760px);display:grid;align-items:center;overflow:hidden}
@@ -1149,7 +1152,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp .ecp-res>h2{font-size:clamp(1.5rem,2.4vw,2rem);max-width:none;margin-bottom:8px}
 .pp .ecp .prog{margin:0;color:var(--fg2);font-size:1rem}
 .pp .ecp .out{padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);background:var(--washi2);box-shadow:inset 0 0 0 1px rgba(11,33,71,.16),inset 0 3px 0 var(--kin)}
-.pp .ecp .out h2{margin:0 0 6px;max-width:none;font:400 italic clamp(1.75rem,3.2vw,2.375rem)/1.15 var(--serif);letter-spacing:-.01em;color:var(--sumi)}
+.pp .ecp .out h2{margin:0 0 6px;max-width:none;font:600 clamp(1.625rem,3vw,2.25rem)/1.15 var(--sans);letter-spacing:-.03em;color:var(--sumi)}
 .pp .ecp .ec-dom{margin:0 0 18px;color:var(--fg2);font-size:.9375rem}
 .pp .ecp .ec-rows{display:grid;gap:0;margin:0 0 20px;padding:0;list-style:none}
 .pp .ecp .ec-rows li{display:grid;grid-template-columns:5.2em 6.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;box-shadow:inset 0 1px 0 rgba(11,33,71,.14);color:var(--navy);font-size:1rem;line-height:1.5}
@@ -1212,7 +1215,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp .fcp .fcp-rh{font-size:clamp(1.5rem,2.4vw,2rem);max-width:none;margin-bottom:8px}
 .pp .fcp .prog{margin:0;color:var(--fg2);font-size:1rem}
 .pp .fcp .out{scroll-margin-top:96px;padding:clamp(24px,4vh,36px) clamp(18px,3vw,32px);background:var(--washi2);box-shadow:inset 0 0 0 1px rgba(11,33,71,.16),inset 0 3px 0 var(--kin)}
-.pp .fcp .out h2{margin:0 0 12px;max-width:none;font:400 italic clamp(1.75rem,3.2vw,2.375rem)/1.15 var(--serif);letter-spacing:-.01em;color:var(--sumi)}
+.pp .fcp .out h2{margin:0 0 12px;max-width:none;font:600 clamp(1.625rem,3vw,2.25rem)/1.15 var(--sans);letter-spacing:-.03em;color:var(--sumi)}
 .pp .fcp #fc-p{color:var(--navy);font-size:1.0625rem;line-height:1.55;margin-bottom:18px}
 .pp .fcp .cta-row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:flex-start;margin:0 0 22px}
 .pp .fcp .fc-why{display:grid;gap:0;margin:0 0 6px;padding:0;list-style:none}
@@ -1452,7 +1455,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp .bm .bm-kv dd{margin:0;color:var(--sumi);font-size:1.125rem;line-height:1.45}
 .pp .bm .bm-who dt{color:var(--sumi);font-size:1.0625rem;font-weight:600}
 .pp .bm .bm-who dd{color:var(--fg2);font-size:.9688rem}
-.pp .bm .bm-quote{color:var(--fg2);font-size:.9375rem;font-style:italic;margin-top:12px}
+.pp .bm .bm-quote{color:var(--fg2);font-size:.9375rem;margin-top:12px}
 
 /* the waiting line and the result: the number first, large */
 .pp .bm .bm-scan{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
