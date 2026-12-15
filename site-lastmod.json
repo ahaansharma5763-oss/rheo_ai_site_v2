@@ -1,11 +1,11 @@
 {
  "/": {
   "date": "2026-12-15",
-  "hash": "185e30f8b9bf"
+  "hash": "1cfd4b6b4c54"
  },
  "/about": {
   "date": "2026-12-15",
-  "hash": "492cb6a0ad87"
+  "hash": "65a776bcfdb6"
  },
  "/agents": {
   "date": "2026-12-15",
@@ -13,39 +13,39 @@
  },
  "/call": {
   "date": "2026-12-15",
-  "hash": "fb667851346d"
+  "hash": "341a8e699e29"
  },
  "/case-studies": {
   "date": "2026-12-15",
-  "hash": "e38e8ba9d8a6"
+  "hash": "0d440e7172fb"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
   "date": "2026-12-15",
-  "hash": "5609740dcd4c"
+  "hash": "1f1d26c406a7"
  },
  "/compare/outsourced-sdr-vs-in-house": {
   "date": "2026-12-15",
-  "hash": "253872076493"
+  "hash": "eaa68753dba3"
  },
  "/free-list": {
   "date": "2026-12-15",
-  "hash": "49564cc39d9e"
+  "hash": "bd8aca488a86"
  },
  "/guarantee": {
   "date": "2026-12-15",
-  "hash": "6dc835eed6e2"
+  "hash": "2abbceb81271"
  },
  "/guarantee-terms": {
   "date": "2026-12-15",
-  "hash": "f79811a5e995"
+  "hash": "234ef7e14be7"
  },
  "/guides": {
   "date": "2026-12-15",
-  "hash": "620acbbd16d7"
+  "hash": "e5c88636675e"
  },
  "/guides/choosing-a-cold-email-agency": {
   "date": "2026-12-15",
-  "hash": "613591bd01a4"
+  "hash": "ce2e3baa3f3c"
  },
  "/outbound": {
   "date": "2026-12-15",
@@ -53,30 +53,30 @@
  },
  "/privacy": {
   "date": "2026-12-15",
-  "hash": "1b879dc1996c"
+  "hash": "eb2aad9f94ca"
  },
  "/process": {
   "date": "2026-12-15",
-  "hash": "078fa575adc0"
+  "hash": "1eaafd28765d"
  },
  "/tools/2027-buying-dates": {
   "date": "2026-12-15",
-  "hash": "11def5f67a86"
+  "hash": "3c14a6a781b0"
  },
  "/tools/buying-moments": {
   "date": "2026-12-15",
-  "hash": "4a5feeaa3b63"
+  "hash": "96e89baf61dd"
  },
  "/tools/email-safety-check": {
   "date": "2026-12-15",
-  "hash": "47aff41aff2e"
+  "hash": "69ed93e01bb7"
  },
  "/tools/fit-check": {
   "date": "2026-12-15",
-  "hash": "5317e2a98bee"
+  "hash": "06b76c96581a"
  },
  "/tools/outbound-plan": {
   "date": "2026-12-15",
-  "hash": "35b20cc7a529"
+  "hash": "5f40be6aa387"
  }
 }

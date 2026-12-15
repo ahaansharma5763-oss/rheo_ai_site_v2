@@ -1113,7 +1113,7 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 @media (max-width:899px){
   .cs-story,.cs-flip{grid-template-columns:minmax(0,1fr)}
   .cs-flip .cs-stage{order:0}
-  .cs-stage{top:0;height:54svh;padding:72px 0 12px;background:var(--washi,#FBF6EB);z-index:2;box-shadow:0 1px 0 var(--hair)}
+  .cs-stage{top:0;height:54svh;margin-inline:calc(var(--edge)*-1);padding:72px var(--edge) 12px;background:var(--washi);z-index:2;box-shadow:0 1px 0 var(--hair)}
   .cs-stage figcaption{text-align:left;padding:10px 0 0;font-size:.875rem}
   .cs-step,.cs-open{min-height:56svh;align-content:start;padding:34px 0 30px;gap:12px}
   .cs-step p{font-size:1.0625rem}

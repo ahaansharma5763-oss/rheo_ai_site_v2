@@ -241,7 +241,7 @@ function boundForm() {
     const body = { website: val('website'), sells: $('#f-sell').value.trim(), buyers: $('#f-buy').value.trim(), name: val('name'), email: val('email'), phone: val('phone'), company_url: val('company_url'), markets: $$('#c-mkt input:checked').map(x => x.value), deal: ($('#c-deal input:checked') || {}).value || '', utm: utm() };
     const failed = m => { next.disabled = false; next.textContent = NEXT[2]; err.textContent = m || FAIL; err.hidden = false; };
     fetch('/api/forecast', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) { if (window.rheoTrack) { try { window.rheoTrack('free_list_submit', { tool: window.__TOOL__ || 'free-list' }); } catch (x) {} } finish(); } else failed(r.status === 400 && j.message ? j.message : ''); }))
+      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) { if (window.rheoTrack) { try { window.rheoTrack('free_list_submit', { tool: window.__TOOL__ || 'free-list' }); } catch (x) {} } if (window.rheoLead) { try { window.rheoLead('free-list', body.email); } catch (x) {} } finish(); } else failed(r.status === 400 && j.message ? j.message : ''); }))
       .catch(() => failed());
   }
   form.addEventListener('submit', e => { e.preventDefault(); err.textContent = ERR0; if (!valid(step)) { err.hidden = false; const b = $('input.bad, textarea.bad', steps[step]); if (b) b.focus(); return; } if (step < steps.length - 1) { light(LIGHT[step + 1]); show(step + 1); return; } send(); });
