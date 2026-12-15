@@ -1,6 +1,6 @@
 # Rheo AI
 
-> Rheo AI (rheoai.co.in), based in Pune, builds and deploys agentic infrastructure for businesses. Two services for B2B firms: a managed outbound channel that finds companies with a dated, public reason to talk, writes to the person who signs and books qualified sales meetings; and AI agents that work from a business's real records. Not related to Rheo, the shopfloor software at rheo.ai.
+> Rheo AI (rheoai.co.in), based in Pune, builds and deploys agentic infrastructure for businesses. Two services for B2B firms: a managed outbound channel that finds companies with a dated, public reason to talk, writes to the person who signs and books qualified sales meetings; and AI agents that work from a business's real records. Not related to Rheo, the shopfloor software at rheo.ai, or to Rheobot of Ahmedabad.
 
 ## Services
 
