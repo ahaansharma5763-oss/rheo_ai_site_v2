@@ -872,26 +872,23 @@ body.hl{background:#fff;color:var(--navy);--fg:var(--navy);--fg2:#47597a;--mist:
 /* ===== Paper and ink (15 Dec 2026, Ahaan: "a white paper, like Japanese canvas, a yellowish white ... black ink as well as
    gold and blue ... centered, everything visible in one glance ... the CTA should glow a bit, a halo").
    Scoped to body.pp, which every page now carries on top of .plain.hl. Headings stay Switzer (the brush face was dropped).
-   Grounds: Warm Foam paper #F4EDDF with a washi grain, Paper #FBF6EB for panels, Ink Night for the footer and the dark beats.
+   Grounds: Paper #FBF6EB with a fine tooth, Warm Foam #F4EDDF for panels, Ink Night for the footer and the dark beats.
    One gold and one blue per screen. 0 radius. The only glow on the site is the halo on the main button. ===== */
-html:has(body.pp){background:#F4EDDF}
+html:has(body.pp){background:#FBF6EB}
 body.pp{
-  --washi:#F4EDDF;--washi2:#FBF6EB;--washi3:#EAE0C9;--sumi:#0A0F1A;--ai:#1E4080;--kin:#B8933F;--kin-t:#7A6128;--kin-h:#8F7130;
+  --washi:#FBF6EB;--washi2:#F4EDDF;--washi3:#EAE0C9;--sumi:#0A0F1A;--ai:#1E4080;--kin:#B8933F;--kin-t:#7A6128;--kin-h:#A0781C;
   --fg:var(--navy);--fg2:#3d4d6c;--mist:#47597a;--line:rgba(11,33,71,.18);--paper:var(--washi2);
   background:var(--washi);color:var(--navy);
 }
-/* the grain: long paper fibres and a fine tooth, drawn once as two small tiles */
+/* the grain: one fine, even tooth, like good uncoated stock. No large tile: it read as stains. */
 body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .26 -.07'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E"),
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .011' numOctaves='2' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .18 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23f)'/%3E%3C/svg%3E");
-  background-size:300px 300px,700px 700px}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 1.05' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .15 0 0 0 .15 -.055'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");background-size:260px 260px}
 /* water under the cursor: paper.js draws slow rings here, below the text */
 #pp-water{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:multiply}
 .pp #ring{display:none}
 
 /* ---------- menu ---------- */
-.pp #nav{background:rgba(244,237,223,.95);color:var(--navy);box-shadow:inset 0 -1px 0 rgba(11,33,71,.14)}
+.pp #nav{background:rgba(251,246,235,.94);color:var(--navy);box-shadow:inset 0 -1px 0 transparent;transition:box-shadow .3s var(--ease)}.pp-off #nav{box-shadow:inset 0 -1px 0 rgba(11,33,71,.13)}
 @media (min-width:900px){.pp #nav{height:72px}}
 .pp #nav nav{gap:clamp(16px,2.2vw,30px)}
 .pp #nav nav a,.pp .nav-dd>button{color:var(--fg2);font-weight:500;font-size:.9375rem}
@@ -1606,3 +1603,183 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 /* guarantee terms (paper): the old dark theme sets .lead to foam and .note to cream, which vanish on paper */
 .pp .pg-terms .doc-head .lead{color:var(--navy)}
 .pp .pg-terms .doc-head .note{color:var(--fg2)}
+
+/* ===== The finish (15 Dec, Ahaan: "refined and well designed ... a premium agency ... YC backed, high value").
+   Loaded last, so it wins. Four rules: thin lines, not boxes; large calm type in Switzer 500; one dark beat to a page;
+   the only drawing is ink in points, the same hand as the home page wave. */
+body.pp{--hair:rgba(11,33,71,.15);--hair2:rgba(10,15,26,.82);--wide:76rem}
+.pp .pp-dark,.pp .pp-close{--sumi:#F4EDDF;--navy:#F4EDDF;--fg:#F4EDDF;--fg2:#C6BCA3;--mist:#C6BCA3;--kin-h:#D4AF5E;--kin-t:#D4AF5E;--hair:rgba(143,220,248,.17);--hair2:rgba(143,220,248,.42);background:#050E1D;color:#F4EDDF;overflow:hidden}
+
+/* the menu sits on the bare page until you scroll */
+.pp:not(.pp-off) #nav{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pp #nav{transition:box-shadow .3s var(--ease),background-color .3s var(--ease)}
+
+/* type */
+.pp-main h1,.pp .hl-hero h1,.pp .doc-head h1{font-weight:500;letter-spacing:-.048em}
+.pp-main h1{font-size:clamp(2.625rem,min(6.5vw,11.6vh),6.25rem);line-height:.98;max-width:15ch}
+.pp-main h2,.pp .hl-sec h2,.pp .doc-sec h2{font-weight:500}
+.pp-main .pp-sec h2,.pp-main .pp-close h2{font-size:clamp(2.125rem,min(4.6vw,8.4vh),4.25rem);line-height:1.02;letter-spacing:-.044em;max-width:18ch}
+.pp-line{font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.45;letter-spacing:-.012em;color:var(--fg2);max-width:33em}
+.pp-body{font-size:1.0625rem}
+.pp-eye{gap:0;font:500 .9375rem/1.2 var(--sans);letter-spacing:-.005em;text-transform:none;color:var(--fg2);margin-bottom:clamp(16px,2.6vh,26px)}
+.pp-eye::before,.pp-eye::after{display:none}
+.pp-seal{display:none}
+
+/* sections: space does the dividing */
+.pp-wrap{max-width:calc(var(--wide) + 2*var(--edge))}
+.pp-sec{padding-block:clamp(72px,14vh,152px)}
+.pp-sec+.pp-sec::before{display:none}
+.pp-sec+.pp-sec:not(.pp-dark){padding-top:clamp(24px,5vh,56px)}
+.pp-dark+.pp-sec:not(.pp-dark),.pp-hero+.pp-sec,.pp-say+.pp-sec{padding-top:clamp(72px,14vh,152px)!important}
+
+/* the opening screen: copy above, water below */
+.pp-hero{--art:clamp(190px,37svh,390px);min-height:min(100svh,960px);padding:calc(clamp(104px,15vh,148px) + env(safe-area-inset-top,0px)) 0 clamp(40px,7vh,72px);align-items:start}
+.pp .pp-hero:has(>.pp-ink){padding-bottom:calc(var(--art) + 28px)}
+.pp .pp-hero:has(>.pp-ink[data-ink=wave]){padding-bottom:calc(var(--art)*1.28 + 20px)}
+.pp-hero>.pp-ink,.pp-sec>.pp-ink{inset:auto 0 0 0;height:var(--art,38svh);-webkit-mask-image:none;mask-image:none;opacity:1}
+.pp-hero>.pp-ink[data-ink=wave]{height:calc(var(--art)*1.28)}
+
+/* the button: ink, a crisp gold ring, and a second ring that breathes */
+.pp .btn{height:56px;padding:0 28px;font-size:1.0625rem;letter-spacing:-.014em;box-shadow:0 0 0 1px #B8933F,0 0 0 6px rgba(184,147,63,.15),0 18px 46px -16px rgba(184,147,63,.6);animation:pp-ring 3.4s var(--ease) infinite alternate}
+.pp .btn::after{display:none}
+.pp .btn:hover,.pp .btn:focus-visible{animation:none;box-shadow:0 0 0 1px #D4AF5E,0 0 0 10px rgba(184,147,63,.2),0 22px 60px -14px rgba(184,147,63,.8)}
+@keyframes pp-ring{from{box-shadow:0 0 0 1px #B8933F,0 0 0 5px rgba(184,147,63,.13),0 18px 46px -18px rgba(184,147,63,.5)}to{box-shadow:0 0 0 1px #C4A25A,0 0 0 8px rgba(184,147,63,.19),0 20px 54px -14px rgba(184,147,63,.72)}}
+.pp .pp-dark .btn,.pp .pp-close .btn,.pp .hl-dark .btn{background:#F4EDDF;color:#050E1D}
+.pp .btn-s,.pp #nav .nav-book{height:42px;padding:0 18px;font-size:.9375rem;box-shadow:none;animation:none}
+.pp .btn-s:hover,.pp #nav .nav-book:hover{box-shadow:0 0 0 1px #B8933F,0 0 0 5px rgba(184,147,63,.18)}
+.pp #bookbar .btn{box-shadow:none;animation:none;height:48px}
+.pp .cta{margin-top:clamp(30px,5vh,48px)}.pp .cta-row{gap:18px 34px}
+.pp .pp-dark .lnk,.pp .pp-close .lnk{color:#F4EDDF}.pp .pp-dark .lnk:hover,.pp .pp-close .lnk:hover{color:#D4AF5E}
+.pp .pp-dark :focus-visible,.pp .pp-close :focus-visible{outline-color:#3FAEDE}
+
+/* the statement: one thought, set large */
+.pp-say{position:relative;display:grid;align-items:center;min-height:min(78svh,720px);padding-block:clamp(56px,10vh,110px)}
+.pp-say p{width:100%;max-width:calc(58rem + 2*var(--edge));margin-inline:auto;padding-inline:var(--edge);font:500 clamp(1.5rem,min(3.3vw,6vh),3rem)/1.18 var(--sans);letter-spacing:-.034em;color:var(--sumi);text-align:center;text-wrap:pretty}
+
+/* columns on a hairline, in place of cards */
+.pp-items,.pp-time,.pp-flow,.pp-two,.pp .pp-checks{max-width:var(--wide);margin-top:clamp(40px,7.4vh,80px);gap:0}
+.pp-items[data-n="2"]{max-width:54rem}
+.pp-items li,.pp-time li,.pp-flow li,.pp .pp-checks>li{padding:26px clamp(16px,1.9vw,28px) 8px;background:none;box-shadow:inset 1px 0 0 var(--hair);gap:10px;text-align:left;justify-items:start}
+.pp-items li:hover{transform:none;box-shadow:inset 1px 0 0 var(--hair)}
+.pp-items li:first-child,.pp-time li:first-child,.pp-flow>canvas+li,.pp-flow li:first-child,.pp .pp-checks>li:first-child{box-shadow:none}
+.pp-items li:first-child,.pp-time li:first-child,.pp-flow li:first-child,.pp .pp-checks>li:first-child{padding-left:0}
+.pp-items,.pp-time,.pp .pp-checks{box-shadow:inset 0 1px 0 var(--hair2)}
+.pp-items b,.pp-flow b,.pp .pp-checks>li>b{font:500 1.3125rem/1.2 var(--sans);letter-spacing:-.024em;color:var(--sumi)}
+.pp-items span,.pp-time span,.pp-flow span{font-size:1rem;line-height:1.52;color:var(--fg2)}
+/* when each thing arrives: the date is the headline */
+.pp-time li.gold{box-shadow:inset 1px 0 0 var(--hair)}.pp-time li.gold:first-child{box-shadow:none}
+.pp-time b,.pp-time li.gold b{font:500 clamp(1.5rem,2.1vw,2rem)/1.08 var(--sans);letter-spacing:-.036em;text-transform:none;color:var(--sumi);margin-bottom:clamp(18px,4vh,44px)}
+.pp-time strong{font-weight:500}
+/* the five stages, each with its drawing */
+.pp-flow{padding-top:0;box-shadow:inset 0 1px 0 var(--hair2)}
+.pp-flow li::before{position:static;translate:none;width:auto;height:auto;background:none;color:var(--fg2);font:500 .9375rem/1 var(--sans);order:-2}
+.pp-flow li:last-child::before{background:none}
+.pp-flow canvas.pp-gl{position:static;order:-1;width:100%;height:clamp(104px,14vh,136px);margin:clamp(10px,2.4vh,24px) 0 clamp(12px,2.6vh,26px)}
+/* two sides of one question */
+.pp-two{max-width:68rem;box-shadow:inset 0 1px 0 var(--hair2)}
+.pp-two>div,.pp-two>div.gold{background:none;box-shadow:none;padding:clamp(24px,4vh,38px) clamp(20px,3.4vw,52px) 8px 0;gap:18px}
+.pp-two>div+div,.pp-two>div.gold+div,.pp-two>div+div.gold{padding-left:clamp(20px,3.4vw,52px);padding-right:0;box-shadow:inset 1px 0 0 var(--hair)}
+.pp-two h3{font:500 clamp(1.5rem,2.1vw,2rem)/1.1 var(--sans);letter-spacing:-.036em}
+.pp-two ul{gap:0}
+.pp-two li,.pp-two .gold li{padding:14px 0;font-size:1.0625rem;line-height:1.5;box-shadow:inset 0 1px 0 var(--hair)}
+.pp-two li:first-child{box-shadow:none}
+.pp-two li::before,.pp-two .gold li::before{display:none}
+/* numbers */
+.pp-nums{max-width:var(--wide);box-shadow:inset 0 1px 0 var(--hair2);text-align:left;margin-top:clamp(40px,7.4vh,80px)}
+.pp-nums li{padding:28px clamp(16px,1.9vw,28px) 0}.pp-nums li:first-child{padding-left:0}
+.pp-nums li+li{box-shadow:inset 1px 0 0 var(--hair)}
+.pp-nums b{font-weight:500;font-size:clamp(2.75rem,min(6vw,11vh),5.5rem);letter-spacing:-.055em;margin-bottom:12px}
+.pp-nums span{font-size:1rem;line-height:1.5}
+/* the twelve checks */
+.pp .pp-checks{width:100%}
+.pp .pp-checks>li>b{margin-bottom:clamp(14px,3vh,30px)}
+.pp .pp-checks ol{gap:0;width:100%}
+.pp .pp-checks ol li{grid-template-columns:2.2rem minmax(0,1fr);padding:13px 0;font-size:1rem;line-height:1.45;color:var(--fg2);box-shadow:inset 0 1px 0 var(--hair)}
+.pp .pp-checks ol li::before{font:500 .875rem/1.66 var(--sans);letter-spacing:0;color:var(--sumi);opacity:.62}
+/* questions */
+.pp-faq{max-width:54rem;box-shadow:inset 0 1px 0 var(--hair2);margin-top:clamp(36px,6vh,64px)}
+.pp-faq details{box-shadow:inset 0 -1px 0 var(--hair)}
+.pp-faq summary{min-height:72px;font-weight:500;font-size:1.25rem;letter-spacing:-.02em}
+.pp-faq summary::after{font-weight:300;color:var(--sumi)}
+.pp-faq details p{font-size:1.0625rem;color:var(--fg2);padding-bottom:26px}
+
+/* the close: night water, and the footer stands in it */
+.pp .pp-close{padding-block:clamp(88px,16vh,168px) clamp(210px,40svh,400px)}
+.pp-close .pp-ink{inset:auto 0 0 0;height:74%;-webkit-mask-image:none;mask-image:none;opacity:1}
+.pp-close h2{font-size:clamp(2.5rem,min(6vw,11vh),5.75rem)!important;line-height:.98!important;letter-spacing:-.05em!important;max-width:15ch!important}
+.pp .pp-close+#foot,.pp #foot{box-shadow:inset 0 1px 0 rgba(143,220,248,.14)}
+
+/* home: same finish, same structure */
+.pp .hl-sec h2{font-size:clamp(2.125rem,min(4.2vw,8vh),3.875rem);line-height:1.03;letter-spacing:-.044em}
+.pp .hl-hero h1{font-size:clamp(2.75rem,min(6vw,11.4vh),5.875rem);line-height:.97}
+.pp .hl-kick{font-weight:500}
+.pp .hl-stat b{font-weight:500;letter-spacing:-.05em}
+.pp .hl-steps h3,.pp .hl-tool h3,.pp .hl-row h3{font-weight:500;letter-spacing:-.024em}
+.pp.hl .hl-paper{background:#F4EDDF;box-shadow:none}
+.pp .hl-row{background:#FBF6EB;box-shadow:inset 0 0 0 1px rgba(11,33,71,.1)}
+.pp .hl-tool{background:#F4EDDF;box-shadow:none;padding:clamp(22px,2.2vw,32px)}
+.pp .hl-big{box-shadow:inset 0 2px 0 #B8933F}
+@media (min-width:900px){.pp .hl-tgrid{grid-template-columns:1.35fr repeat(2,minmax(0,1fr));gap:1px;background:var(--hair);box-shadow:inset 0 0 0 1px var(--hair)}.pp .hl-tgrid .hl-tool{background:#FBF6EB;min-height:0}
+  .pp .hl-tgrid .hl-big{grid-row:1/span 2;background:#F4EDDF;align-content:end}.pp .hl-tgrid .hl-big h3{font-size:clamp(1.75rem,2.5vw,2.375rem);letter-spacing:-.036em;line-height:1.08}.pp .hl-tgrid .hl-big p{font-size:1.0625rem}}
+
+/* reading pages */
+.pp .doc-head h1{font-size:clamp(2.375rem,min(4.8vw,9vh),4.375rem);line-height:1}
+.pp .guide .answer{box-shadow:none;padding:clamp(20px,2.6vw,32px)}
+
+/* tools: the first question sits right under the heading, in one quiet panel */
+.pp .op .op-hero,.pp .bm .bm-hero{padding-top:calc(clamp(96px,14vh,132px) + env(safe-area-inset-top,0px));padding-bottom:clamp(20px,3.4vh,34px)}
+.pp .op .op-hero h1,.pp .bm .bm-hero h1{font-size:clamp(2.375rem,min(5vw,8.6vh),4.5rem);max-width:17ch}
+.pp .op .op-tool-sec,.pp .bm .bm-tool-sec{padding-top:clamp(14px,2.4vh,26px)!important}
+.pp .op .op-card,.pp .op .out,.pp .op .op-offer,.pp .bm .bm-step.bm-first,.pp .bm .bm-card,.pp .bm .bm-card.bm-top{box-shadow:inset 0 1px 0 var(--hair2);padding:clamp(24px,4vh,42px) clamp(20px,3.6vw,44px)}
+.pp .op .op-tool h2.op-st{font:500 .9375rem/1.2 var(--sans);letter-spacing:-.005em;text-transform:none;color:var(--fg2)}
+.pp .op .q,.pp .bm .bm-wrap h2,.pp .bm .bm-wrap h3,.pp .op .out h2,.pp .op .out h3{font-weight:500}
+.pp .op .rng output,.pp .bm .bm-num{font-weight:500;color:var(--sumi)}
+.pp .op .opts input:checked+span,.pp .bm .bm-opts input:checked+span{box-shadow:none}
+.pp .bm .bm-how{max-width:58rem;gap:0;margin-top:clamp(24px,4vh,40px);box-shadow:inset 0 1px 0 var(--hair2)}
+.pp .bm .bm-how li,.pp .bm .bm-how li:first-child{display:block;padding:18px clamp(14px,1.7vw,24px) 0;box-shadow:inset 1px 0 0 var(--hair);font-size:1rem}
+.pp .bm .bm-how li:first-child{box-shadow:none;padding-left:0}
+.pp .bm .bm-how li::before{display:block;width:auto;height:auto;background:none;color:var(--fg2);font:500 .9375rem/1 var(--sans);margin-bottom:12px}
+.pp .bm .bm-b{min-height:56px;font-weight:500;letter-spacing:-.014em;box-shadow:0 0 0 1px #B8933F,0 0 0 6px rgba(184,147,63,.15),0 18px 46px -16px rgba(184,147,63,.6)}
+.pp .bm .bm-b:hover,.pp .bm .bm-b:focus-visible{background:var(--sumi);box-shadow:0 0 0 1px #D4AF5E,0 0 0 10px rgba(184,147,63,.2),0 22px 60px -14px rgba(184,147,63,.8)}
+
+/* the fit check: five questions on hairlines, the question itself in large type */
+.pp .fcp #fc{gap:0;box-shadow:inset 0 1px 0 var(--hair2)}
+.pp .fcp .fc-q,.pp .fcp .fc-q:has(input:checked){background:none;padding:clamp(24px,4vh,36px) 0;box-shadow:inset 0 -1px 0 var(--hair)}
+.pp .fcp .fc-qn{font:500 .9375rem/1.2 var(--sans);letter-spacing:-.005em;text-transform:none;color:var(--fg2);gap:.5em;margin-bottom:12px}
+.pp .fcp .fc-qn span{display:inline;width:auto;height:auto;background:none;color:inherit;font-size:inherit}
+.pp .fcp legend{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-weight:500;font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.25;letter-spacing:-.024em;margin-bottom:20px;text-wrap:balance}
+.pp .fcp .opts input:checked+span{box-shadow:none}
+.pp .fcp .out{box-shadow:inset 0 1px 0 var(--hair2);padding:clamp(26px,4.4vh,44px) clamp(20px,3.4vw,44px)}
+.pp .fcp .out h2{font-weight:500;letter-spacing:-.036em}
+/* panels: one flat tone and one thin line on top, never a bar or a frame */
+.pp .lp .exrow,.pp .ecp-tool,.pp .ecp .out,.pp .bdp-cal{box-shadow:inset 0 1px 0 var(--hair2);padding:clamp(22px,3.6vh,36px) clamp(20px,3vw,36px)}
+.pp .ecp .fc-sent,.pp .fcp .fc-sent,.pp .op .mk,.pp .bm .bm-mail{box-shadow:inset 0 0 0 1px var(--hair)}
+.pp .bdp .bd-item{background:none;box-shadow:inset 0 1px 0 var(--hair2);padding:clamp(24px,4vh,36px) 0 clamp(30px,5vh,48px)}
+.pp .bdp .bd-item:target{background:#F4EDDF;box-shadow:inset 0 1px 0 var(--hair2);padding-inline:clamp(18px,2.6vw,28px)}
+.pp .bdp .bd-item h3{font-weight:500;letter-spacing:-.03em;font-size:clamp(1.375rem,2vw,1.75rem)}
+/* small labels and step numbers elsewhere: the same quiet hand */
+.pp .ab-page .ab-mean b,.pp .bdp .bd-mkt,.pp #form #stepn,.pp #done .note{font-weight:500;font-size:.9375rem;letter-spacing:-.005em;text-transform:none;color:var(--fg2)}
+.pp .lp-steps li:last-child::before,.pp .lp-steps li::before{background:none;color:var(--sumi);font-weight:500;place-items:center start}
+.pp .ab-page .ab-word [lang],.pp .ab-page .ab-word>:first-child{font-weight:500}
+.pp #nav{background:rgba(251,246,235,.985)}
+
+@media (max-width:899px){
+  .pp .bm .bm-how{box-shadow:none}.pp .bm .bm-how li,.pp .bm .bm-how li:first-child{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0;padding:12px 0;box-shadow:inset 0 1px 0 var(--hair)}.pp .bm .bm-how li::before{margin:0;line-height:1.55}
+  .pp-hero{min-height:0;--art:clamp(170px,30svh,250px);padding-top:calc(104px + env(safe-area-inset-top,0px))}
+  .pp-sec,.pp-sec+.pp-sec:not(.pp-dark){padding-block:64px}
+  .pp-dark+.pp-sec:not(.pp-dark),.pp-hero+.pp-sec,.pp-say+.pp-sec{padding-top:64px!important}
+  .pp-say{min-height:0;padding-block:72px}.pp-say p{text-align:left}
+  .pp-items li,.pp-time li,.pp-flow li,.pp .pp-checks>li{padding:22px 0;box-shadow:inset 0 1px 0 var(--hair)}
+  .pp-items li:first-child,.pp-time li:first-child,.pp-flow li:first-child,.pp .pp-checks>li:first-child{box-shadow:none}
+  .pp-items[data-n],.pp .pp-checks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+  .pp-time b,.pp-time li.gold b{margin-bottom:4px}
+  .pp-time li.gold{box-shadow:inset 0 1px 0 var(--hair)}
+  .pp-flow[data-n]{gap:0}.pp-flow canvas.pp-gl{display:block;max-width:15rem;margin-inline:0}
+  .pp-two>div,.pp-two>div+div,.pp-two>div.gold+div,.pp-two>div+div.gold{padding:24px 0;box-shadow:none}
+  .pp-two>div+div{box-shadow:inset 0 1px 0 var(--hair2)!important}
+  .pp-nums li,.pp-nums li:nth-child(n){padding:22px 14px 18px 0;box-shadow:inset 0 1px 0 var(--hair)}.pp-nums li:nth-child(-n+2){box-shadow:none}
+  .pp .pp-close{padding-block:80px 230px}
+  .pp .btn{height:54px;padding:0 22px}
+}
+@media (max-width:560px){.pp-items[data-n],.pp .pp-checks{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pp .btn{animation:none}}
