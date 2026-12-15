@@ -3,16 +3,19 @@
    Events sent after Allow: free_list_submit, fit_check_complete, call_click, tool_optin (window.rheoTrack). Disclosed on /privacy.
    Meta pixel (2026-12-15, Ahaan "add the pixel then"): only when funnel.json names `meta`. It loads after Allow, like GA4 and Clarity,
    and only for a choice made after the banner named Meta (st.m); earlier Allows keep GA4 and Clarity and are asked again.
-   PageView on every page; Lead (window.rheoLead) only on a sign-up the server accepted, with content_name only. No email, name
-   or website goes to Meta; the email is read only to skip our own test sign-ups (same rule as RD-18). No <noscript> image. */
+   PageView on every page; Lead (window.rheoLead) only on a sign-up the server accepted, with content_name only; our code reads the
+   email only to skip our own test sign-ups (same rule as RD-18). No <noscript> image. Meta's automatic advanced matching is ON
+   (Ahaan "Keep it on", 15 Dec): after Allow the pixel itself may send hashed email, name and phone from our forms. Disclosed in
+   the banner and /privacy. */
 (function () {
   'use strict';
   var C = window.__TRACK__ || {}, K = 'rheo_consent', d = document, st = null, el = null;
   try { st = JSON.parse(localStorage.getItem(K) || 'null'); } catch (x) { st = null; }
   window.rheoTrack = function (name, p) { if (st && st.v === 'yes' && window.gtag) window.gtag('event', name, p || {}); };
+  var MV = 2; /* consent wording version for Meta: 1 = 15 Dec pixel, 2 = with advanced matching named; older Allows are asked again */
   var OWN = /@rheoai\.co\.in$|^ahaan\+/i;
   window.rheoLead = function (name, email) {
-    if (!(C.meta && st && st.v === 'yes' && st.m && window.fbq) || OWN.test(String(email || '').trim())) return;
+    if (!(C.meta && st && st.v === 'yes' && st.m >= MV && window.fbq) || OWN.test(String(email || '').trim())) return;
     window.fbq('track', 'Lead', { content_name: String(name || '').slice(0, 40) });
   };
   function pixel() {
@@ -37,7 +40,7 @@
     }
     if (meta) pixel();
   }
-  function save(v) { st = { v: v, on: new Date().toISOString().slice(0, 10), m: C.meta ? 1 : 0 }; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} }
+  function save(v) { st = { v: v, on: new Date().toISOString().slice(0, 10), m: C.meta ? MV : 0 }; try { localStorage.setItem(K, JSON.stringify(st)); } catch (x) {} }
   function close() { if (el) { el.remove(); el = null; } }
   function bar() {
     if (el) return;
@@ -54,7 +57,7 @@
       d.head.appendChild(s);
     }
     el = d.createElement('div'); el.id = 'rheo-consent'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Analytics choice');
-    el.innerHTML = C.meta ? '<p>May we use analytics and ad tools? <span class="l">If you allow it, Google Analytics counts which pages are used, Microsoft Clarity records how pages are scrolled and clicked, and the Meta pixel tells Meta which pages you open and when you sign up, so we can measure our Facebook and Instagram ads and show them to people likely to sign up. They load only if you allow. We also keep a simple count with no cookies either way. </span><span class="s">Google Analytics, Microsoft Clarity and the Meta ad pixel load only if you allow. </span><a href="/privacy">Privacy</a></p>'
+    el.innerHTML = C.meta ? '<p>May we use analytics and ad tools? <span class="l">If you allow it, Google Analytics counts which pages are used, Microsoft Clarity records how pages are scrolled and clicked, and the Meta pixel tells Meta which pages you open and when you sign up, with scrambled copies of contact details you type in our forms, such as your email, name and phone, so we can measure our Facebook and Instagram ads and show them to people likely to sign up. They load only if you allow. We also keep a simple count with no cookies either way. </span><span class="s">Google Analytics, Microsoft Clarity and the Meta ad pixel, which can pass scrambled form details to Meta, load only if you allow. </span><a href="/privacy">Privacy</a></p>'
       + '<div class="row"><button type="button" class="yes">Allow</button><button type="button" class="no">No thanks</button></div>'
       : '<p>May we use analytics tools? <span class="l">If you allow it, Google Analytics counts which pages are used, and Microsoft Clarity records how pages are scrolled and clicked. Those two load only if you allow. We also keep a simple count with no cookies either way. </span><span class="s">Google Analytics and Microsoft Clarity load only if you allow. </span><a href="/privacy">Privacy</a></p>'
       + '<div class="row"><button type="button" class="yes">Allow</button><button type="button" class="no">No thanks</button></div>';
@@ -67,7 +70,7 @@
     });
     d.body.appendChild(el);
   }
-  if (st && st.v === 'yes') { load(!!st.m); if (C.meta && !st.m) bar(); } else if (!st) bar();
+  if (st && st.v === 'yes') { load(st.m >= MV); if (C.meta && !(st.m >= MV)) bar(); } else if (!st) bar();
   d.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-consent]');
     if (!b) return; e.preventDefault();
