@@ -1022,6 +1022,10 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* ---------- the home page keeps its layout; it takes the paper, the menu and the halo ---------- */
 .pp.hl .hl-paper,.pp .hl-row,.pp .hl-tool{background:var(--washi2)}
+/* home and the reading pages are set left, so their buttons line up with the text, not the page centre */
+.pp.pp-home .cta,.pp .doc .cta{justify-items:start}.pp.pp-home .cta-row,.pp .doc .cta-row{justify-content:flex-start}
+/* the free-tool band carries its own white ground in build.py; on paper it stays paper */
+.pp .mag-band{background:transparent;box-shadow:inset 0 1px 0 rgba(11,33,71,.14)}
 .pp .hl-sec h2,.pp .hl-hero h1{color:var(--sumi)}
 .pp .hl-dark h2{color:var(--foam)}
 .pp .hl-dark .btn{background:var(--foam);color:var(--sumi)}
