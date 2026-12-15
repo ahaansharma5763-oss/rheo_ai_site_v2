@@ -1078,6 +1078,50 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .pp .ab-page .ab-mean b{font:600 .8125rem/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi)}
 .pp .ab-page .ab-wave{min-height:min(86svh,760px);display:grid;align-items:center;overflow:hidden}
 
+/* case studies (15 Dec 2026): a field of every email, then two stories that the same dots act out as you read */
+.pp .cs-hero{display:grid;grid-template-rows:auto 1fr;padding-bottom:0!important;gap:clamp(30px,5vh,56px)}
+.pp .cs-hero h1{max-width:13ch}
+.cs-field{margin:0;width:100%;min-height:clamp(220px,40svh,420px);display:grid;grid-template-rows:1fr auto;position:relative}
+.cs-field canvas{display:block;width:100%;height:100%;min-height:200px}
+.cs-field figcaption,.cs-stage figcaption{font:500 .9375rem/1.4 var(--sans);letter-spacing:-.005em;color:var(--fg2);text-align:center;padding:16px var(--edge) 0}
+.cs-story{position:relative;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);max-width:calc(84rem + 2*var(--edge));margin-inline:auto;padding-inline:var(--edge);column-gap:clamp(40px,7vw,112px)}
+.cs-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+.cs-flip .cs-stage{order:2}
+.cs-stage{position:sticky;top:0;height:100svh;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:96px 0 34px}
+.cs-stage canvas{display:block;width:100%;height:100%;min-height:0}
+.cs-steps{display:grid}
+.cs-step{min-height:88svh;display:grid;align-content:center;justify-items:start;gap:16px;transition:opacity .5s var(--ease)}
+.cs-open{min-height:100svh}
+.cs-step p{margin:0;font-size:1.1875rem;line-height:1.5;letter-spacing:-.01em;color:var(--fg2);max-width:27em;text-wrap:pretty}
+.cs-step .pp-eye{font:500 .9375rem/1.2 var(--sans);margin:0 0 6px}
+.pp-main .cs-step h2{margin:0 0 6px;font-size:clamp(2.125rem,min(4.2vw,8vh),3.875rem);line-height:1.02;letter-spacing:-.044em;max-width:13ch;text-align:left}
+.cs-step .cs-lab{font:500 .9375rem/1.2 var(--sans);letter-spacing:-.005em}
+.cs-step .cs-big{font:500 clamp(2.5rem,min(4.8vw,9.4vh),4.5rem)/1 var(--sans);letter-spacing:-.05em;color:var(--sumi);max-width:none}
+.cs-big small{display:block;font-size:.42em;line-height:1.2;letter-spacing:-.03em;color:var(--fg2);margin-top:.35em}
+.pp-js .cs-story[data-at] .cs-step:not(.now){opacity:.34}
+.cs-vs{margin:clamp(40px,7.4vh,80px) auto 0;max-width:var(--wide);width:100%;box-shadow:inset 0 1px 0 var(--hair2)}
+.cs-vs>div{display:grid;grid-template-columns:minmax(8rem,.7fr) minmax(0,2.4fr) minmax(11rem,1fr);align-items:center;gap:clamp(18px,3vw,48px);padding:clamp(24px,4.4vh,44px) 0;box-shadow:inset 0 -1px 0 var(--hair)}
+.cs-vs dt{font:500 clamp(1.375rem,2vw,1.75rem)/1.1 var(--sans);letter-spacing:-.03em;color:var(--fg)}
+.cs-vs dd{margin:0}
+.cs-ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,.9vw,14px)}
+.cs-ten i{display:block;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(143,220,248,.3)}
+.cs-ten i.on{background:#D4AF5E;box-shadow:none}
+.cs-n b{display:block;font:500 clamp(1.625rem,2.4vw,2.25rem)/1.05 var(--sans);letter-spacing:-.04em;color:var(--fg)}
+.cs-n span{display:block;margin-top:6px;color:var(--fg2);font-size:1rem}
+.cs-own{margin:clamp(28px,5vh,52px) 0 0;max-width:34em;font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.48;letter-spacing:-.012em;color:var(--fg)}
+.cs-flip+.pp-dark{margin-top:clamp(40px,8vh,90px)}
+@media (max-width:899px){
+  .cs-story,.cs-flip{grid-template-columns:minmax(0,1fr)}
+  .cs-flip .cs-stage{order:0}
+  .cs-stage{top:0;height:54svh;padding:72px 0 12px;background:var(--washi,#FBF6EB);z-index:2;box-shadow:0 1px 0 var(--hair)}
+  .cs-stage figcaption{text-align:left;padding:10px 0 0;font-size:.875rem}
+  .cs-step,.cs-open{min-height:56svh;align-content:start;padding:34px 0 30px;gap:12px}
+  .cs-step p{font-size:1.0625rem}
+  .cs-field{min-height:260px}
+  .cs-vs>div{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.cs-step{transition:none}}
+
 /* ===== 2027 buying dates (/tools/2027-buying-dates): the calendar sign-up in the hero, then each date as a card. Scoped to .bdp. ===== */
 .pp .bdp-hero{min-height:0;padding-bottom:clamp(40px,6vh,72px)}
 .pp .bdp-hero h1{font-size:clamp(2.25rem,min(4.6vw,8.6vh),4.25rem);max-width:16ch}

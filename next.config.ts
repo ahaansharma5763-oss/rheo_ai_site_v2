@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 const PAGES: Record<string, string> = {
   "/": "index",
   "/process": "process", // paper and ink, 2026-12-15: replaces /outbound
+  "/case-studies": "cases", // London and Singapore, 2026-12-15: real campaigns, anonymised
   "/free-list": "list",
   "/about": "about",
   "/call": "call",
@@ -60,9 +61,8 @@ const nextConfig: NextConfig = {
       // The old /work case studies were illustrative, never client results. They stay gone.
       { source: "/work", destination: "/", permanent: true },
       { source: "/work/:slug*", destination: "/", permanent: true },
-      // SEO (2026-12-14): /case-studies was planned in July and never built; Google found it and logged a 404 (GSC audit, 14 Dec).
-      { source: "/case-studies", destination: "/", permanent: true },
-      { source: "/case-studies/:slug*", destination: "/", permanent: true },
+      // /case-studies is a real page since 2026-12-15. Its planned sub-pages were never built; old links to them land on it.
+      { source: "/case-studies/:slug+", destination: "/case-studies", permanent: false },
       { source: "/kai", destination: "/", permanent: false },
       { source: "/nami", destination: "/", permanent: false },
       { source: "/pulse", destination: "/", permanent: true },
