@@ -1,0 +1,4 @@
+{
+ "about": "Marker: the brand-first home changes (src/data/brand.json in the generator) build only where this file exists. Branch seo/brand-home, SEO session, 18 Dec 2026. Delete in the merge commit once the changes are folded into the generator.",
+ "since": "2026-12-18"
+}

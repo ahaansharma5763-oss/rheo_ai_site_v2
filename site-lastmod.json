@@ -1,11 +1,11 @@
 {
  "/": {
-  "date": "2026-12-15",
-  "hash": "ac454c237ec0"
+  "date": "2026-12-18",
+  "hash": "c1f7fa8afb31"
  },
  "/about": {
-  "date": "2026-12-15",
-  "hash": "1234bb344126"
+  "date": "2026-12-18",
+  "hash": "f6d83d5e19c2"
  },
  "/agents": {
   "date": "2026-12-15",
@@ -20,12 +20,12 @@
   "hash": "eb0d7a6dca35"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
-  "date": "2026-12-15",
-  "hash": "24f018945022"
+  "date": "2026-12-18",
+  "hash": "65dc23ea1cba"
  },
  "/compare/outsourced-sdr-vs-in-house": {
-  "date": "2026-12-15",
-  "hash": "dd545dfd4bcf"
+  "date": "2026-12-18",
+  "hash": "d61ee701067b"
  },
  "/free-list": {
   "date": "2026-12-15",
@@ -44,8 +44,8 @@
   "hash": "93918eb6c63b"
  },
  "/guides/choosing-a-cold-email-agency": {
-  "date": "2026-12-15",
-  "hash": "aaa9730fb584"
+  "date": "2026-12-18",
+  "hash": "b3de442d7d98"
  },
  "/outbound": {
   "date": "2026-12-15",
