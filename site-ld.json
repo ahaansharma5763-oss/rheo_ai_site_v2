@@ -8,8 +8,8 @@
   "url": "https://rheoai.co.in",
   "logo": "https://rheoai.co.in/brand/rheo-ai-logo-512.png",
   "email": "ahaan@rheoai.co.in",
-  "description": "Rheo AI builds and deploys agentic infrastructure for businesses: a managed outbound channel that books qualified sales meetings for B2B firms, and AI agents that work from a business's real records.",
-  "disambiguatingDescription": "Rheo AI of rheoai.co.in, Pune: managed outbound and AI agents for B2B firms. A different company from Rheo, the shopfloor software at rheo.ai, and from Rheobot of Ahmedabad.",
+  "description": "Rheo AI (rheoai.co.in) is a cold email and managed outbound agency in Pune, India, for B2B firms. We find companies with a dated, public reason to talk, write to the person who signs, answer every reply and book qualified sales meetings. From month two we guarantee at least 10 qualified meetings a month, or one tenth of that month's fee back for each one we miss.",
+  "disambiguatingDescription": "Rheo AI (rheoai.co.in) is a cold email and managed outbound agency in Pune, India, for B2B firms. We find companies with a dated, public reason to talk, write to the person who signs, answer every reply and book qualified sales meetings. From month two we guarantee at least 10 qualified meetings a month, or one tenth of that month's fee back for each one we miss. Not related to Rheo, the shopfloor software at rheo.ai, to Rheobot of Ahmedabad, or to RheoAI at rheoai.online.",
   "address": {
    "@type": "PostalAddress",
    "addressLocality": "Pune",
