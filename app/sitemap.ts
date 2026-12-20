@@ -24,6 +24,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/guides/choosing-a-cold-email-agency', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/compare/ai-sdr-vs-managed-outbound', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guides/cold-email-rules-by-country', priority: 0.7, changeFrequency: 'monthly' }, // SEO answer page, 2026-12-20
+  { path: '/guides/b2b-appointment-setting', priority: 0.7, changeFrequency: 'monthly' }, // SEO answer page, 2026-12-20
   { path: '/tools/fit-check', priority: 0.7, changeFrequency: 'monthly' }, // funnel, 2026-12-08
   { path: '/tools/2027-buying-dates', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 2, 2026-12-08
   { path: '/tools/email-safety-check', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 3, 2026-12-10
