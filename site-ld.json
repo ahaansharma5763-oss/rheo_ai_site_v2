@@ -162,6 +162,33 @@
     },
     "inLanguage": "en"
    }
+  ],
+  "g-law": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Is B2B cold email legal? The rules in the UK, EU, US, UAE and India",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "author": {
+     "@type": "Person",
+     "name": "Ahaan Sharma",
+     "url": "https://rheoai.co.in/about"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "@id": "https://rheoai.co.in/#org",
+     "name": "Rheo AI",
+     "url": "https://rheoai.co.in",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://rheoai.co.in/brand/rheo-ai-logo-512.png"
+     }
+    },
+    "mainEntityOfPage": "https://rheoai.co.in/guides/cold-email-rules-by-country",
+    "image": "https://rheoai.co.in/og-share.jpg",
+    "inLanguage": "en"
+   }
   ]
  },
  "faq": [
@@ -171,7 +198,8 @@
  "breadcrumbParents": {
   "cmp-sdr": "guides",
   "g-agency": "guides",
-  "cmp-aisdr": "guides"
+  "cmp-aisdr": "guides",
+  "g-law": "guides"
  },
  "breadcrumbNames": {
   "process": "Our process",
@@ -181,6 +209,7 @@
   "guides": "Guides",
   "cmp-sdr": "Outsourced SDR or in-house",
   "g-agency": "Choosing a cold email agency",
-  "cmp-aisdr": "AI SDR or managed outbound"
+  "cmp-aisdr": "AI SDR or managed outbound",
+  "g-law": "Cold email rules by country"
  }
 }

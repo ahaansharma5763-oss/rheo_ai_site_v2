@@ -40,20 +40,24 @@
   "hash": "313c17cbd830"
  },
  "/guides": {
-  "date": "2026-12-15",
-  "hash": "93918eb6c63b"
+  "date": "2026-12-20",
+  "hash": "fc30d3871099"
  },
  "/guides/choosing-a-cold-email-agency": {
   "date": "2026-12-18",
   "hash": "b3de442d7d98"
+ },
+ "/guides/cold-email-rules-by-country": {
+  "date": "2026-12-20",
+  "hash": "c1ceb77c323f"
  },
  "/outbound": {
   "date": "2026-12-15",
   "hash": "2bdcd02dd5c4"
  },
  "/privacy": {
-  "date": "2026-12-18",
-  "hash": "50bee0396c95"
+  "date": "2026-12-20",
+  "hash": "c4c58dad259f"
  },
  "/process": {
   "date": "2026-12-15",
