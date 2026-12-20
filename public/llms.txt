@@ -19,3 +19,12 @@
 - [Find companies](https://rheoai.co.in/tools/buying-moments): free report of companies in any country with a recent, sourced reason to buy.
 - [Book a call](https://rheoai.co.in/call)
 - Contact: ahaan@rheoai.co.in
+
+## Guides and comparisons
+
+- [Straight answers before you pick an outbound partner.](https://rheoai.co.in/guides): Straight answers before you pick an outbound partner: comparisons and guides with dated sources, and when the other option is the better one.
+- [AI SDR or managed outbound: who does the work, and who carries the risk.](https://rheoai.co.in/compare/ai-sdr-vs-managed-outbound): An AI SDR is software you run; managed outbound is a service run for you. What each leaves with you, AI SDR prices, and six questions to ask first.
+- [Outsourced SDR or in-house SDR: which gets you meetings sooner.](https://rheoai.co.in/compare/outsourced-sdr-vs-in-house): Hire an SDR if you can coach one weekly and run outbound for years; outsource if you need meetings this quarter. With 2025 Bridge Group benchmarks.
+- [What is B2B appointment setting, and how do you pick a firm?](https://rheoai.co.in/guides/b2b-appointment-setting): What B2B appointment setting firms do, how they charge, what counts as a qualified meeting and six questions to ask before you sign. Checked 20 December 2026.
+- [How to choose a cold email agency: ten checks before you sign.](https://rheoai.co.in/guides/choosing-a-cold-email-agency): Ten questions to ask a cold email agency before you sign, the Gmail, Yahoo and Outlook sender rules it must meet, and four signs to walk away.
+- [Is B2B cold email legal? The rules in the UK, EU, US, UAE and India.](https://rheoai.co.in/guides/cold-email-rules-by-country): B2B cold email is legal in the UK, the US and much of the EU, on conditions. Consent, opt-out and fine rules in five markets, checked 20 December 2026.
