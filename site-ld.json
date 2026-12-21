@@ -219,7 +219,9 @@
   ]
  },
  "faq": [
-  "guarantee"
+  "guarantee",
+  "index",
+  "process"
  ],
  "breadcrumbs": true,
  "breadcrumbParents": {
