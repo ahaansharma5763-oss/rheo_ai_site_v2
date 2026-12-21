@@ -1,11 +1,11 @@
 {
  "/": {
-  "date": "2026-12-20",
-  "hash": "728ccd5a9288"
+  "date": "2026-12-21",
+  "hash": "1dfec516c6cc"
  },
  "/about": {
   "date": "2026-12-21",
-  "hash": "1e46c47fca44"
+  "hash": "298f1a4fc34d"
  },
  "/agents": {
   "date": "2026-12-15",
@@ -32,8 +32,8 @@
   "hash": "5d376a0f6a29"
  },
  "/guarantee": {
-  "date": "2026-12-15",
-  "hash": "9852461ef845"
+  "date": "2026-12-21",
+  "hash": "9312dae75650"
  },
  "/guarantee-terms": {
   "date": "2026-12-21",
@@ -49,7 +49,7 @@
  },
  "/guides/choosing-a-cold-email-agency": {
   "date": "2026-12-21",
-  "hash": "4e0f95222124"
+  "hash": "ae3aee0392d3"
  },
  "/guides/cold-email-rules-by-country": {
   "date": "2026-12-20",
@@ -65,7 +65,7 @@
  },
  "/process": {
   "date": "2026-12-21",
-  "hash": "ab16322bc981"
+  "hash": "ec21b3bb72ea"
  },
  "/tools/2027-buying-dates": {
   "date": "2026-12-15",
