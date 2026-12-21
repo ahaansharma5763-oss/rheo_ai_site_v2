@@ -1471,6 +1471,195 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   .pp-home .hm-g .hl-fine{margin-top:22px;max-width:none}.pp-home .hm-g .cta{margin-top:26px}
 }
 
+/* Preview 21 Dec 2026: "How it works" as a campaign room. Steps on the left, a pretend dashboard on the right that changes with the step.
+   Without the script every step's text reads in full and the window shows step 1. On phones each screen sits under its own step. */
+.pp-home .dx{background:var(--washi2)}
+.pp-home .hl-sub{margin:clamp(14px,2.2vh,20px) 0 0;max-width:30em;color:var(--sumi);font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.45;letter-spacing:-.014em}
+.dx-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0 clamp(32px,5vw,80px);margin-top:clamp(28px,5vh,56px);align-items:start}
+.dx-steps{list-style:none;margin:0;padding:0}
+.dx-steps li{min-height:62vh;display:grid;align-content:center;padding:28px 0;transition:opacity .45s var(--ease)}
+.dx-steps li:first-child{min-height:48vh;align-content:start;padding-top:clamp(40px,8vh,96px)}
+.dx-steps li:last-child{min-height:56vh}
+.dx-js .dx-steps li{opacity:.32}.dx-js .dx-steps li.on{opacity:1}
+.dx-steps>li>b{display:block;font:500 .9375rem/1 var(--sans);color:var(--fg2);font-variant-numeric:tabular-nums;padding-bottom:16px;box-shadow:inset 0 -1px 0 var(--hair2);width:3.2em}
+.pp-home .dx-steps h3{margin:18px 0 10px;font:500 clamp(1.5rem,2.3vw,2.125rem)/1.1 var(--sans);letter-spacing:-.034em;color:var(--sumi);text-wrap:balance}
+.dx-steps>li>p{margin:0;max-width:27em;color:var(--fg2);font-size:clamp(1.0625rem,1.25vw,1.1875rem);line-height:1.5;text-wrap:pretty}
+.dx-slot:empty{display:none}
+
+.dx-win{position:sticky;top:max(96px,calc(50vh - 280px));margin:0;height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);background:#FBF6EB;box-shadow:0 0 0 1px rgba(10,15,26,.82),0 30px 70px -40px rgba(10,15,26,.45)}
+.dx-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;box-shadow:inset 0 -1px 0 var(--hair)}
+.dx-bar span{display:flex;gap:6px}.dx-bar span i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(10,15,26,.45)}
+.dx-bar b{font:500 .9375rem/1.2 var(--sans);color:var(--sumi);letter-spacing:-.01em}
+.dx-bar em{margin-left:auto;font-style:normal;font-size:.8125rem;color:var(--fg2)}
+.dx-body{display:grid;grid-template-columns:132px minmax(0,1fr);min-height:0}
+.dx-nav{list-style:none;margin:0;padding:14px 0;box-shadow:inset -1px 0 0 var(--hair);background:var(--washi2)}
+.dx-nav li{padding:9px 18px;font:500 .9375rem/1.2 var(--sans);color:var(--fg2);transition:color .3s var(--ease),box-shadow .3s var(--ease)}
+.dx-nav li.on{color:var(--sumi);box-shadow:inset 2px 0 0 var(--sumi);background:#FBF6EB}
+.dx-screens{position:relative;min-height:0;overflow:hidden}
+.dx-scr{position:absolute;inset:0;padding:24px 28px;display:none;color:var(--sumi);font-size:.96875rem;line-height:1.45}
+.dx-scr.on,.dx:not(.dx-js) .dx-scr[data-i="0"]{display:block}
+.dx-k{margin:0 0 14px;font:500 .8125rem/1.3 var(--sans);color:var(--fg2);letter-spacing:.01em}
+.dx-note{margin:18px 0 0;color:var(--fg2);font-size:.90625rem}
+.dx-ok{display:inline-block;padding:3px 9px;font:500 .8125rem/1.3 var(--sans);color:var(--sumi);box-shadow:inset 0 0 0 1px var(--sumi)}
+
+.dx-src{list-style:none;margin:0;padding:0}
+.dx-src li{padding:11px 0;box-shadow:inset 0 1px 0 var(--hair);font-size:1rem}
+.dx-src span{display:block;font-size:.8125rem;color:var(--fg2);margin-bottom:2px}
+.dx-card{margin-top:22px;padding:18px 20px;background:var(--sumi);color:#FBF6EB}
+.dx-card span{display:block;font-size:.8125rem;color:#C6BCA3;margin-bottom:6px}
+.dx-card p{margin:0;font:500 1.3125rem/1.3 var(--sans);letter-spacing:-.024em;min-height:2.6em}
+
+.dx-segs{list-style:none;margin:0;padding:0}
+.dx-segs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;box-shadow:inset 0 1px 0 var(--hair)}
+.dx-segs b{font-weight:500;font-size:1.0625rem}
+.dx-segs span{grid-column:1;color:var(--fg2);font-size:.875rem}
+.dx-segs em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-variant-numeric:tabular-nums;font-weight:500}
+.dx-segs i,.dx-by i{grid-column:1/-1;height:8px;background:linear-gradient(var(--sumi),var(--sumi)) 0 0/var(--w) 100% no-repeat,rgba(10,15,26,.08);margin-top:8px}
+
+.dx-leads table{width:100%;border-collapse:collapse;font-size:.90625rem}
+.dx-leads th{text-align:left;font:500 .78125rem/1.3 var(--sans);color:var(--fg2);padding:0 8px 8px 0}
+.dx-leads td{padding:10px 8px 10px 0;box-shadow:inset 0 1px 0 var(--hair);vertical-align:top}
+.dx-leads td:first-child{font-weight:500}
+.dx-leads small{display:block;color:var(--fg2);font-size:.8125rem}
+
+.dx-to{padding:9px 0;box-shadow:inset 0 -1px 0 var(--hair);font-size:.9375rem}
+.dx-to span{display:inline-block;width:4.6em;color:var(--fg2);font-size:.8125rem}
+.dx-mail .dx-type{margin:16px 0 0;font-size:1.0625rem;line-height:1.55;min-height:8em}
+.dx-stamp{display:inline-block;margin:14px 0 0;padding:5px 12px;font:500 .875rem/1.3 var(--sans);color:#FBF6EB;background:var(--sumi)}
+
+.dx-in{list-style:none;margin:0;padding:0}
+.dx-in li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;box-shadow:inset 0 1px 0 var(--hair)}
+.dx-in b{font-weight:500;font-size:.9375rem}
+.dx-in q{grid-column:1;color:var(--fg2);quotes:'\201C' '\201D'}
+.dx-in span{grid-column:2;grid-row:1/3;align-self:center;font-size:.8125rem;color:var(--fg2);text-align:right}
+.dx-in li.y span{color:var(--sumi);font-weight:500}
+.dx-in li.dx-ans{margin-left:22px;padding-left:14px;box-shadow:inset 1px 0 0 var(--sumi)}
+.dx-in li.dx-ans q{color:var(--sumi)}
+
+.dx-tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.dx-tl:before{content:"";position:absolute;left:5px;top:10px;bottom:14px;width:1px;background:var(--hair2)}
+.dx-tl li{position:relative;padding:8px 0;font-size:.96875rem}
+.dx-tl li:before{content:"";position:absolute;left:-21px;top:14px;width:9px;height:9px;border-radius:50%;background:#FBF6EB;box-shadow:inset 0 0 0 1px var(--sumi)}
+.dx-tl time{display:inline-block;width:5.6em;color:var(--fg2);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.dx-tl li.dx-held{font-weight:500}
+.dx-tl li.dx-held:before{background:var(--sumi);width:11px;height:11px;left:-22px;top:13px}
+
+.dx-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 22px;box-shadow:inset 0 1px 0 var(--hair2)}
+.dx-kpi div{padding:12px 10px 0 0}
+.dx-kpi dt{font-size:.8125rem;color:var(--fg2)}
+.dx-kpi dd{margin:4px 0 0;font:500 clamp(1.5rem,2.4vw,2rem)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dx-by{list-style:none;margin:0;padding:0}
+.dx-by li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0}
+.dx-by b{font-weight:500;font-size:.9375rem}.dx-by em{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+.dx-by i{margin-top:6px}
+.dx-goal{margin:16px 0 0;padding-top:12px;box-shadow:inset 0 1px 0 var(--hair2);font-size:1rem}.dx-goal b{font-weight:600}
+
+/* motion: only when the step is played, never needed to read it */
+@keyframes dx-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dx-bar{from{background-size:0 100%,auto}}
+.dx-scr.play .dx-src li,.dx-scr.play tbody tr,.dx-scr.play .dx-in li,.dx-scr.play .dx-tl li,.dx-scr.play .dx-segs li,.dx-scr.play .dx-by li{animation:dx-rise .6s var(--ease) both}
+.dx-scr.play :is(.dx-src,tbody,.dx-in,.dx-tl,.dx-segs,.dx-by)>*:nth-child(2){animation-delay:.35s}
+.dx-scr.play :is(.dx-src,tbody,.dx-in,.dx-tl,.dx-segs,.dx-by)>*:nth-child(3){animation-delay:.7s}
+.dx-scr.play :is(.dx-src,tbody,.dx-in,.dx-tl,.dx-segs,.dx-by)>*:nth-child(4){animation-delay:1.05s}
+.dx-scr.play .dx-tl>*:nth-child(5){animation-delay:1.4s}
+.dx-scr.play .dx-tl>*:nth-child(6){animation-delay:1.9s}
+.dx-scr.play .dx-card{animation:dx-rise .6s var(--ease) 1.1s both}
+.dx-scr.play .dx-segs i,.dx-scr.play .dx-by i{animation:dx-bar 1.2s var(--ease) .3s both}
+.dx-scr.play .dx-leads .dx-note,.dx-scr.play .dx-meet .dx-note,.dx-scr.play .dx-goal{animation:dx-rise .6s var(--ease) 1.6s both}
+.dx-scr.play .dx-stamp{animation:dx-rise .5s var(--ease) 3.4s both}
+.dx-scr.play .dx-mkt .dx-note{animation:dx-rise .6s var(--ease) 1.4s both}
+.dx-type.typing:after{content:"";display:inline-block;width:1px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:currentColor;animation:dx-blink 1s steps(1) infinite}
+@keyframes dx-blink{50%{opacity:0}}
+
+.dx-three{list-style:none;margin:clamp(34px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3.4vw,56px)}
+.dx-three li{padding-top:18px;box-shadow:inset 0 1px 0 var(--hair2)}
+.pp-home .dx-three h3{margin:0 0 10px;font:500 clamp(1.1875rem,1.55vw,1.4375rem)/1.16 var(--sans);letter-spacing:-.026em;color:var(--sumi);text-wrap:balance}
+.dx-three p{margin:0;color:var(--fg2);font-size:1.0313rem;line-height:1.5;text-wrap:pretty}
+.pp-home .dx-why .hl-fine{margin-top:24px;font-size:.875rem;color:var(--fg2)}
+
+@media (max-width:899px){
+  /* narrow screens, like the case studies: the window pins under the menu and the stages scroll past beneath it */
+  .dx-grid{display:flex;flex-direction:column}
+  .dx-win{order:-1;position:sticky;top:var(--navh,60px);z-index:3;height:clamp(300px,48svh,440px);margin:0 0 8px;box-shadow:0 0 0 1px rgba(10,15,26,.82),0 -90px 0 0 var(--washi2)}
+  .dx-body{grid-template-columns:minmax(0,1fr)}.dx-nav{display:none}
+  .dx-steps li,.dx-steps li:first-child{min-height:60svh;align-content:start;padding:30px 0 24px}
+  .dx-steps li:last-child{min-height:46svh}
+  .dx-scr{padding:16px 18px}
+  .dx-three{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+}
+@media (max-width:520px){.dx-leads th:nth-child(2),.dx-leads td:nth-child(2){display:none}.dx-kpi{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.dx-bar em{display:none}}
+@media (prefers-reduced-motion:reduce){.dx-scr.play *{animation:none!important}}
+.dx-win em,.dx-win b,.dx-win q{font-family:var(--sans)}.dx-win em{font-style:normal}
+.dx-win em{color:var(--sumi)}
+.dx-by b{grid-column:1;grid-row:1}.dx-by em{grid-column:2;grid-row:1}.dx-by i{grid-row:2}
+.dx-win{height:min(560px,calc(100vh - 116px));top:max(92px,calc(50vh - 280px))}
+.dx-bar b,.dx-bar em{white-space:nowrap}
+@media (max-height:720px) and (min-width:900px){.dx-scr{padding:16px 22px;font-size:.90625rem}.dx-tl li{padding:5px 0}.dx-mail .dx-type{font-size:1rem}.dx-card{margin-top:14px}.dx-src li{padding:8px 0}}
+.pp-home .dx .dx-scr .dx-k{font-size:.8125rem;line-height:1.3;color:var(--fg2);margin:0 0 12px}
+.pp-home .dx .dx-scr .dx-note{font-size:.90625rem;line-height:1.45}
+.pp-home .dx .dx-scr .dx-goal{font-size:1rem}
+.dx-scr em,.dx-scr b,.dx-scr q{font-family:var(--sans)}.dx-scr em{font-style:normal;color:var(--sumi)}
+/* 22 Dec: operator voice. Stage label, then the standard each stage is held to. */
+.dx-steps>li>b{width:max-content;padding-right:18px;letter-spacing:.01em;color:var(--sumi)}
+.pp-home .dx-steps>li>p.dx-std{margin-top:16px;padding-top:12px;box-shadow:inset 0 1px 0 var(--hair);color:var(--sumi);font-size:1rem;line-height:1.45;max-width:27em}
+.dx-std span{display:block;margin-bottom:3px;font:500 .8125rem/1.2 var(--sans);color:var(--fg2)}
+.pp-home .dx-steps>li>p.dx-std{font-weight:500;font-size:clamp(1.0313rem,1.2vw,1.125rem);letter-spacing:-.012em;box-shadow:inset 0 1px 0 var(--hair2)}
+
+/* 22 Dec: sharper, like the case studies. Screens slide through each other instead of blinking; a marker glides down the sidebar; a stage counter ticks. */
+.dx-bar .dx-ct{display:inline-block;margin-left:auto;font:500 .8125rem/1 var(--sans);color:var(--fg2);font-variant-numeric:tabular-nums}
+.dx-bar .dx-ct u{text-decoration:none;color:var(--sumi);display:inline-block}
+.dx-bar .dx-ct u.tick{animation:dx-tick .5s cubic-bezier(.16,1,.3,1)}
+@keyframes dx-tick{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+.dx-bar em{margin-left:14px}
+.dx-nav{position:relative}
+.dx-nav:after{content:"";position:absolute;left:0;top:var(--y,14px);height:var(--h,36px);width:2px;background:var(--sumi);transition:top .55s cubic-bezier(.16,1,.3,1),height .55s cubic-bezier(.16,1,.3,1)}
+.dx-js .dx-nav li.on{box-shadow:none}
+.dx-nav li{transition:color .35s var(--ease),background-color .35s var(--ease)}
+.dx-js .dx-screens .dx-scr{display:block;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .3s var(--ease),transform .55s cubic-bezier(.16,1,.3,1),visibility 0s linear .55s}
+.dx-js .dx-screens .dx-scr.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease) .06s,transform .6s cubic-bezier(.16,1,.3,1) .02s,visibility 0s}
+.dx-js .dx-screens .dx-scr.out{transform:translateY(-26px)}
+@keyframes dx-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dx-scr.play .dx-src li,.dx-scr.play tbody tr,.dx-scr.play .dx-in li,.dx-scr.play .dx-tl li,.dx-scr.play .dx-segs li,.dx-scr.play .dx-by li{animation:dx-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:.12s}
+.dx-scr.play :is(.dx-src,tbody,.dx-in,.dx-tl,.dx-segs,.dx-by)>*:nth-child(2){animation-delay:.24s}
+.dx-scr.play :is(.dx-src,tbody,.dx-in,.dx-tl,.dx-segs,.dx-by)>*:nth-child(3){animation-delay:.36s}
+.dx-scr.play :is(.dx-src,tbody,.dx-in,.dx-tl,.dx-segs,.dx-by)>*:nth-child(4){animation-delay:.48s}
+.dx-scr.play .dx-tl>*:nth-child(5){animation-delay:.6s}
+.dx-scr.play .dx-tl>*:nth-child(6){animation-delay:.78s}
+.dx-scr.play .dx-card{animation:dx-rise .5s cubic-bezier(.16,1,.3,1) .5s both}
+.dx-scr.play .dx-segs i,.dx-scr.play .dx-by i{animation:dx-bar .8s cubic-bezier(.16,1,.3,1) .25s both}
+.dx-scr.play .dx-leads .dx-note,.dx-scr.play .dx-meet .dx-note,.dx-scr.play .dx-goal,.dx-scr.play .dx-mkt .dx-note{animation:dx-rise .5s cubic-bezier(.16,1,.3,1) .8s both}
+.dx-scr.play .dx-stamp{animation:dx-rise .4s cubic-bezier(.16,1,.3,1) 2.3s both}
+.dx-scr.play .dx-tl li.dx-held:before{animation:dx-dot .45s cubic-bezier(.16,1,.3,1) 1.05s both}
+@keyframes dx-dot{from{transform:scale(.2)}to{transform:none}}
+.dx-js .dx-steps li{transition:opacity .5s var(--ease)}
+@media (prefers-reduced-motion:reduce){.dx-js .dx-screens .dx-scr,.dx-nav:after{transition:none!important;transform:none!important}.dx-bar .dx-ct u.tick{animation:none}}
+.dx-js .dx-screens .dx-scr{transition:opacity .18s var(--ease),transform .35s cubic-bezier(.16,1,.3,1),visibility 0s linear .35s}
+.dx-js .dx-screens .dx-scr.on{transition:opacity .3s var(--ease) .04s,transform .55s cubic-bezier(.16,1,.3,1),visibility 0s}
+.dx-js .dx-screens .dx-scr.out{transform:translateY(-34px)}
+@media (prefers-reduced-motion:reduce){.dx-js .dx-screens .dx-scr{transition:none!important;transform:none!important}}
+
+/* 22 Dec: stage name beside the counter on narrow screens, where the sidebar is hidden */
+.dx-bar .dx-cl{display:none;color:var(--sumi)}
+@media (max-width:899px){.dx-bar .dx-cl{display:inline}.dx-bar em{display:none}}
+/* 22 Dec, last word on narrow screens: pinned right under the menu, short enough to leave room to read */
+@media (max-width:899px){
+  .dx-win{top:var(--navh,60px);height:clamp(260px,42svh,400px)}
+  .dx-bar{padding:10px 14px;gap:10px}
+  .dx-bar .dx-room{display:none}
+  .dx-bar .dx-ct{white-space:nowrap}
+  .dx-scr{font-size:.875rem}
+  .pp-home .dx .dx-scr .dx-type,.dx-mail .dx-type{font-size:.9375rem;min-height:0}
+  .dx-card p{font-size:1.0625rem;min-height:0}
+  .dx-src li{padding:7px 0;font-size:.9375rem}
+  .dx-segs li{padding:9px 0}.dx-segs b{font-size:.9375rem}
+  .dx-in li{padding:8px 0}.dx-tl li{padding:4px 0;font-size:.875rem}
+  .dx-kpi dd{font-size:1.5rem}
+  .dx-steps li,.dx-steps li:first-child{min-height:56svh}
+}
+@media (max-width:899px){.dx-grid{align-items:stretch}.dx-win{width:100%;height:clamp(280px,46svh,420px)}}
+.dx-bar b{flex:none;white-space:nowrap}.dx-bar em{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
 /* ===== Free list (/free-list): hero, then the form in a paper panel straight under it, so it is the first thing to act on. ===== */
 .pp .lp-hero{min-height:0;padding-bottom:clamp(44px,7vh,80px)}
 .pp .lp-hero h1{font-size:clamp(2.25rem,min(4.6vw,8.6vh),4.25rem);max-width:17ch}

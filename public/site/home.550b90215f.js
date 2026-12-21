@@ -211,3 +211,86 @@ addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(redraw, 120
 if (STILL) art.forEach(([o, f]) => f(o, 0));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildWave(); drawWave(T); });
 })();
+
+/* Preview 21-22 Dec 2026: the campaign room in "How it works". Text never waits on this script.
+   Like the case studies: the window stays pinned while the stages scroll past, and it changes screen when a stage crosses a fixed line.
+   Wide screens: side by side. Narrow screens: pinned under the menu, stages below. Each screen shrinks to fit the window. */
+(function () {
+  const sec = document.querySelector('.dx'); if (!sec) return;
+  const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = [...sec.querySelectorAll('.dx-steps li')];
+  const scrs = [...sec.querySelectorAll('.dx-scr')];
+  const nav = sec.querySelector('.dx-nav'), navs = [...sec.querySelectorAll('.dx-nav li')];
+  const win = sec.querySelector('.dx-win'), box = sec.querySelector('.dx-screens');
+  const ct = sec.querySelector('.dx-ct u'), cl = sec.querySelector('.dx-cl');
+  const narrow = matchMedia('(max-width: 899px)');
+  const timers = new WeakMap();
+  sec.classList.add('dx-js');
+
+  function type(el) {
+    const full = el.dataset.text; clearInterval(timers.get(el));
+    if (STILL) { el.textContent = full; return; }
+    let n = 0; el.textContent = ''; el.classList.add('typing');
+    const step = Math.max(2, Math.round(full.length / 60));
+    timers.set(el, setInterval(() => { n = Math.min(full.length, n + step); el.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(timers.get(el)); el.classList.remove('typing'); } }, 22));
+  }
+  function count(el) {
+    const end = +el.dataset.n; if (STILL) return; const t0 = performance.now(), dur = 900;
+    (function f(now) { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(end * e).toLocaleString('en-GB'); if (k < 1) requestAnimationFrame(f); else el.textContent = end.toLocaleString('en-GB'); })(t0);
+  }
+  function play(scr) {
+    scr.classList.remove('play'); void scr.offsetWidth; scr.classList.add('play');
+    scr.querySelectorAll('.dx-type').forEach(type);
+    scr.querySelectorAll('[data-n]').forEach(count);
+  }
+  function mark(i) {
+    const li = navs[i]; if (!li || !li.offsetHeight) return;
+    nav.style.setProperty('--y', li.offsetTop + 'px'); nav.style.setProperty('--h', li.offsetHeight + 'px');
+  }
+
+  // Shrink a screen whose content is taller than the window, measured with its full text.
+  function fit() {
+    const H = box.clientHeight; if (!H) return;
+    scrs.forEach(scr => {
+      scr.querySelectorAll('.dx-type').forEach(el => { if (!el.classList.contains('typing')) el.textContent = el.dataset.text; });
+      let k = 1;
+      for (let n = 0; n < 3; n++) {
+        Object.assign(scr.style, { scale: k === 1 ? '' : String(k), transformOrigin: '0 0', right: k === 1 ? '' : 'auto', bottom: k === 1 ? '' : 'auto', width: k === 1 ? '' : (100 / k) + '%', height: k === 1 ? '' : (100 / k) + '%' });
+        const need = scr.scrollHeight * k; if (need <= H + 1) break;
+        k = Math.max(.55, k * H / need * .98);
+      }
+    });
+  }
+
+  let cur = -1;
+  function show(i) {
+    if (i === cur) return; const prev = cur; cur = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    navs.forEach((s, k) => s.classList.toggle('on', k === i));
+    mark(i);
+    if (ct) { ct.textContent = String(i + 1).padStart(2, '0'); ct.classList.remove('tick'); void ct.offsetWidth; ct.classList.add('tick'); }
+    if (cl) cl.textContent = ' · ' + scrs[i].dataset.label;
+    const down = prev < 0 || i > prev;
+    scrs.forEach((s, k) => {
+      if (k === i) { s.classList.remove('out'); s.style.transform = down ? '' : 'translateY(-26px)'; void s.offsetWidth; s.style.transform = ''; s.classList.add('on'); }
+      else if (k === prev) { s.classList.remove('on'); s.classList.toggle('out', down); }
+      else s.classList.remove('on', 'out');
+    });
+    play(scrs[i]);
+  }
+
+  // The active stage is the last one whose top has passed the line: mid-screen when side by side, just under the window when it is pinned on top.
+  function pick() {
+    const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    let line = innerHeight * .55;
+    if (narrow.matches) { const wb = win.getBoundingClientRect().bottom; line = wb + (innerHeight - wb) * .4; }
+    let k = 0; steps.forEach((e, i) => { if (e.getBoundingClientRect().top < line) k = i; });
+    show(k);
+  }
+  function navh() { const n = document.getElementById('nav'); if (n) sec.style.setProperty('--navh', n.offsetHeight + 'px'); }
+
+  navh(); fit(); pick(); if (cur < 0) show(0);
+  addEventListener('scroll', pick, { passive: true });
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { navh(); fit(); mark(cur); pick(); }, 120); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
