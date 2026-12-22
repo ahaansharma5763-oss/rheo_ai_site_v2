@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>A sample 10-Meeting Teardown, for a fictional company | Rheo AI</title>
+<meta name="description" content="Read a full 10-Meeting Teardown we wrote for a company that does not exist: every problem its buyers would see, the fix, and what each fix is worth.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://rheoai.co.in/teardown/sample">
+<link rel="icon" href="/site/logo96.png">
+<style>
+@font-face{font-family:Switzer;src:url(/teardown-sample/fonts/Switzer-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Switzer;src:url(/teardown-sample/fonts/Switzer-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Switzer;src:url(/teardown-sample/fonts/Switzer-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --desk:#ECE5D5;--paper:#FFFDF8;--soft:#F7F1E4;--ink:#0A0F1A;--fg2:#2E3A52;--mist:#5A6680;
+  --hair:rgba(10,15,26,.12);--hair2:rgba(10,15,26,.3);--gold:#8A6514;--goldl:#B8933F;--goldt:#F5EBD2;
+  --navy:#0B2147;--foam:#F4EDDF;
+  --sans:Switzer,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--desk);scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);font-size:1.1875rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+b,strong{font-weight:600}
+em{font-style:normal;color:var(--gold)}
+p+p{margin-top:.8em}
+h1,h2,h3,h4{font-weight:500}
+
+/* viewer bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(236,229,213,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--hair)}
+.bar>div{max-width:1100px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;gap:16px}
+.bar img{width:26px;height:26px}
+.bar .t{font-size:1rem;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t b{color:var(--ink)}
+.btn{display:inline-block;white-space:nowrap;background:var(--navy);color:var(--foam);text-decoration:none;font-weight:600;font-size:1rem;padding:10px 18px}
+.bar .btn{margin-left:auto}
+@media(max-width:640px){.bar .t span{display:none}}
+.note-top{max-width:1100px;margin:18px auto 0;padding:0 20px;font-size:.98rem;line-height:1.5;color:var(--fg2)}
+.note-top b{color:var(--gold)}
+
+/* pages */
+.page{max-width:1060px;margin:22px auto;background:var(--paper);border:1px solid var(--hair);padding:clamp(28px,6.5vw,84px) clamp(20px,7vw,92px) 0;position:relative}
+.pf{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px,7vw,80px);padding:16px 0 22px;border-top:1px solid var(--hair);font-size:.9rem;color:var(--mist)}
+@media(max-width:640px){.page{margin:10px 0;border-left:0;border-right:0}.pf span+span{display:none}}
+.prose{max-width:41em}
+.lead{font-size:1.3rem;line-height:1.55;color:var(--fg2);max-width:36em}
+
+/* cover */
+.cover{min-height:min(92vh,1000px);display:flex;flex-direction:column}
+.cover .top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.95rem;color:var(--mist)}
+.cover .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.14em;font-size:.9rem;color:var(--ink)}
+.cover .logo img{width:30px;height:30px}
+.cover .mid{margin:auto 0;padding:clamp(60px,10vh,120px) 0}
+.cover .k{font-size:1.1rem;font-weight:600;color:var(--gold)}
+.cover h1{font-size:clamp(2.7rem,5.6vw,4.4rem);line-height:1.04;letter-spacing:-.04em;max-width:14ch;margin-top:16px}
+.cover .lead{margin-top:24px}
+.cover dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.cover dl div{padding:14px 16px 0 0}
+.cover dt{font-size:.92rem;color:var(--mist)}
+.cover dd{font-size:1.05rem;font-weight:600;line-height:1.35;margin-top:2px}
+@media(max-width:760px){.cover dl{grid-template-columns:1fr 1fr}.cover dl div{padding-bottom:12px}}
+
+/* letter */
+.letter{max-width:36em}
+.letter .date{color:var(--mist);font-size:1rem}
+.letter h2{font-size:1.5rem;margin:28px 0 18px;letter-spacing:-.01em}
+.sig{margin-top:36px}
+.sig svg{display:block;width:170px;height:56px;margin-bottom:4px}
+.sig b{display:block}
+.sig span{color:var(--mist);font-size:1rem}
+
+/* contents */
+.toc{list-style:none;margin-top:28px;border-top:2px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--hair);text-decoration:none}
+.toc a:hover b{color:var(--gold)}
+.toc i{font-style:normal;color:var(--gold);font-weight:600}
+.toc b{display:block;font-size:1.2rem}
+.toc span{display:block;color:var(--fg2);font-size:1.02rem;line-height:1.45;margin-top:2px}
+
+/* headings */
+.cn{font-size:1.05rem;font-weight:600;color:var(--gold)}
+.ct{font-size:clamp(2.5rem,5vw,3.9rem);line-height:1.04;letter-spacing:-.04em;margin-top:8px;max-width:17ch}
+.claim{font-size:clamp(1.4rem,2.3vw,1.95rem);line-height:1.28;letter-spacing:-.02em;font-weight:500;color:var(--fg2);margin-top:16px;max-width:30ch}
+.sec{margin-top:clamp(44px,6vw,64px)}
+.sec>h3{font-size:1.45rem;letter-spacing:-.015em;line-height:1.25;padding-bottom:10px;border-bottom:1px solid var(--hair2);margin-bottom:20px;display:flex;gap:14px}
+.sec>h3 span{color:var(--gold);font-weight:600;font-size:1.1rem;padding-top:3px;min-width:2rem}
+
+/* notes in the margin */
+.an{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){.an{grid-template-columns:minmax(0,1fr) 12.5rem;gap:0 2.6rem;align-items:start}}
+.mnote{font-size:.98rem;line-height:1.45;color:var(--gold);border-top:2px solid var(--goldl);padding-top:8px}
+.mnote::before{content:"Our note";display:block;font-weight:600;font-size:.85rem;letter-spacing:.04em;margin-bottom:2px}
+.ring{position:relative;display:inline-block;white-space:nowrap}
+.ring svg{position:absolute;left:-10px;right:-10px;top:-8px;bottom:-8px;width:calc(100% + 20px);height:calc(100% + 16px);overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--goldl);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+
+/* exhibits */
+.ex{margin-top:30px}
+.ex figcaption{font-size:1.08rem;font-weight:600;line-height:1.4;padding-bottom:12px}
+.ex figcaption i{font-style:normal;color:var(--gold);margin-right:8px}
+.src{font-size:.95rem;color:var(--mist);margin-top:10px;line-height:1.5}
+.src a{color:var(--mist)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:1.05rem;line-height:1.45}
+.tbl th{text-align:left;font-weight:600;font-size:.95rem;color:var(--mist);padding:10px 14px 10px 0;border-bottom:1px solid var(--hair2);vertical-align:bottom}
+.tbl td{padding:14px 14px 14px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--fg2)}
+.tbl td:first-child{color:var(--ink);font-weight:600}
+.tbl .w{color:var(--gold);font-weight:600;white-space:nowrap}
+.tbl .w small{display:block;white-space:normal;font-weight:400;color:var(--mist);font-size:.92rem}
+.tbl tr.you td{background:var(--goldt)}
+.tbl tr.you td:first-child{padding-left:10px}
+.tbl tr.tot td{border-bottom:2px solid var(--ink)}
+.tbl .num{text-align:right;white-space:nowrap}
+.tbl q{quotes:none;color:var(--ink)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.dots i.o{background:transparent;border:1.5px solid var(--hair2)}
+@media(max-width:720px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:1px solid var(--hair2);padding:12px 0}
+  .tbl td{border:0;padding:4px 0}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:.88rem;font-weight:600;color:var(--mist)}
+  .tbl .num{text-align:left}
+  .tbl tr.you{background:var(--goldt);padding-left:10px;padding-right:10px}
+  .tbl tr.you td{background:none}.tbl tr.you td:first-child{padding-left:0}
+  .tbl.in td[data-l]{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .tbl.in td[data-l]::before{display:inline;font-size:1rem;font-weight:400;color:var(--fg2)}
+}
+
+/* findings and fixes */
+.fl{list-style:none;counter-reset:n;margin-top:26px;border-top:1px solid var(--hair2)}
+.fl li{counter-increment:n;position:relative;padding:16px 0 16px 3rem;border-bottom:1px solid var(--hair);color:var(--fg2);font-size:1.12rem;line-height:1.55}
+.fl li::before{content:counter(n);position:absolute;left:0;top:13px;font-size:1.5rem;font-weight:500;color:var(--gold);line-height:1.2}
+.fl li b{display:block;color:var(--ink);font-size:1.18rem}
+.fl.f li::before{color:var(--ink)}
+.fl .why{display:block;margin-top:6px;color:var(--mist);font-size:1.02rem}
+.fl .why b{display:inline;font-size:inherit;color:var(--gold)}
+.box{margin-top:26px;border:1px solid var(--hair2);padding:clamp(20px,3vw,30px)}
+.box .h{font-size:.95rem;font-weight:600;color:var(--gold)}
+.box .q{font-size:1.3rem;line-height:1.5;letter-spacing:-.01em;margin-top:8px}
+
+/* worth */
+.worth{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 30px;align-items:center;border-top:2px solid var(--goldl);border-bottom:1px solid var(--hair);padding:22px 0}
+.worth>b{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--gold);white-space:nowrap}
+.worth p{color:var(--fg2);font-size:1.12rem;line-height:1.5}
+.worth p small{display:block;color:var(--mist);font-size:.96rem;margin-top:4px}
+@media(max-width:720px){.worth{grid-template-columns:1fr}}
+
+/* chapter 2 dots */
+.leak{border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:2rem minmax(0,14rem) minmax(0,1fr) 3rem;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.step .n{color:var(--mist);font-weight:600;font-size:.98rem}
+.step .t{font-size:1.06rem;line-height:1.3;font-weight:500}
+.step .t small{display:block;color:var(--mist);font-weight:400;font-size:.92rem}
+.step svg{width:100%;height:auto;display:block}
+.step .k{font-size:1.6rem;font-weight:500;letter-spacing:-.03em;text-align:right}
+.step.end .k{color:var(--gold)}
+@media(max-width:720px){.step{grid-template-columns:2rem 1fr auto}.step svg{grid-column:1/-1;grid-row:2}}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:1rem;color:var(--fg2);margin-bottom:12px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.key i.o{background:rgba(10,15,26,.14)}
+.key i.g{background:var(--gold)}
+
+/* chapter 3 bars */
+.bars{display:flex;align-items:flex-end;gap:clamp(18px,4vw,48px);height:200px;border-bottom:2px solid var(--ink);max-width:620px}
+.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars .v{font-size:1.8rem;font-weight:500;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.bars .c{background:#2E74AC;width:100%}
+.bars .g .v{color:var(--gold)}.bars .g .c{background:#1E4080}
+.bl{display:flex;gap:clamp(18px,4vw,48px);margin-top:10px;max-width:620px}
+.bl div{flex:1;font-size:1rem;line-height:1.35;color:var(--fg2)}
+.opt{font-size:.85rem;font-weight:600;color:var(--gold);border:1px solid var(--goldl);padding:0 7px;margin-left:6px;white-space:nowrap}
+
+/* attachment */
+.att{border:1px solid var(--hair2);background:var(--paper);padding:clamp(18px,3vw,30px);max-width:40rem}
+.att .dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.95rem;font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.att h4{font-size:1.4rem;letter-spacing:-.02em;margin-top:14px;line-height:1.25}
+.att .who{color:var(--fg2);font-size:1rem}
+.att dl{display:grid;grid-template-columns:9rem minmax(0,1fr);margin-top:12px}
+.att dt,.att dd{padding:9px 0;border-top:1px solid var(--hair);font-size:1.02rem;line-height:1.45}
+.att dt{font-weight:600;padding-right:12px}
+.att dd{color:var(--fg2)}
+.att .ask{margin-top:12px;border-top:2px solid var(--goldl);padding-top:10px;font-size:1.08rem}
+.att .ask b{display:block;font-size:.9rem;color:var(--gold)}
+@media(max-width:520px){.att dl{grid-template-columns:1fr}.att dd{border-top:0;padding-top:0}}
+
+/* chapter 6 */
+.mail{border-left:2px solid var(--hair2);padding:4px 0 4px 20px;margin-top:22px;max-width:40em}
+.mail .s{font-size:.98rem;color:var(--mist)}
+.mail .s b{color:var(--ink)}
+.mail p{font-size:1.08rem;line-height:1.6;margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs>div{padding:16px 16px 4px 0}
+.figs b{display:block;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.figs>div:first-child b{color:var(--gold)}
+.figs span{display:block;font-size:1rem;color:var(--fg2);margin-top:8px;line-height:1.4}
+@media(max-width:760px){.figs{grid-template-columns:1fr 1fr}}
+.figs.g4>div:first-child b{color:var(--ink)}.figs.g4>div:last-child b{color:var(--gold)}
+.more{display:inline-block;margin-top:20px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--goldl);padding-bottom:2px}
+
+/* chapter 7 */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);border-top:2px solid var(--ink)}
+.fld{padding:14px 0;border-bottom:1px solid var(--hair)}
+.fld label{display:flex;justify-content:space-between;gap:10px;font-size:1.08rem;font-weight:500}
+.fld output{font-weight:600;white-space:nowrap}
+.fld input{width:100%;margin-top:10px;accent-color:var(--navy);height:26px}
+.res{padding:14px 0;border-bottom:1px solid var(--hair)}
+.res span{display:block;color:var(--fg2);font-size:1.05rem}
+.res b{display:block;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:500;letter-spacing:-.04em;line-height:1.1;margin-top:4px}
+.res.g b{color:var(--gold)}
+.res p{font-size:.95rem;color:var(--mist);margin-top:4px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+
+/* next steps */
+.promise{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.04em;font-weight:500;max-width:15ch;margin-top:clamp(40px,6vw,64px)}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.cta .btn{font-size:1.15rem;padding:17px 28px}
+.cta p{font-size:1.05rem;color:var(--fg2);max-width:30em}
+.fine{margin-top:clamp(40px,6vw,60px);font-size:.95rem;line-height:1.6;color:var(--mist);border-top:1px solid var(--hair);padding-top:14px;max-width:52em}
+.srcs{margin-top:22px;padding-left:1.4em;columns:2;column-gap:48px}
+.srcs li{font-size:.98rem;color:var(--fg2);margin-bottom:10px;break-inside:avoid;line-height:1.45}
+.srcs a{color:var(--ink);word-break:break-word}
+@media(max-width:760px){.srcs{columns:1}}
+@media print{.bar,.note-top{display:none}html{background:#fff}.page{border:0;margin:0;break-after:page}}
+@media(max-width:480px){.btn{white-space:normal;max-width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="bar"><div>
+<img src="/teardown-sample/logo.png" alt="Rheo AI"/>
+<p class="t"><b>The 10-Meeting Teardown</b><span> · a sample, for a fictional company</span></p>
+<a class="btn" href="/teardown#ask">Get your own</a>
+</div></div>
+<p class="note-top"><b>This is a sample.</b> We wrote it for Falaj Automation, a WhatsApp automation agency in Dubai that does not exist. Its website, people and numbers are made up. The facts about real competitors, markets and research are real, with sources at the end. <a href="/teardown#ask">Get one written for your company</a></p>
+
+<main>
+<!-- cover -->
+<section class="page cover" id="top">
+<div class="top"><span class="logo"><img src="/teardown-sample/logo.png" alt=""/>RHEO AI</span><span>Private and confidential</span></div>
+<div class="mid">
+<p class="k">The 10-Meeting Teardown</p>
+<h1>Why buyers aren't booking calls with you, and how we'd fix it.</h1>
+<p class="lead">A report on your offer, your website, your meetings and your market, written from your buyers' side.</p>
+</div>
+<dl>
+<div><dt>Prepared for</dt><dd>Omar, Falaj Automation, Dubai <small>(a fictional company)</small></dd></div>
+<div><dt>Prepared by</dt><dd>Rheo AI outbound team</dd></div>
+<div><dt>Date</dt><dd>22 December 2026</dd></div>
+<div><dt>Reading time</dt><dd>About 15 minutes</dd></div>
+</dl>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Cover</span></div>
+</section>
+
+<!-- letter -->
+<section class="page" id="letter">
+<div class="letter">
+<p class="date">22 December 2026</p>
+<h2>Dear Omar,</h2>
+<p>Thank you for letting us look at your business.</p>
+<p>We went through it the way one of your buyers would. We read your website next to Wati, respond.io and Gallabox. We counted every step from your ad to a meeting. And we researched the three markets in Dubai we think need you most.</p>
+<p>This report is what we found. It's written from your buyers' side, because they decide who gets the meeting. Each chapter shows one problem, how we'd fix it and why, and what the fix is worth to you in dirhams. The figures use sample numbers, and chapter 7 lets you put in your own.</p>
+<p>You can use everything in here yourself. If you'd like us to run it for you, chapter 8 and the last page explain how, and we'd be glad to walk you through it on a call.</p>
+<div class="sig">
+<svg viewBox="0 0 170 56" aria-hidden="true"><path d="M6 40 C 18 12, 30 10, 28 30 S 22 52, 40 34 S 58 14, 62 30 S 70 44, 84 26 C 92 16, 98 30, 108 28 S 126 18, 138 30 S 156 34, 164 22" fill="none" stroke="#0B2147" stroke-width="1.6" stroke-linecap="round"/></svg>
+<b>Ahaan Sharma</b><span>For the Rheo AI outbound team</span>
+</div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Letter</span></div>
+</section>
+
+<!-- contents -->
+<section class="page" id="contents">
+<p class="cn">Contents</p>
+<h2 class="ct">What's in this report</h2>
+<ul class="toc">
+<li><a href="#summary"><i>S</i><span><b>Summary</b><span>Every finding, its fix and what it's worth, on one page.</span></span></a></li>
+<li><a href="#c1"><i>1</i><span><b>Your offer next to your competitors</b><span>What a buyer sees on your website and on three others.</span></span></a></li>
+<li><a href="#c2"><i>2</i><span><b>How a buyer gets from your ad to a meeting</b><span>Every step, and where buyers give up.</span></span></a></li>
+<li><a href="#c3"><i>3</i><span><b>Getting booked meetings to actually happen</b><span>Reminders, videos, and how we rebook no-shows.</span></span></a></li>
+<li><a href="#c4"><i>4</i><span><b>Following up after the meeting</b><span>Five useful messages over two weeks.</span></span></a></li>
+<li><a href="#c5"><i>5</i><span><b>What buyers find when they look you up</b><span>The proof a careful buyer looks for.</span></span></a></li>
+<li><a href="#c6"><i>6</i><span><b>Your first campaign</b><span>Three markets, the emails, and 10,000 people a month.</span></span></a></li>
+<li><a href="#c7"><i>7</i><span><b>What this is worth to you</b><span>A calculator for your own numbers.</span></span></a></li>
+<li><a href="#c8"><i>8</i><span><b>What we do, and how we do it</b><span>Every step, how much you get each month, and how it compares.</span></span></a></li>
+<li><a href="#next"><i>&rarr;</i><span><b>Next steps</b><span>Hand us the whole channel, and how the guarantee works.</span></span></a></li>
+</ul>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Contents</span></div>
+</section>
+
+<!-- summary -->
+<section class="page" id="summary">
+<p class="cn">Summary</p>
+<h2 class="ct">The short version</h2>
+<p class="claim">You don't have a steady way to win new clients. <em>Buyers find you, then leave before they talk to you.</em></p>
+<div class="sec prose">
+<p>We looked at why from the buyer's side. What you think your offer says and what a buyer actually sees are often different, and the buyer's view is the one that decides your sales.</p>
+<p>Every chapter follows the same three steps: <b>what your buyers see</b>, <b>what we'd do and why</b>, and <b>what it's worth to you</b>. Here is all of it on one page.</p>
+</div>
+<figure class="ex">
+<figcaption><i>Exhibit S.1</i>Every finding in this report</figcaption>
+<table class="tbl">
+<thead><tr><th>Chapter</th><th>What your buyers see</th><th>What we'd do</th><th>What it's worth</th></tr></thead>
+<tbody>
+<tr><td>1 · Your offer</td><td data-l="What your buyers see">You look riskier than Wati: no price, no trial, no proof, and a 24-hour wait.</td><td data-l="What we'd do">Sell booked viewings, not chatbots. Promise every enquiry is answered in 60 seconds.</td><td data-l="What it's worth" class="w">Lifts every number below<small>A clear offer gets the reply.</small></td></tr>
+<tr><td>2 · Ad to meeting</td><td data-l="What your buyers see">8 steps and a 7-box form. 5 in 100 buyers reach a meeting.</td><td data-l="What we'd do">3 steps: tap "Message us", a reply in 60 seconds, a meeting within 48 hours.</td><td data-l="What it's worth" class="w"><span data-w="meeting">AED 0</span><small>for every extra meeting held</small></td></tr>
+<tr><td>3 · No-shows</td><td data-l="What your buyers see">3 in 10 booked meetings never happen.</td><td data-l="What we'd do">7 useful touches before the call. Every no-show rebooked by us.</td><td data-l="What it's worth" class="w"><span data-w="year">AED 0</span><small>a year lost to no-shows today</small></td></tr>
+<tr><td>4 · Follow-up</td><td data-l="What your buyers see">Buyers go quiet after the demo, and nobody follows up well.</td><td data-l="What we'd do">5 useful follow-ups over 14 days.</td><td data-l="What it's worth" class="w"><span data-w="client">AED 0</span><small>for every quiet buyer who signs</small></td></tr>
+<tr><td>5 · Proof</td><td data-l="What your buyers see">Buyers look you up and find no proof you can do the job.</td><td data-l="What we'd do">A demo recording, a number anyone can test, one client story.</td><td data-l="What it's worth" class="w">Makes 2 to 4 work<small>Buyers believe what they can test.</small></td></tr>
+<tr><td>6 · First campaign</td><td data-l="What your buyers see">No steady flow of new buyers who've never heard of you.</td><td data-l="What we'd do">3 markets, 10,000 new decision-makers a month, emails written for each group.</td><td data-l="What it's worth" class="w"><span data-w="ten">AED 0</span><small>a month from 10 held meetings</small></td></tr>
+<tr><td>8 · What we do</td><td data-l="What your buyers see">You'd have to run all of this yourselves, or hire someone to.</td><td data-l="What we'd do">We run it start to finish: 10,000 people and 30,000 emails a month.</td><td data-l="What it's worth" class="w">At least 10 held meetings<small>a month from month two, or money back for each one we miss</small></td></tr>
+<tr class="tot you"><td>In total</td><td data-l="Today">Missed meetings and leaks cost you money every month.</td><td data-l="What we'd do">Fix the leaks first, then send more buyers in.</td><td data-l="What it's worth" class="w"><span data-w="tenyear">AED 0</span><small>a year from 10 held meetings a month</small></td></tr>
+</tbody>
+</table>
+<p class="src">Money figures use the sample numbers in chapter 7: a client pays AED 3,500 a month and stays 12 months, and 1 in 5 meetings becomes a client. Change them there and every figure in this report updates.</p>
+</figure>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Summary</span></div>
+</section>
+
+<!-- chapter 1 -->
+<section class="page" id="c1">
+<p class="cn">Chapter 1</p>
+<h2 class="ct">Your offer next to your competitors</h2>
+<p class="claim">Buyers compare you with Wati, <em>and Wati looks like the safer choice.</em></p>
+
+<div class="sec"><h3><span>1.1</span>What your buyers see</h3>
+<p class="prose">A broker looking for WhatsApp automation opens your website and three others. We did the same. This is what each one tells a buyer in the first few seconds.</p>
+<div class="an">
+<figure class="ex">
+<figcaption><i>Exhibit 1.1</i>The first thing each website says</figcaption>
+<table class="tbl">
+<thead><tr><th>Website</th><th>What it says first</th><th>What a buyer takes away</th></tr></thead>
+<tbody>
+<tr><td>wati.io</td><td data-l="What it says first"><q>Plans start at $59 a month. Free 7-day trial, no card needed.</q></td><td data-l="What a buyer takes away">Price shown. I can try it tonight.</td></tr>
+<tr><td>respond.io</td><td data-l="What it says first"><q>From $79 a month. AI agents on WhatsApp, Instagram and email.</q></td><td data-l="What a buyer takes away">Price shown. I can sign up myself.</td></tr>
+<tr><td>gallabox.com</td><td data-l="What it says first"><q>Dubai real estate agencies use WhatsApp to reply instantly and book more viewings.</q></td><td data-l="What a buyer takes away">This is written for brokers like me.</td></tr>
+<tr class="you"><td>Your website</td><td data-l="What it says first"><q>AI-powered WhatsApp automation for your business. <span class="ring">We reply within 24 hours.<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 8, 40 3, 62 4 C 88 5, 99 13, 97 24 C 95 36, 66 39, 44 38 C 18 37, 2 31, 4 20 C 5 14, 12 10, 20 8"/></svg></span></q></td><td data-l="What a buyer takes away">No price, no trial, no proof. I have to wait.</td></tr>
+</tbody>
+</table>
+<p class="src">Wati, respond.io and Gallabox are quoted from their own pages (sources 1 to 4). Your website is made up for this sample.</p>
+</figure>
+<aside class="mnote">This is the line a broker remembers. Wati's first button says "Start free trial".</aside>
+</div>
+
+<figure class="ex">
+<figcaption><i>Exhibit 1.2</i>Each website scored out of 5 on what a buyer checks first</figcaption>
+<table class="tbl in" id="score"><thead><tr><th>Website</th><th>Says the result</th><th>Shows proof</th><th>Takes the risk</th><th>Useful on day one</th><th>Made for brokers</th><th class="num">Total</th></tr></thead><tbody></tbody></table>
+<p class="src">Our own scoring, 22 December 2026. It measures how a busy buyer reads each page, not what each product can do.</p>
+</figure>
+
+<ol class="fl f">
+<li><b>You look more expensive than Wati, without saying why.</b>A broker can't tell why an agency is worth more than a $59 plan, so price becomes the first question on every call.</li>
+<li><b>Your website doesn't say who it's for.</b>Gallabox talks to Dubai brokers by name. Your page could be for a bakery.</li>
+<li><b>The buyer carries all the risk.</b>No price, no trial, no proof, and a 24-hour wait. Wati doesn't even ask for a card.</li>
+</ol>
+</div>
+
+<div class="sec"><h3><span>1.2</span>What we'd do, and why</h3>
+<ol class="fl">
+<li><b>Sell booked viewings, not chatbots.</b>Brokers don't want automation. They want viewings booked while their agents sleep.<span class="why"><b>Why:</b> buyers pay for the result, not the tool.</span></li>
+<li><b>Say plainly that you do it for them.</b>Wati gives brokers a tool to build themselves. You set it up and run it.<span class="why"><b>Why:</b> that's the reason you cost more, so your first line should say it.</span></li>
+<li><b>Promise something you control: speed.</b>You can't promise more sales. You can promise every enquiry is answered in 60 seconds.<span class="why"><b>Why:</b> a promise you can keep takes the risk off the buyer.</span></li>
+</ol>
+<div class="box">
+<p class="h">The offer we'd lead with</p>
+<p class="q">Every enquiry from Property Finder, Bayut and your ads, answered on WhatsApp within 60 seconds, day or night, in Arabic or English. Each one qualified and booked into a viewing. Live on your own number in 7 days. If any enquiry waits longer than 60 seconds in the first 14 days, you don't pay for setup.</p>
+</div>
+</div>
+
+<div class="sec"><h3><span>1.3</span>What it's worth to you</h3>
+<div class="worth"><b>Every chapter</b><p>A clearer, safer offer gets more replies from the same ads and the same emails, which feeds every chapter that follows.<small>We don't put a single figure on this chapter. Chapters 2 to 6 show the money.</small></p></div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 1 of 8</span></div>
+</section>
+
+<!-- chapter 2 -->
+<section class="page" id="c2">
+<p class="cn">Chapter 2</p>
+<h2 class="ct">How a buyer gets from your ad to a meeting</h2>
+<p class="claim">It takes 8 steps to get a meeting with you. <em>Most buyers give up halfway.</em></p>
+
+<div class="sec"><h3><span>2.1</span>What your buyers see</h3>
+<p class="prose">We went through every step a buyer takes, from clicking your ad to sitting in a meeting with you, and counted them: 8 steps, a form with 7 boxes, and a 24-hour wait for a reply.</p>
+<div class="an">
+<figure class="ex">
+<figcaption><i>Exhibit 2.1</i>Out of 100 buyers who see your ad, 5 reach a meeting</figcaption>
+<div class="key"><span><i></i> Still with you</span><span><i class="o"></i> Has left</span><span><i class="g"></i> Reached the meeting</span></div>
+<div class="leak" id="leak"></div>
+<p class="src">The steps, form and wait are made up for this sample. How many buyers leave at each step is our estimate, to show where the drop happens.</p>
+</figure>
+<aside class="mnote">Step 4 is where most leave: seven boxes to fill in, then a day's wait.</aside>
+</div>
+<p class="prose" style="margin-top:26px">Why they leave: they're kept waiting. The average company takes <b>42 hours</b> to reply to a website enquiry, and almost 1 in 4 never reply. When 114 B2B companies were tested in March 2026, <b>1</b> sent a personal reply within 5 minutes.</p>
+<p class="src">Harvard Business Review audit of over 2,000 companies; Workato test, March 2026 (sources 5 and 6).</p>
+<ol class="fl f">
+<li><b>Your form is slower than your competitors' free trial.</b>Wati lets a broker start in minutes. You make them wait a day just to hear back.</li>
+<li><b>Your first meeting is a week away.</b>By then the broker has tried a free trial and decided it's good enough.</li>
+<li><b>You sell instant replies, but don't use them on your own buyers.</b>Your own product is your best demo, and it's hidden behind a form.</li>
+</ol>
+</div>
+
+<div class="sec"><h3><span>2.2</span>What we'd do, and why</h3>
+<p class="prose">Cut 8 steps to 3. Every step you remove is one less place for a buyer to give up.</p>
+<ol class="fl">
+<li><b>Tap "Message us".</b>One button on every page and ad. No form.<span class="why"><b>Why:</b> a buyer who's interested right now shouldn't have to type 7 answers.</span></li>
+<li><b>Your AI replies in 60 seconds.</b>It asks two questions: how many agents, and which portals.<span class="why"><b>Why:</b> the first company to reply usually gets the meeting.</span></li>
+<li><b>A meeting within 48 hours.</b>Offered in the same chat, confirmed by a real person.<span class="why"><b>Why:</b> the sooner the meeting, the more people show up (chapter 3).</span></li>
+</ol>
+</div>
+
+<div class="sec"><h3><span>2.3</span>What it's worth to you</h3>
+<div class="worth"><b data-w="meeting">AED 0</b><p>for every extra buyer who reaches a meeting and shows up. If 3 steps get even 1 more buyer in every 100 to a meeting, that's what it adds.<small>1 in 5 meetings becomes a client, times what a client pays over the time they stay.</small></p></div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 2 of 8</span></div>
+</section>
+
+<!-- chapter 3 -->
+<section class="page" id="c3">
+<p class="cn">Chapter 3</p>
+<h2 class="ct">Getting booked meetings to actually happen</h2>
+<p class="claim">Up to 4 in 10 booked meetings never happen. <em>Here's how we get people to show up.</em></p>
+
+<div class="sec"><h3><span>3.1</span>What your buyers see</h3>
+<p class="prose">Your calendar books meetings 3 to 7 days out, and the buyer hears nothing from you until the call. The longer the wait, the fewer people show up.</p>
+<figure class="ex">
+<figcaption><i>Exhibit 3.1</i>How many people show up, by how long they wait for the meeting</figcaption>
+<div class="bars">
+<div><div class="v">81%</div><div class="c" style="height:81%"></div></div>
+<div class="g"><div class="v">75%</div><div class="c" style="height:75%"></div></div>
+<div><div class="v">60%</div><div class="c" style="height:60%"></div></div>
+</div>
+<div class="bl"><div>The next day</div><div>2 to 4 days later, where your calendar books</div><div>Up to 14 days later</div></div>
+<p class="src">Altisales, 6,414 outbound meetings, reported by SalesHive (source 7). 20% to 40% of cold-booked meetings are no-shows (source 8).</p>
+</figure>
+<ol class="fl f">
+<li><b>3 in 10 of your booked meetings don't happen.</b>That's normal for meetings booked from cold outreach, and it's money you already paid to get.</li>
+<li><b>The buyer forgets why they booked.</b>Nothing reminds them who you are or why the call is worth their time.</li>
+<li><b>Your salesperson goes in blind.</b>They spend the first 15 minutes finding out what the agency does.</li>
+</ol>
+</div>
+
+<div class="sec"><h3><span>3.2</span>What we'd do, and why</h3>
+<p class="prose">Keep in touch from the moment they book to the end of the call, so the buyer arrives interested and your salesperson arrives prepared.</p>
+<figure class="ex">
+<figcaption><i>Exhibit 3.2</i>What the buyer gets between booking and the meeting</figcaption>
+<table class="tbl">
+<thead><tr><th>When</th><th>What they get</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Right after booking</td><td data-l="What they get">A WhatsApp confirmation from a real person: "Hi Sara, it's Omar. Thursday at 2 pm is booked. Here's what we'll cover."</td><td data-l="Why">A person is harder to stand up than a calendar email.</td></tr>
+<tr><td>Same day</td><td data-l="What they get">A 90-second intro video <span class="opt">Recommended</span></td><td data-l="Why">A short video and agenda cut no-shows by 3 to 5 points (source 9).</td></tr>
+<tr><td>Next day</td><td data-l="What they get">Value email 1: what clients like them got.</td><td data-l="Why">They'd regret missing the call.</td></tr>
+<tr><td>2 days before</td><td data-l="What they get">Value email 2: how long their own listings take to get a reply, which we test for them.</td><td data-l="Why">Their own numbers are hard to ignore.</td></tr>
+<tr><td>24 hours before</td><td data-l="What they get">A reminder with the agenda and what to bring.</td><td data-l="Why">Reminders alone cut no-shows by 28% (source 7).</td></tr>
+<tr><td>1 hour before</td><td data-l="What they get">A reminder with the link: "I'll show you what happened to the enquiry we sent yesterday."</td><td data-l="Why">A reason to turn up today.</td></tr>
+<tr><td>After the call</td><td data-l="What they get">A recap the same day, written from the meeting recording.</td><td data-l="Why">What was agreed, in writing, for anyone who missed it.</td></tr>
+</tbody>
+</table>
+</figure>
+
+<figure class="ex">
+<figcaption><i>Exhibit 3.3</i>Three short videos we recommend. You choose which ones you want.</figcaption>
+<table class="tbl">
+<thead><tr><th>Video</th><th>Length</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr><td>Why we're meeting</td><td data-l="Length">90 seconds</td><td data-l="What it covers">Your salesperson, on camera: their name, the one problem the call is about, and what the buyer will see.</td></tr>
+<tr><td>Is this for you?</td><td data-l="Length">2 minutes</td><td data-l="What it covers">Who it works for (agencies with 5 or more agents on the portals) and who it doesn't. Wrong-fit buyers cancel early, which saves your time.</td></tr>
+<tr><td>What happens on the call</td><td data-l="Length">3 minutes</td><td data-l="What it covers">The hour, step by step: how enquiries reach them today, a live demo on their listing, setup in 7 days.</td></tr>
+</tbody>
+</table>
+</figure>
+
+<figure class="ex">
+<figcaption><i>Exhibit 3.4</i>If they don't show up: how we rebook them. That's our job, not yours.</figcaption>
+<table class="tbl">
+<thead><tr><th>When</th><th>What we send</th></tr></thead>
+<tbody>
+<tr><td>10 minutes after</td><td data-l="What we send">Two new times, on WhatsApp and email. No guilt, just a new slot.</td></tr>
+<tr><td>Day 1</td><td data-l="What we send">One new time, with one finding from their own listing.</td></tr>
+<tr><td>Day 3</td><td data-l="What we send">Something useful, and a link to pick a time.</td></tr>
+<tr><td>Day 7</td><td data-l="What we send">A direct question: is fast reply still a priority this quarter?</td></tr>
+<tr><td>Day 14</td><td data-l="What we send">A last message. We close the thread and say we'll check back later.</td></tr>
+</tbody>
+</table>
+<p class="src"><b>When we stop:</b> after 5 tries with no reply, the buyer is marked as a dead lead and moved to a list we contact again in 90 days. A rebooked meeting counts toward your 10 only once it's held.</p>
+</figure>
+
+<div class="an">
+<figure class="ex">
+<figcaption><i>Exhibit 3.5</i>The one-page brief your salesperson gets before every call</figcaption>
+<div class="att">
+<div class="dh"><span>Brief for Omar</span><span>Thursday 2 pm · 45 minutes</span></div>
+<h4>Marina Heights Properties</h4>
+<p class="who">Sara K., Head of Sales · booked from email 2</p>
+<dl>
+<dt>The agency</dt><dd>24 agents. About 310 listings, mostly rentals in Dubai Marina and JLT.</dd>
+<dt>Where enquiries go</dt><dd>Portal leads go to agents' own phones. Website enquiries go to an info@ inbox.</dd>
+<dt>Our test</dt><dd>We enquired on a two-bed at 11:12 pm Monday. First reply: 9:40 am Tuesday, by phone.</dd>
+<dt>What she said</dt><dd>"About 400 enquiries a month. Weekends are the worst."</dd>
+<dt>Likely worry</dt><dd>"Our agents want to own their leads." Show how the AI books and the agent keeps the client.</dd>
+<dt>Show first</dt><dd>Her own listing answered in 40 seconds, in Arabic, with a viewing offered.</dd>
+</dl>
+<p class="ask"><b>Ask her this</b>What happens to an enquiry that comes in at 11 pm on a Friday?</p>
+</div>
+<p class="src">Built from the buyer's website, their listings, their answers in the chat, and one test we run ourselves. The company and person are made up for this sample.</p>
+</figure>
+<aside class="mnote">Your salesperson reads this before saying hello, so the first minute of the call is about her problem, not your company.</aside>
+</div>
+</div>
+
+<div class="sec"><h3><span>3.3</span>What it's worth to you</h3>
+<div class="worth"><b data-w="year">AED 0</b><p>a year in contracts you lose to no-shows today. Every no-show we turn into a held meeting wins back <b data-w="meeting">AED 0</b>.<small>Meetings lost a year, times 1 in 5 that would have signed, times what a client is worth.</small></p></div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 3 of 8</span></div>
+</section>
+
+<!-- chapter 4 -->
+<section class="page" id="c4">
+<p class="cn">Chapter 4</p>
+<h2 class="ct">Following up after the meeting</h2>
+<p class="claim">Most deals don't end with a no. <em>The buyer just stops replying.</em></p>
+<div class="sec"><h3><span>4.1</span>What your buyers see</h3>
+<ol class="fl f">
+<li><b>A proposal, one "just checking in" email, then nothing.</b>That's how most companies follow up after a demo.</li>
+<li><b>Nothing new to read.</b>"Just checking in" gives the buyer no reason to reply, so they don't.</li>
+<li><b>The partner who missed the call never hears the pitch.</b>The person who has to say yes wasn't there.</li>
+</ol>
+</div>
+<div class="sec"><h3><span>4.2</span>What we'd do, and why</h3>
+<p class="prose">Follow up 5 times over 2 weeks, and make every message useful, so the buyer has a reason to reply each time.</p>
+<figure class="ex">
+<figcaption><i>Exhibit 4.1</i>The five follow-ups</figcaption>
+<table class="tbl">
+<thead><tr><th>When</th><th>What we send</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Day 0</td><td data-l="What we send">A 2-minute recap video: their listing, the demo, the price.</td><td data-l="Why">The partner who missed the call sees the pitch.</td></tr>
+<tr><td>Day 2</td><td data-l="What we send">Their own numbers: what slow replies cost them, from chapter 7.</td><td data-l="Why">Money in their own words.</td></tr>
+<tr><td>Day 5</td><td data-l="What we send">A demo number to message at midnight.</td><td data-l="Why">They see the speed for themselves.</td></tr>
+<tr><td>Day 9</td><td data-l="What we send">Their worry answered in a 60-second clip: agents keep their clients.</td><td data-l="Why">The question they didn't ask out loud.</td></tr>
+<tr><td>Day 14</td><td data-l="What we send">A clear choice: "Start on the 1st, or leave it until spring?"</td><td data-l="Why">Either answer helps you plan.</td></tr>
+</tbody>
+</table>
+</figure>
+</div>
+<div class="sec"><h3><span>4.3</span>What it's worth to you</h3>
+<div class="worth"><b data-w="client">AED 0</b><p>for every buyer who went quiet after a demo and then signs. They already know you, so winning one back costs nothing extra.<small>What a client pays a month, times the months they stay.</small></p></div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 4 of 8</span></div>
+</section>
+
+<!-- chapter 5 -->
+<section class="page" id="c5">
+<p class="cn">Chapter 5</p>
+<h2 class="ct">What buyers find when they look you up</h2>
+<p class="claim">Before buyers reply, they look you up. <em>Right now they find nothing.</em></p>
+<div class="sec"><h3><span>5.1</span>What your buyers see</h3>
+<figure class="ex">
+<figcaption><i>Exhibit 5.1</i>What a buyer finds about you, next to the same three competitors</figcaption>
+<table class="tbl in">
+<thead><tr><th></th><th>Wati</th><th>respond.io</th><th>Gallabox</th><th>You</th></tr></thead>
+<tbody>
+<tr><td>Price on the website</td><td data-l="Wati">Yes</td><td data-l="respond.io">Yes</td><td data-l="Gallabox">Not checked</td><td data-l="You"><b>No</b></td></tr>
+<tr><td>Can try it without a call</td><td data-l="Wati">7-day trial</td><td data-l="respond.io">Sign up</td><td data-l="Gallabox">Templates</td><td data-l="You"><b>No</b></td></tr>
+<tr><td>Written for Dubai property</td><td data-l="Wati">No</td><td data-l="respond.io">No</td><td data-l="Gallabox">Yes</td><td data-l="You"><b>No</b></td></tr>
+<tr><td>Reviews on G2</td><td data-l="Wati">Yes</td><td data-l="respond.io">Yes</td><td data-l="Gallabox">Not checked</td><td data-l="You"><b>No</b></td></tr>
+</tbody>
+</table>
+<p class="src">Competitors from sources 1 to 4 and G2. "Not checked" means we didn't verify it for this sample. Your column is made up for the sample.</p>
+</figure>
+<ol class="fl f">
+<li><b>Nothing shows you can do the job.</b>No video, no number to test, no client story. The buyer has to take the call on trust.</li>
+<li><b>The software looks safer than you.</b>Reviews and a free trial beat "book a demo" for a careful buyer.</li>
+</ol>
+</div>
+<div class="sec"><h3><span>5.2</span>What we'd do, and why</h3>
+<ol class="fl">
+<li><b>A 60-second screen recording</b>of your AI answering a portal enquiry at night.<span class="why"><b>Why:</b> buyers believe what they can watch happen.</span></li>
+<li><b>A demo number anyone can message.</b>On the website and in every email.<span class="why"><b>Why:</b> a buyer who tests it needs no convincing.</span></li>
+<li><b>One client story,</b>with the client's permission, in their numbers.<span class="why"><b>Why:</b> one real result beats ten claims.</span></li>
+<li><b>The founder, visible.</b>One post a week on what night enquiries look like in Dubai.<span class="why"><b>Why:</b> buyers trust a person more than a logo.</span></li>
+</ol>
+</div>
+<div class="sec"><h3><span>5.3</span>What it's worth to you</h3>
+<div class="worth"><b>Chapters 2 to 4</b><p>Proof is what makes a buyer say yes to the meeting, turn up to it, and sign after it.<small>We don't count it twice: its money shows up in those chapters.</small></p></div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 5 of 8</span></div>
+</section>
+
+<!-- chapter 6 -->
+<section class="page" id="c6">
+<p class="cn">Chapter 6</p>
+<h2 class="ct">Your first campaign</h2>
+<p class="claim">Three markets that need what you sell, <em>and who we'd contact in each.</em></p>
+<div class="sec"><h3><span>6.1</span>Who needs what you sell</h3>
+<p class="prose">From what we can see and have researched, these three markets in Dubai need fast replies right now. We'd run a separate campaign for each, and split each market into smaller groups, so every email is written for that group's own problems.</p>
+<figure class="ex">
+<figcaption><i>Exhibit 6.1</i>The three markets, and what's happening in each</figcaption>
+<table class="tbl">
+<thead><tr><th>Market</th><th>How many in Dubai</th><th>What's happening</th><th>Groups we'd write to</th></tr></thead>
+<tbody>
+<tr><td>Property brokerages</td><td data-l="How many in Dubai"><b>9,785</b> offices, end of 2025</td><td data-l="What's happening">Sales from January to September 2026 about 23.5% below 2025. When sales slow, every enquiry matters more.</td><td data-l="Groups we'd write to">Marina and JLT rentals; off-plan resale; luxury villas</td></tr>
+<tr><td>Private clinics</td><td data-l="How many in Dubai"><b>5,931</b> health facilities, first half of 2026</td><td data-l="What's happening">Up 7% in a year. More clinics competing for the same patients, and the one that answers first gets the booking.</td><td data-l="Groups we'd write to">Dental; skin and aesthetics; physiotherapy</td></tr>
+<tr><td>Home healthcare</td><td data-l="How many in Dubai"><b>249</b> providers, first half of 2026</td><td data-l="What's happening">Up 22.7% in a year, the fastest-growing part of Dubai healthcare. A worried family books whoever answers first.</td><td data-l="Groups we'd write to">Nursing at home; elderly care; physio at home</td></tr>
+</tbody>
+</table>
+<p class="src">Dubai Land Department (source 10), property sales (11), Dubai Health Authority, reported 15 October 2026 (12), home healthcare (13).</p>
+</figure>
+</div>
+
+<div class="sec"><h3><span>6.2</span>What we'd send</h3>
+<p class="prose">The three emails we'd send to brokerages. Each opens with a true fact about that agency, which we research for every firm. Words in [brackets] change for each agency, and a person checks every one before it goes.</p>
+<div class="an">
+<div>
+<div class="mail"><p class="s">Email 1 · subject: <b>11:12 pm</b></p>
+<p>[Sara], at 11:12 last night someone asked about your two-bed in [Dubai Marina]. Your agent called back at 9:40 this morning, which is great service for a human and about ten hours too slow for a portal lead.</p>
+<p>We set up WhatsApp assistants for Dubai brokerages that answer every Property Finder and Bayut enquiry within 60 seconds, qualify it, and book the viewing for your agent.</p>
+<p>Live on your own number in 7 days. If any enquiry waits longer than a minute in the first 14 days, setup is free. When could we show you your own listing answered live?</p></div>
+<div class="mail"><p class="s">Email 2 · subject: <b>weekend enquiries</b></p>
+<p>[Sara], you knew this one was coming. A quick thought on weekends: most portal enquiries arrive when your agents are, quite rightly, at brunch.</p>
+<p>The buyer who hears back first usually gets the viewing. We answer in under a minute, in Arabic or English, and put the viewing in your agent's calendar before Monday. What does your week look like?</p></div>
+<div class="mail"><p class="s">Email 3 · subject: <b>last one</b></p>
+<p>[Sara], last email, honestly. If you'd rather not change anything this quarter, that's fair.</p>
+<p>If you'd like your night enquiries answered without hiring a night shift, we'll set it up in a week, and you'll see it work on your own listings before you pay for anything. Shall we find 45 minutes in January?</p></div>
+</div>
+<aside class="mnote">The first line is always a real fact about that agency. We find one for every firm before anything is sent.</aside>
+</div>
+</div>
+
+<div class="sec"><h3><span>6.3</span>How many people we'd reach</h3>
+<p class="prose">10,000 new decision-makers every month, each one a person who has never heard of you: about 6,000 at brokerages, 3,500 at clinics and 500 in home healthcare.</p>
+<div class="figs ex" id="nums"></div>
+<p class="prose" style="margin-top:28px"><b>How we reach that many without landing in spam:</b></p>
+<ol class="fl" id="proc"></ol>
+<a class="more" href="https://rheoai.co.in/process">See our full process on our website &rarr;</a>
+<p class="prose" style="margin-top:24px">Why so many? Because most cold emails never get an answer. Chapter 8 shows what the industry gets from 30,000 emails, and the number of meetings we promise you.</p>
+</div>
+
+<div class="sec"><h3><span>6.4</span>What it's worth to you</h3>
+<div class="worth"><b data-w="ten">AED 0</b><p>in new contracts every month, from 10 held meetings. That's <b data-w="tenyear">AED 0</b> a year.<small>10 meetings, times 1 in 5 that become clients, times what a client is worth.</small></p></div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 6 of 8</span></div>
+</section>
+
+<!-- chapter 7 -->
+<section class="page" id="c7">
+<p class="cn">Chapter 7</p>
+<h2 class="ct">What this is worth to you</h2>
+<p class="claim">What missed meetings cost you, <em>and what 10 meetings a month bring in.</em></p>
+<div class="sec"><h3><span>7.1</span>Your numbers</h3>
+<p class="prose">Change these to your own numbers. Every money figure in this report updates. Nothing you enter is sent anywhere.</p>
+<div class="calc ex">
+<div>
+<div class="fld"><label for="i_book">Meetings you book a month <output id="o_book"></output></label><input id="i_book" type="range" min="2" max="40" step="1" value="12"/></div>
+<div class="fld"><label for="i_ns">How many don't show up <output id="o_ns"></output></label><input id="i_ns" type="range" min="0" max="60" step="1" value="30"/></div>
+<div class="fld"><label for="i_close">Meetings that become clients <output id="o_close"></output></label><input id="i_close" type="range" min="5" max="60" step="1" value="20"/></div>
+<div class="fld"><label for="i_fee">What a client pays you a month <output id="o_fee"></output></label><input id="i_fee" type="range" min="1000" max="20000" step="500" value="3500"/></div>
+<div class="fld"><label for="i_life">How many months a client stays <output id="o_life"></output></label><input id="i_life" type="range" min="3" max="36" step="1" value="12"/></div>
+</div>
+<div>
+<div class="res"><span>Meetings you lose to no-shows each month</span><b id="r_lost"></b></div>
+<div class="res g"><span>What those lost meetings cost you a year</span><b id="r_year"></b><p>Lost meetings a year, times the share that would have signed, times what a client is worth.</p></div>
+<div class="res"><span>What 10 held meetings a month bring you</span><b id="r_ten"></b><p>In new contracts every month, at your own numbers.</p></div>
+</div>
+</div>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 7 of 8</span></div>
+</section>
+
+<!-- chapter 8 -->
+<section class="page" id="c8">
+<p class="cn">Chapter 8</p>
+<h2 class="ct">What we do, and how we do it</h2>
+<p class="claim">Everything in this report, run for you every week. <em>You turn up to the meetings.</em></p>
+
+<div class="sec"><h3><span>8.1</span>What we do, start to finish</h3>
+<ol class="fl">
+<li><b>We pick who to contact.</b>The markets and groups in chapter 6, agreed with you first. Your existing customers are left out.</li>
+<li><b>We set up sending in your company's name.</b>Domains and inboxes registered to you, warmed up for about 3 weeks before the first email.</li>
+<li><b>We write every email.</b>Each first email opens with a true fact about that company. You approve the emails before anything goes out.</li>
+<li><b>We send to 10,000 new people every month.</b>Three emails each, 30,000 in all, spread over enough inboxes to stay out of spam.</li>
+<li><b>We answer every reply.</b>Questions get answered. People who say no are left alone. People who say yes are booked into your calendar.</li>
+<li><b>We get them to the meeting.</b>A confirmation, two useful emails and reminders before the call, as in chapter 3, and a brief for your salesperson.</li>
+<li><b>We rebook every no-show.</b>Five tries over 14 days. That's our job, not yours.</li>
+<li><b>You see everything.</b>Your own dashboard shows people reached, replies, meetings booked and held, and where you stand against the guarantee this month.</li>
+</ol>
+</div>
+
+<div class="sec"><h3><span>8.2</span>How much you get every month</h3>
+<div class="figs ex g4">
+<div><b>10,000</b><span>new decision-makers contacted</span></div>
+<div><b>30,000</b><span>emails written and sent, 3 to each person</span></div>
+<div><b>Every</b><span>reply answered and every yes booked</span></div>
+<div><b>10+</b><span>held meetings a month, or money back</span></div>
+</div>
+<p class="prose" style="margin-top:30px">Why contact so many people? Because most cold emails never get an answer. Here is what the industry's own published figures say about 30,000 emails.</p>
+<figure class="ex">
+<figcaption><i>Exhibit 8.1</i>How many people reply to cold email, across the industry</figcaption>
+<table class="tbl">
+<thead><tr><th>What's counted</th><th>Industry figure</th><th>At 30,000 emails a month</th></tr></thead>
+<tbody>
+<tr><td>Any reply at all, the average</td><td data-l="Industry figure">3.43 in 100 emails, about 1 in 29</td><td data-l="At 30,000 emails a month">about 1,029 replies</td></tr>
+<tr><td>A reply from a real person, the strictest count</td><td data-l="Industry figure">0.45 in 100 emails, about 1 in 222</td><td data-l="At 30,000 emails a month">about 135 replies</td></tr>
+<tr class="you"><td>What we promise you</td><td data-l="What we count">Held meetings, not replies</td><td data-l="Every month, from month two" class="w">at least 10 held meetings</td></tr>
+</tbody>
+</table>
+<p class="src">Instantly's 2026 benchmark across billions of emails (source 14). Belkins, counting only replies typed by a person, 7.5 million emails (source 15). These are industry figures, not a promise from us. Many replies are a no, and not every yes turns up. That's why the only number we promise is held meetings.</p>
+</figure>
+</div>
+
+<div class="sec"><h3><span>8.3</span>Next to hiring a salesperson</h3>
+<p class="prose">The usual way to get more meetings is to hire someone to find them. Here's how that compares.</p>
+<figure class="ex">
+<figcaption><i>Exhibit 8.2</i>A salesperson you hire, next to handing us the channel</figcaption>
+<table class="tbl">
+<thead><tr><th></th><th>A salesperson you hire</th><th>Handing us the channel</th></tr></thead>
+<tbody>
+<tr><td>Meetings a month</td><td data-l="A salesperson you hire">Usually given a target of 10 held meetings. 4 in 10 miss it.</td><td data-l="Handing us the channel">At least 10 held meetings, or money back for each one we miss.</td></tr>
+<tr><td>Time to get going</td><td data-l="A salesperson you hire">About 3 months to reach full speed.</td><td data-l="Handing us the channel">First emails after about 3 weeks of inbox warm-up. The guarantee starts in month two.</td></tr>
+<tr><td>When they leave</td><td data-l="A salesperson you hire">They stay about 1.9 years on average, then you start again.</td><td data-l="Handing us the channel">The domains, inboxes and lists are in your name. You keep them.</td></tr>
+<tr><td>A slow month</td><td data-l="A salesperson you hire">You still pay the full salary.</td><td data-l="Handing us the channel">You get a tenth of that month's fee back for each meeting under 10.</td></tr>
+</tbody>
+</table>
+<p class="src">The Bridge Group's 2025 study of 351 B2B companies: median target 10 held first meetings a month, 60% of salespeople at target, about 3 months to ramp, about 1.9 years in the job (sources 16 and 17).</p>
+</figure>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Chapter 8 of 8</span></div>
+</section>
+
+<!-- next steps -->
+<section class="page" id="next">
+<p class="cn">Next steps</p>
+<h2 class="ct">Hand us the whole channel.</h2>
+<p class="claim">We do everything in this report, start to finish. <em>10 meetings a month, or money back for every meeting we miss.</em></p>
+<div class="sec"><h3><span>&rarr;</span>The guarantee, in plain words</h3>
+<p class="prose">Month one is set-up: we build your lists, warm up your inboxes and start sending. From month two, we promise at least 10 held meetings every month.</p>
+<ol class="fl">
+<li><b>What counts as a meeting.</b>One that's held for 15 minutes or more, with a person on the target list you approved.</li>
+<li><b>If someone doesn't show up.</b>We rebook them. The meeting counts once it's held. A meeting you cancel or miss still counts.</li>
+<li><b>If we fall short.</b>For each meeting under 10, you get back a tenth of that month's fee.</li>
+<li><b>If month two falls short.</b>You can stop at the end of month two and owe nothing for month three.</li>
+</ol>
+<div class="box"><p class="h">An example</p><p class="q">Say month three ends with 7 held meetings. That's 3 short of 10, so you get 3 tenths of that month's fee back: 30%.</p></div>
+<div class="prose" style="margin-top:30px">
+<p><b>You've already seen our work.</b> This report cost you nothing.</p>
+<p><b>You keep everything.</b> The domains, inboxes and lists are set up in your company's name.</p>
+<p><b>Your money is protected.</b> If we don't get you 10 meetings in a month, you get money back for each one we miss.</p>
+</div>
+<p class="promise">10 meetings a month <em>or you get a refund.</em></p>
+<div class="cta">
+<a class="btn" href="/teardown#ask">Get a report like this for your company &rarr;</a>
+<p>Free. A person writes it from your website and your market, usually within two working days. Rather talk first? <a href="https://calendly.com/ahaan-rheoai/30min?utm_source=teardown-sample&amp;utm_medium=site&amp;utm_campaign=teardown">Book a call</a>.</p>
+</div>
+<p class="fine"><b>The terms.</b> The guarantee starts in month two. A meeting counts when it's held for 15 minutes or more with a person on the target list you approve. If a buyer doesn't show up, we rebook them, and the meeting counts once it's held. A meeting you cancel or miss still counts. For each meeting under 10 in a month, you get back a tenth of that month's fee. If month two falls short, you can end the service at the end of month two and owe nothing for month three. The guarantee is for firms that pass our fit check on the first call. Full terms at <a href="https://rheoai.co.in/guarantee-terms">rheoai.co.in/guarantee-terms</a>.</p>
+</div>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Next steps</span></div>
+</section>
+
+<!-- sources -->
+<section class="page" id="sources">
+<p class="cn">Appendix</p>
+<h2 class="ct" style="font-size:clamp(2rem,3.6vw,2.8rem)">Sources, read 22 December 2026</h2>
+<ol class="srcs">
+<li>Wati: plans from $59 a month billed yearly, 7-day free trial, no card, first campaign in under 10 minutes. <a href="https://www.wati.io/whatsapp-business-api/">wati.io/whatsapp-business-api</a></li>
+<li>respond.io pricing, read 24 September 2026: Starter $79 a month billed yearly, AI agents from Growth at $159. <a href="https://www.getmacha.com/blog/respond-io-complete-guide">getmacha.com</a>; <a href="https://respond.io/pricing">respond.io/pricing</a></li>
+<li>Gallabox, WhatsApp automation for real estate in Dubai. <a href="https://gallabox.com/blog/whatsapp-automation-real-estate-dubai">gallabox.com</a></li>
+<li>Gallabox, site visit chatbot for Dubai real estate. <a href="https://gallabox.com/blog/whatsapp-site-visit-chatbot-real-estate-dubai">gallabox.com</a></li>
+<li>Harvard Business Review audit of lead response (42 hours on average, almost a quarter never replied). <a href="https://civic.com/field-notes/buy-your-way-out-of-the-signal-gap">civic.com</a>; <a href="https://outsolvi.com/blog/follow-up-timing-science">outsolvi.com</a></li>
+<li>Workato test of 114 B2B companies, March 2026. <a href="https://www.localbot.io/guides/lead-response-time-data">localbot.io</a></li>
+<li>SalesHive on no-shows: Altisales show rates across 6,414 meetings; Calendly's 28% fewer no-shows with reminders. <a href="https://saleshive.com/blog/how-to-reduce-b2b-meeting-no-shows">saleshive.com</a></li>
+<li>Outboundry: 20% to 40% no-shows on cold-booked meetings. <a href="https://outboundry.com/guaranteed-meetings-contracts/">outboundry.com</a></li>
+<li>Demodesk: a 60 to 90 second video, an agenda and a prep note before the call cut no-shows by 3 to 5 percentage points. <a href="https://demodesk.ai/blog/reduce-sales-meeting-no-shows-prep-materials">demodesk.ai</a></li>
+<li>Dubai Land Department, 2025: 9,785 brokerage offices, 32,294 brokers. <a href="https://realestateclubdubai.com/reports/industry/real-estate-agencies-dubai-2026">realestateclubdubai.com</a></li>
+<li>Dubai property sales, January to September 2026, about 23.5% below 2025. <a href="https://tend.ae/blog/dubai-real-estate-market-numbers-2026">tend.ae</a></li>
+<li>Dubai Health Authority, first half of 2026: 5,931 licensed health facilities, up 7%. <a href="https://www.emirates247.com/health/dubai-health-facilities-rise-7-to-5931-in-first-half-of-2026-as-sector-records-continued-growth/6800">emirates247.com</a></li>
+<li>Home healthcare providers in Dubai up 22.7% to 249, first half of 2026. <a href="https://www.khaleejtimes.com/lifestyle/health/dubai-home-healthcare-facilities-rise-227percent-first-half-of-2026">khaleejtimes.com</a></li>
+<li>Instantly, Cold Email Benchmark Report 2026: average reply rate 3.43% of emails sent, top 10% of senders above 10%. <a href="https://instantly.ai/cold-email-benchmark-report-2026">instantly.ai</a></li>
+<li>Belkins, 7.5 million emails with auto-replies left out: 0.45% reply rate, reported by lemlist. <a href="https://www.lemlist.com/blog/cold-email-benchmarks">lemlist.com</a></li>
+<li>The Bridge Group, Sales Development report 2025, 351 B2B companies: median quota 10 held first meetings a month, 60% at quota. <a href="https://noord50.com/how-many-meetings-can-an-sdr-book/">noord50.com</a>; <a href="https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group">bridgegroupinc.com</a></li>
+<li>The Bridge Group 2025: about 3 months to ramp, about 1.9 years average tenure. <a href="https://www.incentiveiq.co/resources/sdr-quota-and-meetings-booked-benchmarks">incentiveiq.co</a></li>
+</ol>
+<div class="pf"><span>Rheo AI · The 10-Meeting Teardown · a sample for a fictional company</span><span>Appendix</span></div>
+</section>
+</main>
+<div style="height:40px"></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+const S=[['Wati',[2,3,5,5,1]],['respond.io',[2,3,3,4,1]],['Gallabox',[3,3,3,4,4]],['Your website',[1,0,1,1,1]]];
+const L=['Says the result','Shows proof','Takes the risk','Useful on day one','Made for brokers'];
+$('#score tbody').innerHTML=S.map(([n,v])=>'<tr'+(n==='Your website'?' class="you"':'')+'><td>'+n+'</td>'+v.map((x,i)=>'<td data-l="'+L[i]+'"><span class="dots">'+Array.from({length:5},(_,j)=>'<i'+(j<x?'':' class="o"')+'></i>').join('')+'</span></td>').join('')+'<td class="num" data-l="Total"><span><b>'+v.reduce((a,b)=>a+b,0)+'</b> of 25</span></td></tr>').join('');
+
+const STEPS=[['Sees your ad','',100],['Opens your website','',62],['Finds the "Book a demo" button','',38],['Fills in a 7-box form','name, email, phone, company, size, budget, message',17],['Waits for your email','your website says within 24 hours',12],['Opens your calendar link','',9],['Picks a time 3 to 7 days away','',7],['Shows up to the meeting','',5]];
+const cols=innerWidth<720?25:50,gap=12,r=4;
+$('#leak').innerHTML=STEPS.map(([t,s,k],idx)=>{const last=idx===STEPS.length-1;let pts='';
+  for(let i=0;i<100;i++){const c=i%cols,rw=Math.floor(i/cols);pts+='<circle cx="'+(r+c*gap)+'" cy="'+(r+rw*gap)+'" r="'+r+'" fill="'+(i<k?(last?'#8A6514':'#0A0F1A'):'rgba(10,15,26,.12)')+'"/>'}
+  return '<div class="step'+(last?' end':'')+'"><div class="n">'+(idx+1)+'</div><div class="t">'+t+(s?'<small>'+s+'</small>':'')+'</div><svg viewBox="0 0 '+(cols*gap)+' '+(Math.ceil(100/cols)*gap)+'" aria-label="'+k+' of 100 buyers left">'+pts+'</svg><div class="k">'+k+'</div></div>'}).join('');
+
+const PEOPLE_MONTH=10000,EMAILS_EACH=3,PER_INBOX_DAY=25,SEND_DAYS=22,MONTHS=3;
+const emailsMonth=PEOPLE_MONTH*EMAILS_EACH,perDay=emailsMonth/SEND_DAYS,inboxes=Math.ceil(perDay/PER_INBOX_DAY);
+$('#nums').innerHTML=[[fmt(PEOPLE_MONTH),'new decision-makers every month'],[fmt(emailsMonth),'emails a month, 3 to each person'],[fmt(PEOPLE_MONTH*MONTHS),'people reached in the first 90 days'],[fmt(inboxes),'sending inboxes, about '+fmt(perDay)+' emails a working day']].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
+$('#proc').innerHTML=[
+ ['Sending set up in your name.','Separate domains and inboxes registered to your company, so they stay yours. They warm up for about 3 weeks before the first email goes out.'],
+ ['No inbox sends more than '+PER_INBOX_DAY+' emails a day.','That keeps your emails in the inbox, not spam. For '+fmt(emailsMonth)+' emails a month that means about '+fmt(inboxes)+' inboxes.'],
+ ['Every address checked before we use it.','Dead or risky addresses are removed first, so your domains stay healthy.'],
+ [fmt(PEOPLE_MONTH)+' different people every month.','Nobody gets the same email twice, and your existing customers are left out.'],
+ ['Inbox placement checked every week.','If emails start landing in spam, we find out and fix it before it costs you meetings.']
+].map(([b,p])=>'<li><b>'+b+'</b>'+p+'</li>').join('');
+
+const I=id=>$('#i_'+id),O=id=>$('#o_'+id);
+function calc(){const book=+I('book').value,ns=+I('ns').value/100,cl=+I('close').value/100,fee=+I('fee').value,life=+I('life').value;
+  O('book').textContent=book;O('ns').textContent=Math.round(ns*100)+'%';O('close').textContent=Math.round(cl*100)+'%';O('fee').textContent='AED '+fmt(fee);O('life').textContent=life;
+  const lost=book*ns,client=fee*life,meeting=cl*client,yr=lost*12*meeting,ten=10*meeting;
+  $('#r_lost').textContent=lost.toFixed(1);$('#r_year').textContent='AED '+fmt(yr);$('#r_ten').textContent='AED '+fmt(ten);
+  const W={meeting,client,year:yr,ten,tenyear:ten*12};
+  $$('[data-w]').forEach(el=>{el.textContent='AED '+fmt(W[el.dataset.w])})}
+['book','ns','close','fee','life'].forEach(k=>I(k).addEventListener('input',calc));calc();
+})();
+</script>
+</body>
+</html>

@@ -23,12 +23,15 @@ const PAGES: Record<string, string> = {
   "/tools/email-safety-check": "echeck", // funnel magnet 3, 2026-12-10
   "/tools/outbound-plan": "oplan", // funnel magnet 5, 2026-12-11
   "/tools/buying-moments": "moments", // funnel magnet 6, 2026-12-14
+  "/teardown": "teardown", // the 10-Meeting Teardown, 2026-12-23
 };
 
 const nextConfig: NextConfig = {
   async rewrites() {
     return {
-      beforeFiles: Object.entries(PAGES).map(([source, page]) => ({ source, destination: `/site/${page}.html` })),
+      beforeFiles: Object.entries(PAGES).map(([source, page]) => ({ source, destination: `/site/${page}.html` }))
+        // the sample report: a standalone page with its own fonts (2026-12-23)
+        .concat([{ source: "/teardown/sample", destination: "/teardown-sample/index.html" }]),
       afterFiles: [],
       fallback: [],
     };

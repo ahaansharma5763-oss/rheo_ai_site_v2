@@ -1,90 +1,94 @@
 {
  "/": {
-  "date": "2026-12-22",
-  "hash": "9deb3c1c5f92"
+  "date": "2026-12-23",
+  "hash": "afe4df27fb53"
  },
  "/about": {
-  "date": "2026-12-22",
-  "hash": "b348f5e6a129"
+  "date": "2026-12-23",
+  "hash": "c8ccd788d857"
  },
  "/agents": {
   "date": "2026-12-15",
   "hash": "2ff6a2cff806"
  },
  "/call": {
-  "date": "2026-12-15",
-  "hash": "a44e510a04b3"
+  "date": "2026-12-23",
+  "hash": "fca62fd613a5"
  },
  "/case-studies": {
-  "date": "2026-12-22",
-  "hash": "5c5b9009d50c"
+  "date": "2026-12-23",
+  "hash": "0aceabcb4ddf"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
-  "date": "2026-12-21",
-  "hash": "9288f22274c2"
+  "date": "2026-12-23",
+  "hash": "4fede2f7cbf4"
  },
  "/compare/outsourced-sdr-vs-in-house": {
-  "date": "2026-12-18",
-  "hash": "d61ee701067b"
+  "date": "2026-12-23",
+  "hash": "7cfb4984f913"
  },
  "/free-list": {
-  "date": "2026-12-15",
-  "hash": "5d376a0f6a29"
+  "date": "2026-12-23",
+  "hash": "954a632744d5"
  },
  "/guarantee": {
-  "date": "2026-12-21",
-  "hash": "d58f99a41831"
+  "date": "2026-12-23",
+  "hash": "d5a5c2102759"
  },
  "/guarantee-terms": {
-  "date": "2026-12-21",
-  "hash": "a28a986160e3"
+  "date": "2026-12-23",
+  "hash": "d63c5b173839"
  },
  "/guides": {
-  "date": "2026-12-20",
-  "hash": "c6e583f427e5"
+  "date": "2026-12-23",
+  "hash": "f211ef2b8eb0"
  },
  "/guides/b2b-appointment-setting": {
-  "date": "2026-12-20",
-  "hash": "de525212b345"
+  "date": "2026-12-23",
+  "hash": "3bdacc779f2b"
  },
  "/guides/choosing-a-cold-email-agency": {
-  "date": "2026-12-22",
-  "hash": "5bd93d9542e7"
+  "date": "2026-12-23",
+  "hash": "2c2b44dfa063"
  },
  "/guides/cold-email-rules-by-country": {
-  "date": "2026-12-22",
-  "hash": "1953150c446f"
+  "date": "2026-12-23",
+  "hash": "1ad3e265ce13"
  },
  "/outbound": {
   "date": "2026-12-15",
   "hash": "2bdcd02dd5c4"
  },
  "/privacy": {
-  "date": "2026-12-20",
-  "hash": "c4c58dad259f"
+  "date": "2026-12-23",
+  "hash": "9d66e34e968d"
  },
  "/process": {
-  "date": "2026-12-22",
-  "hash": "d7ba96536300"
+  "date": "2026-12-23",
+  "hash": "c7f9d22abf33"
+ },
+ "/teardown": {
+  "date": "2026-12-23",
+  "hash": "bcd5d21ce0a1"
  },
  "/tools/2027-buying-dates": {
-  "date": "2026-12-15",
-  "hash": "2a38da20f4ec"
+  "date": "2026-12-23",
+  "hash": "c3c95b48f19a"
  },
  "/tools/buying-moments": {
-  "date": "2026-12-15",
-  "hash": "2cebe51f5c16"
+  "date": "2026-12-23",
+  "hash": "dc1e5a587a2c"
  },
  "/tools/email-safety-check": {
-  "date": "2026-12-15",
-  "hash": "bc961d33c629"
+  "date": "2026-12-23",
+  "hash": "8c8def6109ff"
  },
  "/tools/fit-check": {
-  "date": "2026-12-15",
-  "hash": "a8f67e8db450"
+  "date": "2026-12-23",
+  "hash": "9354d62f821f"
  },
  "/tools/outbound-plan": {
-  "date": "2026-12-15",
-  "hash": "335c97f9ae6d"
+  "date": "2026-12-23",
+  "hash": "a1f0c7337262"
  }
 }
