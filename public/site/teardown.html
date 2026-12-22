@@ -100,6 +100,24 @@
 .td .px-stage{grid-row:1/span 3}.td .px-ch[data-ch=inside]{grid-row:2}.td .px-ch[data-ch=how]{grid-row:3}
 .td .px-step p a.lnk{color:var(--sumi)}
 .td .px-step .cta{margin-top:8px}
+/* phone (23 Dec, Ahaan: drawing stacked on the words felt crowded). Upright phones take turns instead: the drawing fills the
+   screen on its own, then the words arrive on a solid paper card that covers it, then the next drawing has the screen. */
+@media (max-width:899px) and (min-height:501px),(max-width:559px){
+  .td .px{display:grid}
+  .td .px-hero{min-height:100svh;padding-bottom:0}
+  .td .px-stage{height:100svh;z-index:1;background:none;box-shadow:none}
+  .td .px-stage::after{bottom:auto;top:58px}
+  .td .px-ch{padding-inline:0}
+  .td .px-step,.td .px-step [id],.td .px-ch{scroll-margin-top:0}
+  .td .px-step{--gap:82svh;min-height:0;padding:calc(var(--gap) + 30px) var(--edge) 40px;background:linear-gradient(to bottom,transparent var(--gap),#B8933F var(--gap),#B8933F calc(var(--gap) + 2px),var(--washi) calc(var(--gap) + 2px))}
+  .td .px-js .px-step:not(.now){opacity:1}
+  .td .px-ch[data-ch=how] .px-step:last-child{padding-bottom:64px}
+  .td .px-cap,.td .px[data-side] .px-cap{top:70px;bottom:auto;padding:0 var(--edge);font-size:.875rem}
+  .td .px[data-at="0"] .px-cap{opacity:0}
+  .td #px-cv,.td #px-labels{transition:translate 1.2s var(--ease)}
+  .td .px[data-at="0"] #px-cv,.td .px[data-at="0"] #px-labels{translate:0 30svh}
+}
+@media (prefers-reduced-motion:reduce){.td #px-cv,.td #px-labels{transition:none}}
 </style>
 
 <div class="px td-px" id="px">
