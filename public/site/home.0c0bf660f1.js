@@ -212,85 +212,23 @@ if (STILL) art.forEach(([o, f]) => f(o, 0));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildWave(); drawWave(T); });
 })();
 
-/* Preview 21-22 Dec 2026: the campaign room in "How it works". Text never waits on this script.
-   Like the case studies: the window stays pinned while the stages scroll past, and it changes screen when a stage crosses a fixed line.
-   Wide screens: side by side. Narrow screens: pinned under the menu, stages below. Each screen shrinks to fit the window. */
-(function () {
-  const sec = document.querySelector('.dx'); if (!sec) return;
-  const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const steps = [...sec.querySelectorAll('.dx-steps li')];
-  const scrs = [...sec.querySelectorAll('.dx-scr')];
-  const nav = sec.querySelector('.dx-nav'), navs = [...sec.querySelectorAll('.dx-nav li')];
-  const win = sec.querySelector('.dx-win'), box = sec.querySelector('.dx-screens');
-  const ct = sec.querySelector('.dx-ct u'), cl = sec.querySelector('.dx-cl');
-  const narrow = matchMedia('(max-width: 899px)');
-  const timers = new WeakMap();
-  sec.classList.add('dx-js');
-
-  function type(el) {
-    const full = el.dataset.text; clearInterval(timers.get(el));
-    if (STILL) { el.textContent = full; return; }
-    let n = 0; el.textContent = ''; el.classList.add('typing');
-    const step = Math.max(2, Math.round(full.length / 60));
-    timers.set(el, setInterval(() => { n = Math.min(full.length, n + step); el.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(timers.get(el)); el.classList.remove('typing'); } }, 22));
+/* 22 Dec 2026: the box that leads to /process. A sea in perspective; ten of its dots are gold. */
+{
+  const cv = document.getElementById('hp-cv');
+  if (cv) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, D = Math.min(devicePixelRatio || 1, 2), G = [[-1.02, .1], [-.72, .52], [-.42, .42], [-.18, -.2], [.12, .2], [.34, -.7], [.56, .5], [.8, -.1], [1.06, .3], [1.3, -.5]];
+    let on = false, raf = 0, drawn = 0;
+    const y = (u, v, t) => .085 * Math.sin(u * 2.3 + t * .55) + .05 * Math.sin(v * 3.4 - t * .7 + u * 1.3) + .022 * Math.sin(u * 7 + v * 5 + t);
+    const draw = now => {
+      const r = cv.getBoundingClientRect(), w = r.width, h = r.height, W = Math.round(w * D), H = Math.round(h * D); if (w < 9) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const x = cv.getContext('2d'), t = calm ? 3 : now / 1000, S = Math.max(w * .42, 300), narrow = w < 700, CY = h * (narrow ? .74 : .66), nu = narrow ? 62 : 118, nv = 46; x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, w, h);
+      const put = (u, v) => { const k = 1 / (2.15 - v), Y = y(u, v, t); return [w / 2 + u * S * k * 2, CY + (.36 - Y) * S * k * 1.9 - h * .1, k, Y]; };
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const [X, Y, k, e] = put((i / (nu - 1) - .5) * 3.6 + (j % 2) * .015, -2.6 + j / (nv - 1) * 3.75); if (X < -4 || X > w + 4 || Y > h + 4) continue; const a = Math.min(.95, .16 + k * .42 + e * 2.6), q = .55 + k * 1.05; if (a < .04) continue; x.fillStyle = 'rgba(143,220,248,' + a.toFixed(2) + ')'; x.fillRect(X - q, Y - q, q * 2, q * 2); }
+      G.forEach(([u, v]) => { const [X, Y, k] = put(u, v), q = 2.6 + k * 3.4; x.fillStyle = '#0B2147'; x.beginPath(); x.arc(X, Y, q * 1.9, 0, 7); x.fill(); x.fillStyle = '#D4AF5E'; x.beginPath(); x.arc(X, Y, q, 0, 7); x.fill(); x.strokeStyle = 'rgba(212,175,94,.5)'; x.lineWidth = 1; x.beginPath(); x.arc(X, Y, q * 1.9, 0, 7); x.stroke(); });
+      drawn = 1;
+    };
+    const loop = now => { raf = 0; draw(now); if (on && !calm) raf = requestAnimationFrame(loop); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(cv); else { on = true; raf = requestAnimationFrame(loop); }
+    setTimeout(() => { if (!drawn) draw(4000); }, 1800); addEventListener('resize', () => { if (calm || !on) draw(4000); }, { passive: true });
   }
-  function count(el) {
-    const end = +el.dataset.n; if (STILL) return; const t0 = performance.now(), dur = 900;
-    (function f(now) { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(end * e).toLocaleString('en-GB'); if (k < 1) requestAnimationFrame(f); else el.textContent = end.toLocaleString('en-GB'); })(t0);
-  }
-  function play(scr) {
-    scr.classList.remove('play'); void scr.offsetWidth; scr.classList.add('play');
-    scr.querySelectorAll('.dx-type').forEach(type);
-    scr.querySelectorAll('[data-n]').forEach(count);
-  }
-  function mark(i) {
-    const li = navs[i]; if (!li || !li.offsetHeight) return;
-    nav.style.setProperty('--y', li.offsetTop + 'px'); nav.style.setProperty('--h', li.offsetHeight + 'px');
-  }
-
-  // Shrink a screen whose content is taller than the window, measured with its full text.
-  function fit() {
-    const H = box.clientHeight; if (!H) return;
-    scrs.forEach(scr => {
-      scr.querySelectorAll('.dx-type').forEach(el => { if (!el.classList.contains('typing')) el.textContent = el.dataset.text; });
-      let k = 1;
-      for (let n = 0; n < 3; n++) {
-        Object.assign(scr.style, { scale: k === 1 ? '' : String(k), transformOrigin: '0 0', right: k === 1 ? '' : 'auto', bottom: k === 1 ? '' : 'auto', width: k === 1 ? '' : (100 / k) + '%', height: k === 1 ? '' : (100 / k) + '%' });
-        const need = scr.scrollHeight * k; if (need <= H + 1) break;
-        k = Math.max(.55, k * H / need * .98);
-      }
-    });
-  }
-
-  let cur = -1;
-  function show(i) {
-    if (i === cur) return; const prev = cur; cur = i;
-    steps.forEach((s, k) => s.classList.toggle('on', k === i));
-    navs.forEach((s, k) => s.classList.toggle('on', k === i));
-    mark(i);
-    if (ct) { ct.textContent = String(i + 1).padStart(2, '0'); ct.classList.remove('tick'); void ct.offsetWidth; ct.classList.add('tick'); }
-    if (cl) cl.textContent = ' · ' + scrs[i].dataset.label;
-    const down = prev < 0 || i > prev;
-    scrs.forEach((s, k) => {
-      if (k === i) { s.classList.remove('out'); s.style.transform = down ? '' : 'translateY(-26px)'; void s.offsetWidth; s.style.transform = ''; s.classList.add('on'); }
-      else if (k === prev) { s.classList.remove('on'); s.classList.toggle('out', down); }
-      else s.classList.remove('on', 'out');
-    });
-    play(scrs[i]);
-  }
-
-  // The active stage is the last one whose top has passed the line: mid-screen when side by side, just under the window when it is pinned on top.
-  function pick() {
-    const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    let line = innerHeight * .55;
-    if (narrow.matches) { const wb = win.getBoundingClientRect().bottom; line = wb + (innerHeight - wb) * .4; }
-    let k = 0; steps.forEach((e, i) => { if (e.getBoundingClientRect().top < line) k = i; });
-    show(k);
-  }
-  function navh() { const n = document.getElementById('nav'); if (n) sec.style.setProperty('--navh', n.offsetHeight + 'px'); }
-
-  navh(); fit(); pick(); if (cur < 0) show(0);
-  addEventListener('scroll', pick, { passive: true });
-  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { navh(); fit(); mark(cur); pick(); }, 120); }, { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-})();
+}
