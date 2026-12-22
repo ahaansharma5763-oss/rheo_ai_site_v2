@@ -96,34 +96,51 @@
 .td .td-sheet .tag{right:-8px}
 .td .td-sheet .k span{white-space:nowrap}
 @media(max-width:600px){.td .td-sheet .k span+span{display:none}.td .td-toc li{grid-template-columns:2rem 1fr;gap:2px 10px;padding:15px 0}.td .td-toc b{font-size:1.0625rem}.td .td-sheet{max-width:300px;margin:0 auto 0 4px}.td .td-form .btn{justify-self:stretch;text-align:center}}
+.td .td-px{margin-bottom:clamp(48px,8vh,96px)}
+.td .px-stage{grid-row:1/span 3}.td .px-ch[data-ch=inside]{grid-row:2}.td .px-ch[data-ch=how]{grid-row:3}
+.td .px-step p a.lnk{color:var(--sumi)}
+.td .px-step .cta{margin-top:8px}
 </style>
 
-<section class="pp-hero td-hero" aria-labelledby="td-h1">
-  <div class="pp-wrap">
-    <p class="pp-eye">The Empty Calendar Report · free</p>
-    <h1 id="td-h1">10 meetings a month, <em>or you get a refund.</em></h1>
-    <p class="pp-line">Why your sales calendar is empty, and how we'd fill it. A free report, written by a person, before you pay us anything.</p>
+<div class="px td-px" id="px">
+  <header class="px-hero" data-s="0">
+    <p class="pp-eye">Free, and written by a person</p>
+    <h1 id="td-h1">The Empty Calendar <em>Report.</em></h1>
+    <p class="pp-line">Why your sales calendar is empty, and how we&#39;d fill it.</p>
     <div class="cta"><div class="cta-row"><a class="btn" href="#ask">Get your free report <i>&rarr;</i></a><a class="lnk" href="/teardown/sample">Read one we wrote first</a></div></div>
-    <p class="td-fine">The guarantee, for firms that pass our fit check: from your second month, at least 10 meetings a month, held with people on your target list, or a tenth of that month&#39;s fee back for each one we miss. <a href="/guarantee-terms">The full terms</a></p>
-  </div>
-</section>
+  </header>
 
-<section class="pp-sec" id="inside" aria-labelledby="td-in">
-  <div class="pp-wrap">
-    <h2 id="td-in">What your report covers.</h2>
-    <p class="pp-line">We look at your company the way your buyers do. Every chapter is one problem, how we would fix it, and what the fix is worth to you.</p>
-    <ol class="td-toc">
-      <li><span class="n">1</span><b>Your offer next to your competitors</b><span>What a buyer sees on your website, and on three others they also look at.</span></li>
-      <li><span class="n">2</span><b>How a buyer gets from your ad to a meeting</b><span>Every step, and where buyers give up.</span></li>
-      <li><span class="n">3</span><b>Getting booked meetings to actually happen</b><span>Reminders, short videos, and how no-shows get rebooked.</span></li>
-      <li><span class="n">4</span><b>Following up after the meeting</b><span>The messages that keep a buyer moving for the next two weeks.</span></li>
-      <li><span class="n">5</span><b>What buyers find when they look you up</b><span>The proof a careful buyer looks for, and what to show.</span></li>
-      <li><span class="n">6</span><b>Your first campaign</b><span>The markets we would start with, and the first emails, written.</span></li>
-      <li><span class="n">7</span><b>What this is worth to you</b><span>Each fix, worked out in your own numbers.</span></li>
-      <li><span class="n">8</span><b>What we do, and how we do it</b><span>What you get each month if we run it for you, next to hiring a salesperson.</span></li>
-    </ol>
+  <div class="px-stage" id="px-stage">
+    <canvas id="px-cv" aria-hidden="true"></canvas>
+    <div class="px-labels" id="px-labels" aria-hidden="true"></div>
+    <p class="px-cap" id="px-cap">An empty week, and the ten meetings that should be on it.</p>
+    <nav class="px-rail" id="px-rail" aria-label="The report"><a href="#inside">What it covers</a><a href="#how">How it works</a></nav>
   </div>
-</section>
+
+<div class="px-ch px-l" data-ch="inside">
+<section class="px-step px-open" data-s="1" id="inside"><p class="px-no">What your report covers</p><h2 id="td-in">Eight chapters.</h2><p>We look at your company the way your buyers do. Every chapter is one problem, how we would fix it, and what the fix is worth to you.</p>
+  <ol class="px-list">
+    <li>Your offer next to your competitors</li>
+    <li>How a buyer gets from your ad to a meeting</li>
+    <li>Getting booked meetings to actually happen</li>
+    <li>Following up after the meeting</li>
+    <li>What buyers find when they look you up</li>
+    <li>Your first campaign</li>
+    <li>What this is worth to you</li>
+    <li>What we do, and how we do it</li>
+  </ol></section>
+<section class="px-step" data-s="2"><h3 class="cs-lab">Chapters 1 and 2</h3><p class="cs-big">Where buyers leave <small>and why</small></p><p>What a buyer sees on your website, next to three others they also look at. Then every step from your ad to a meeting, and the places buyers give up.</p></section>
+<section class="px-step" data-s="3"><h3 class="cs-lab">Chapters 3, 4 and 5</h3><p class="cs-big">Meetings that happen <small>and keep moving</small></p><p>Reminders, short videos, and how no-shows get rebooked. The messages that keep a buyer moving for two weeks after the call. And the proof a careful buyer looks for before they say yes.</p></section>
+<section class="px-step" data-s="4"><h3 class="cs-lab">Chapters 6, 7 and 8</h3><p class="cs-big">Your first campaign <small>in your own numbers</small></p><p>The markets we would start with, and the first emails, already written. Each fix worked out in your own numbers. And what you would get each month if we ran it for you, next to hiring a salesperson.</p></section>
+</div>
+
+<div class="px-ch px-r" data-ch="how">
+<section class="px-step px-open" data-s="5" id="how"><p class="px-no">How it works</p><h2>Two things from you.</h2><p>Your company&#39;s website and your work email. That is all we ask for.</p></section>
+<section class="px-step" data-s="6"><h3 class="cs-lab">Written by hand</h3><p class="cs-big">Two working days <small>is the usual wait</small></p><p>Someone on our team reads your website and writes the report. Our first email tells you the date it will arrive.</p></section>
+<section class="px-step" data-s="7"><h3 class="cs-lab">If you want us to do it for you</h3><p class="cs-big">10 meetings a month <small>or you get a refund</small></p><p>For firms that pass our fit check: from your second month, at least 10 meetings a month, held with people on your target list, or a tenth of that month&#39;s fee back for each one we miss.</p><p><a class="lnk" href="/guarantee-terms">The full terms</a></p>
+  <div class="cta"><div class="cta-row"><a class="btn" href="#ask">Get your free report <i>&rarr;</i></a></div></div></section>
+</div>
+</div>
 
 <section class="pp-sec" id="sample" aria-labelledby="td-s">
   <div class="pp-wrap td-two">
@@ -180,6 +197,211 @@
 </section>
 </main>
 
+<script>
+/* Our process (22 Dec 2026). One drawing runs the length of the page: 10,000 dots, one for each person we can write to in a
+   month, take a new shape in 3D at every step. Ten are gold and stay gold to the end. The words carry every fact, so nothing
+   here is needed to read the page. WebGL draws it; a plain 2D canvas does if that is missing. */
+{
+  const N = 10000, G0 = N - 10, DUR = 1700, PI = Math.PI, TAU = PI * 2;
+  const root = document.getElementById('px'), stage = document.getElementById('px-stage'), box = document.getElementById('px-labels'), cap = document.getElementById('px-cap'), rail = [...document.querySelectorAll('#px-rail a')], dash = document.getElementById('px-dash');
+  let cv = document.getElementById('px-cv');
+  const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches, DPR = Math.min(devicePixelRatio || 1, 2);
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mix = (a, b, e) => a + (b - a) * e;
+  const rng = s => () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const steps = [...root.querySelectorAll('[data-s]')].sort((a, b) => a.dataset.s - b.dataset.s), GA = PI * (3 - Math.sqrt(5));
+  const mqP = matchMedia('(max-width:899px) and (min-height:501px),(max-width:559px)'), PHONE = () => mqP.matches, SHORT = () => innerHeight <= 500 && innerWidth >= 560, SMALL = () => PHONE() || SHORT();   // a phone held upright; a phone on its side
+
+  /* ---------- the colours: ink and ocean on paper; foam and sky on the blue; gold is always the ten ---------- */
+  const DAY = { i: [11, 33, 71], b: [46, 116, 172], g: [184, 147, 63], f: [244, 237, 223], c: [143, 220, 248], y: [224, 184, 98] }, NIGHT = { i: [244, 237, 223], b: [143, 220, 248], g: [224, 184, 98], f: [244, 237, 223], c: [143, 220, 248], y: [224, 184, 98] };
+
+  /* ---------- a scene collects dots: x right, y up, z towards you, all in units of about half the drawing's width ---------- */
+  function sheet(night, seed) {
+    const S = { P: new Float32Array(N * 3), C: new Uint8Array(N * 3), A: new Float32Array(N), Z: new Float32Array(N), W: new Uint8Array(N), n: 0, g: 0, night: !!night, L: [], cam: {}, live: null }, pal = night ? NIGHT : DAY, R = rng(seed || 5);
+    const set = (i, x, y, z, k, a, s) => { S.P[i * 3] = x; S.P[i * 3 + 1] = y; S.P[i * 3 + 2] = z; const c = pal[k]; S.C[i * 3] = c[0]; S.C[i * 3 + 1] = c[1]; S.C[i * 3 + 2] = c[2]; S.A[i] = a; S.Z[i] = s; };
+    S.R = R; S.add = (x, y, z, k = 'i', a = .9, s = 1.15) => { if (S.n < G0) set(S.n++, x, y, z, k, a, s); return S.n - 1; };
+    S.gold = (x, y, z, s = 4.4, k = 'g') => { if (S.g < 10) set(G0 + S.g++, x, y, z, k, 1, s); };
+    S.label = (t, x, y, z = 0, al = 'l', o = {}) => S.L.push(Object.assign({ t, x, y, z, al }, o));
+    S.sea = (y = -1.04, a = .34) => { while (S.n < G0) { const u = R() * 2 - 1, v = R(), i = S.add(u * 1.5, y, 1.1 - Math.pow(v, .8) * 2.7, 'b', a * (1 - Math.pow(Math.abs(u), 3)) * (.35 + .65 * R()), .95); S.W[i] = 1; } return S; };
+    S.none = () => { while (S.n < G0) S.add(R() * 2.4 - 1.2, R() * 2 - 1, R() - .5, 'b', 0, .5); return S; };
+    return S;
+  }
+  const ball = (S, n, cx, cy, cz, r, k, a, s) => { for (let i = 0; i < n; i++) { const y = 1 - (i + .5) / n * 2, q = Math.sqrt(1 - y * y), t = i * GA; S.add(cx + Math.cos(t) * q * r, cy + y * r, cz + Math.sin(t) * q * r, k, a, s); } };
+  const path = (S, n, f, k, a, s) => { for (let i = 0; i < n; i++) { const p = f((i + .5) / n, i); S.add(p[0], p[1], p[2] || 0, k, a, s); } };
+  const swell = (x, z, t) => .075 * Math.sin(x * 2.1 + t * .6) + .05 * Math.sin(z * 3.1 - t * .8 + x) + .02 * Math.sin(x * 6.3 + z * 4.7 + t * 1.1);
+
+  /* The Empty Calendar Report (23 Dec 2026). build.py puts these scenes in place of MAKE in a copy of process.js, so the
+     engine stays one engine. The ten gold dots are the ten meetings: missing at the top, on the calendar at the end. */
+  const MAKE = [
+    /* 0 an empty week: the calendar lies flat, and the ten meetings that should be on it float above it */
+    () => { const S = sheet(0, 30), X0 = -1.3, CW = .52, Z0 = .9, RH = .29, D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+      for (let r = 0; r <= 8; r++) path(S, 560, t => [X0 + t * CW * 5, 0, Z0 - r * RH], 'b', r % 8 ? .5 : .9, 1.1);
+      for (let c = 0; c <= 5; c++) path(S, 520, t => [X0 + c * CW, 0, Z0 - t * RH * 8], 'b', c % 5 ? .5 : .9, 1.1);
+      for (let c = 0; c < 5; c++) { for (let i = 0; i < 300; i++) S.add(X0 + c * CW + .05 + (i % 60) / 59 * (CW - .1), 0, Z0 - 8 * RH - .05 - Math.floor(i / 60) * .012, 'i', .8, 1.1); S.label(D[c], X0 + (c + .5) * CW, 0, Z0 - 8 * RH - .2, 'c', { soft: 1, p: '' }); }
+      [[-1.5, .7], [-.95, -.1], [-.25, .55], [.45, -.6], [1.2, .2], [-1.25, -1.2], [.1, -1.5], [.85, -1.1], [1.45, -1.9], [-.6, -2.0]].forEach(p => S.gold(p[0], .32, p[1], 4.8));
+      S.cam = { full: 1, pitch: .4, yaw: 0, sway: .5 };
+      S.live = (i, t, o) => { if (PHONE()) o[0] *= i >= G0 ? .5 : .62; if (i >= G0) o[1] += .06 * Math.sin(t * .9 + (i - G0) * 1.7); else o[1] += swell(o[0], o[2], t) * .25; };
+      S.cap = 'An empty week, and the ten meetings that should be on it.'; S.capP = 'Ten meetings that should be on it.'; return S.none(); },
+
+    /* 1 eight chapters: a stack of eight pages, the top one written, gold on the fix */
+    () => { const S = sheet(0, 31), W = .86, H = 1.18, X = -.5, Y = .62;
+      for (let k = 7; k >= 0; k--) { const x0 = X + k * .055, y0 = Y - k * .05, z = -k * .1;
+        path(S, 420, t => { const p = t * 2 * (W + H); return p < W ? [x0 + p, y0, z] : p < W + H ? [x0 + W, y0 - (p - W), z] : p < 2 * W + H ? [x0 + W - (p - W - H), y0 - H, z] : [x0, y0 - H + (p - 2 * W - H), z]; }, k ? 'b' : 'i', k ? .5 - k * .035 : .95, k ? .9 : 1.05); }
+      const line = (y, f, k, th, a) => { for (let c = 0; c < 100 * f; c++) for (let d = 0; d < th; d++) S.add(X + .08 + c * (W - .16) / 100, y - d * .012, .01, k, a, 1); };
+      line(.5, .55, 'i', 4, 1); [[.38, .9], [.32, .95], [.26, .7], [.14, .92], [.08, .88], [.02, .6], [-.18, .8], [-.3, .9], [-.36, .5]].forEach(l => line(l[0], l[1], 'b', 2, .8));
+      for (let j = 0; j < 10; j++) S.gold(X + .1 + j * .072, -.12, .03, 3.6);
+      S.label('Eight chapters', X + W + .42, Y + .06, -.4, 'r', { up: 1, p: '' }); S.label('The fix, and what it is worth', X + W + .08, -.12, .03, 'l', { p: 'The fix' });
+      S.cam = { pitch: .08, yaw: -.3, dx: -.05, m: { yaw: -.18 } }; S.cap = 'Eight chapters. Each one a problem, the fix, and what it is worth.'; S.capP = 'Eight chapters.'; return S.sea(-1.06, .3); },
+
+    /* 2 where buyers drop off: a stream from your ad to a meeting, losing people at three holes. Most of the gold falls out. */
+    () => { const S = sheet(0, 32), R = S.R, L = [-.45, .1, .58], F = [], M = 7200, GK = [0, 0, 1, 1, 1, 2, 2, 2, -1, -1];
+      for (let i = 0; i < M; i++) { const u = R(), k = u < .34 ? 0 : u < .6 ? 1 : u < .8 ? 2 : -1; F.push([R(), k, R() * 2 - 1, R() * 2 - 1]); S.add(0, 0, 0, i % 3 ? 'b' : 'i', .85, 1.1); }
+      for (let j = 0; j < 10; j++) { F.push([(j * .37) % 1, GK[j], ((j * 3) % 5 - 2) * .35, ((j * 7) % 5 - 2) * .3]); S.gold(0, 0, 0, 4.4); }
+      for (let i = 0; i < 520; i++) S.add(-1.08 + i / 519 * 2.16, .17, 0, 'i', .6, .95);
+      for (let i = 0; i < 520; i++) { const x = -1.08 + i / 519 * 2.16; if (L.every(c => Math.abs(x - c) > .06)) S.add(x, -.17, 0, 'i', .6, .95); }
+      const at = (q, t, o) => { const f = (q[0] + t * .05) % 1, x = -1.05 + f * 2.1, y = q[2] * .12, z = q[3] * .12;
+        if (q[1] < 0 || x < L[q[1]]) { o[0] = x; o[1] = y; o[2] = z; o[3] = Math.min(1, f * 8, (1 - f) * 8 + .2); }
+        else { const d = x - L[q[1]]; o[0] = L[q[1]] + q[2] * .03 + d * .1; o[1] = Math.max(-.95, -.17 - d * 1.7); o[2] = z; o[3] = Math.max(.15, 1 - d * 1.4); } };
+      S.live = (i, t, o) => { const q = i < M ? F[i] : i >= G0 ? F[M + i - G0] : null; if (q) at(q, t, o); };
+      S.label('Your ad', -1.05, .32, 0, 'l'); S.label('A meeting', 1.05, .32, 0, 'r');
+      ['Your website', 'Booking', 'The call'].forEach((t, k) => S.label(t, L[k], -.32, 0, 'c', { soft: 1, p: '' })); S.label('Lost on the way', -.08, -1.08, 0, 'c', { soft: 1 });
+      S.cam = { pitch: .12, yaw: -.22, m: { yaw: -.1 } }; S.cap = 'Where buyers leave, step by step. An example.'; S.capP = 'Where buyers leave. An example.'; return S.sea(-1.1, .26); },
+
+    /* 3 meetings that happen: from a yes to the call, with a reminder at each stop, and nobody lost */
+    () => { const S = sheet(0, 33), R = S.R, F = [], M = 6000, X = [-.62, -.05, .5], T = ['A short video', 'The evening before', 'One hour before'];
+      for (let i = 0; i < M; i++) { F.push([R(), R() * TAU, Math.sqrt(R())]); S.add(0, 0, 0, i % 3 ? 'b' : 'i', .8, 1.05); }
+      for (let j = 0; j < 10; j++) { F.push([j / 10, j * 2.4, .5]); S.gold(0, 0, 0, 4.4); }
+      for (let i = 0; i < 640; i++) S.add(-1.05 + i / 639 * 2.1, -.2, 0, 'i', .5, .9);
+      X.forEach((x, k) => { ball(S, 260, x, .34, 0, .065, 'i', .9, 1.05); for (let i = 0; i < 70; i++) S.add(x, -.2 + i / 69 * .48, 0, 'i', .45, .9); S.label(T[k], x, .5, 0, 'c', { up: 1, p: '' }); });
+      S.label('They say yes', -1.05, -.36, 0, 'l'); S.label('The call', 1.05, -.36, 0, 'r');
+      S.live = (i, t, o) => { const q = i < M ? F[i] : i >= G0 ? F[M + i - G0] : null; if (!q) return; const f = (q[0] + t * .045) % 1, x = -1.05 + f * 2.1, n = X.reduce((m, c) => Math.min(m, Math.abs(x - c)), 9), lift = Math.exp(-n * n * 60) * .12;
+        o[0] = x; o[1] = -.02 + Math.cos(q[1]) * q[2] * .1 + lift; o[2] = Math.sin(q[1]) * q[2] * .1; o[3] = Math.min(1, f * 10, (1 - f) * 10 + .3); };
+      S.cam = { pitch: .1, yaw: -.24, m: { yaw: -.1 } }; S.cap = 'From a yes to the call, a reminder at each stop.'; S.capP = 'A reminder at each stop.'; return S.sea(-1.06, .3); },
+
+    /* 4 your first campaign: ten meetings, each one worked out in your numbers */
+    () => { const S = sheet(0, 34), off = [], Q = [];
+      for (let j = 0; j < 10; j++) { const x = -.92 + (j % 5) * .46, y = j < 5 ? .3 : -.3; Q.push([x, y]); for (let i = 0; i < 700; i++) { const r = .05 + .0055 * Math.sqrt(i), t = i * GA; off.push(j); S.add(x + Math.cos(t) * r, y + Math.sin(t) * r, 0, i % 4 ? 'b' : 'i', .8, 1.05); } S.gold(x, y, .05, 5); }
+      S.live = (i, t, o) => { if (i < off.length) { const q = Q[off[i]], a = t * .12 * (off[i] % 2 ? -1 : 1), x = o[0] - q[0], y = o[1] - q[1]; o[0] = q[0] + x * Math.cos(a) - y * Math.sin(a); o[1] = q[1] + x * Math.sin(a) + y * Math.cos(a); } };
+      S.label('Ten meetings a month', -1.0, .66, 0, 'l', { p: '' });
+      S.cam = { pitch: .08, yaw: -.2, k: .95 }; S.cap = 'Ten meetings a month, and what each one is worth to you.'; S.capP = 'What each meeting is worth.'; return S.sea(-1.0, .3); },
+
+    /* 5 two things from you: your website and your email, drawn in to one page */
+    () => { const S = sheet(0, 35), A = [-.62, .42], B = [-.62, -.42], P = [.5, 0], F = [];
+      ball(S, 1400, A[0], A[1], 0, .24, 'i', .85, 1.1); ball(S, 1400, B[0], B[1], 0, .24, 'b', .85, 1.1);
+      const a0 = S.n; for (let i = 0; i < 1600; i++) { F.push([S.R(), i % 2, S.R() * 2 - 1]); S.add(0, 0, 0, i % 2 ? 'b' : 'i', .7, 1); }
+      path(S, 600, t => { const W = .5, H = .7, x0 = P[0] - .25, y0 = P[1] + .35, p = t * 2 * (W + H); return p < W ? [x0 + p, y0] : p < W + H ? [x0 + W, y0 - (p - W)] : p < 2 * W + H ? [x0 + W - (p - W - H), y0 - H] : [x0, y0 - H + (p - 2 * W - H)]; }, 'i', .9, 1.05);
+      for (let j = 0; j < 10; j++) S.gold(P[0] - .18 + (j % 5) * .09, P[1] + .1 - Math.floor(j / 5) * .12, .02, 3.8);
+      S.label('Your website', A[0], A[1] + .34, 0, 'c', { up: 1 }); S.label('Your work email', B[0], B[1] - .32, 0, 'c'); S.label('Your report', P[0], P[1] + .42, 0, 'c', { up: 1 });
+      S.live = (i, t, o) => { if (i >= a0 && i < a0 + 1600) { const q = F[i - a0], f = (q[0] + t * .08) % 1, s = q[1] ? B : A, e = f * f * (3 - 2 * f); o[0] = mix(s[0] + .2, P[0] - .27, e); o[1] = mix(s[1], P[1] + q[2] * .2, e) + Math.sin(f * PI) * q[2] * .08; o[2] = 0; o[3] = Math.min(1, f * 6, (1 - f) * 6); } };
+      S.cam = { pitch: .06, yaw: .18 }; S.cap = 'Two things from you. Nothing else.'; return S.sea(-1.02, .3); },
+
+    /* 6 a person writes it: a page filling line by line, the gold is the pen */
+    () => { const S = sheet(0, 36), x0 = -.55, y0 = .85, W = 1.1, H = 1.7, ord = [];
+      path(S, 700, t => { const p = t * 2 * (W + H); return p < W ? [x0 + p, y0] : p < W + H ? [x0 + W, y0 - (p - W)] : p < 2 * W + H ? [x0 + W - (p - W - H), y0 - H] : [x0, y0 - H + (p - 2 * W - H)]; }, 'i', .85, 1.05);
+      const L = [[.72, .5, 'i', 4], [.58, .95], [.52, .9], [.46, .6], [.34, .97], [.28, .92], [.22, .85], [.16, .4], [.04, .96], [-.02, .9], [-.08, .93], [-.14, .7], [-.26, .95], [-.32, .88], [-.38, .5], [-.5, .94], [-.56, .9], [-.62, .3]], NL = L.length, a0 = S.n;
+      L.forEach((l, k) => { const n = Math.round(90 * l[1]), th = l[3] || 2; for (let c = 0; c < n; c++) for (let d = 0; d < th; d++) { ord.push(k + c / n); S.add(x0 + .1 + c * (W - .2) / 90, l[0] - d * .012, .01, l[2] || 'b', .9, 1); } });
+      const a1 = S.n, head = p => { const k = Math.min(NL - 1, Math.floor(p)), f = p - k; return [x0 + .1 + f * L[k][1] * (W - .2), L[k][0]]; };
+      for (let j = 0; j < 10; j++) S.gold(x0 + W * .5, 0, .03, 3.2);
+      S.live = (i, t, o) => { const p = STILL ? NL : (t * .9) % (NL + 4); if (i >= a0 && i < a1) o[3] = ord[i - a0] < p ? 1 : .08; else if (i >= G0) { const h = head(Math.min(p, NL - .001)), q = i - G0; o[0] = h[0] + (q % 5) * .014 - .03; o[1] = h[1] + .035 + Math.floor(q / 5) * .014; } };
+      S.label('Written by hand', x0 + W + .08, .72, 0, 'l', { p: '' }); S.label('Usually within two working days', x0 + W + .08, -.62, 0, 'l', { p: 'Two working days' });
+      S.cam = { pitch: .05, yaw: .22, dx: .05 }; S.cap = 'Someone on our team writes it. Not a tool.'; return S.sea(-1.02, .3); },
+
+    /* 7 the calendar fills: a week with the ten meetings on it */
+    () => { const S = sheet(0, 37), D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], x0 = -.98, cw = .4, y0 = .74, rh = .178, B = [[0, 1], [0, 5], [1, 3], [1, 7], [2, 2], [2, 6], [3, 0], [3, 4], [4, 3], [4, 7]];
+      D.forEach((d, c) => S.label(d, x0 + cw * (c + .5), y0 + .1, 0, 'c', { soft: 1 }));
+      for (let c = 0; c <= 5; c++) path(S, 130, t => [x0 + c * cw, y0 - t * rh * 9, 0], 'i', .5, .85); for (let r = 0; r <= 9; r++) path(S, 150, t => [x0 + t * cw * 5, y0 - r * rh, 0], 'i', .34, .8);
+      B.forEach(b => { const cx = x0 + b[0] * cw, cy = y0 - b[1] * rh; for (let i = 0; i < 280; i++) S.add(cx + .035 + (i % 20) / 19 * (cw - .07), cy - .03 - Math.floor(i / 20) / 13 * (rh - .06), .02, 'b', .85, 1.05); S.gold(cx + cw / 2, cy - rh / 2, .1, 4.6); });
+      S.cam = { pitch: .1, yaw: .28, k: .86, dy: -.08, m: { yaw: .14, k: .9, dy: -.04 } }; S.cap = 'Ten meetings a month, or you get a refund.'; S.capP = 'Ten meetings, or a refund.'; return S.sea(-1.1, .3); },
+  ];
+
+  /* ---------- the camera: where the drawing sits on the screen, and how it is turned ---------- */
+  let w = 0, h = 0; const SC = [];
+  const scene = i => { let S = SC[i]; if (!S) { S = SC[i] = MAKE[i](); S.view = frameFor(S, sideOf(i)); if (S.dash) fillDash(S); } return S; };   // built when first needed, then in quiet moments
+  function frameFor(S, side) {
+    const ph = PHONE(), sh = SHORT(), nav = ph || sh ? 58 : 72, foot = ph ? 32 : sh ? 34 : 92, top = nav + (ph ? 6 : sh ? 10 : 18), H = h - top - foot, c = S.cam, cy = top + H / 2; let cx = w / 2, U;
+    if (c.full) return ph ? { cx, cy: top + H * .5, U: Math.max(w * .62, 230), pitch: .4, yaw: 0, sway: .4 } : { cx, cy: h * (sh ? .92 : .77), U: Math.max(w * .5, h * .66), pitch: c.pitch, yaw: 0, sway: c.sway };
+    if (ph) U = Math.min(w * .43, H * .475); else { cx = w * (side === 'l' ? .715 : .285); U = Math.min(w * .222, H * .445); }
+    const m = (ph || sh) && c.m || c; U *= m.k || c.k || 1; if (ph && m.max) U = Math.min(U, w * m.max); return { cx: cx + (m.dx || 0) * U * (ph && m === c ? .75 : 1), cy: cy + ((m.dy === undefined ? c.dy : m.dy) || 0) * U, U, pitch: c.pitch || 0, yaw: c.flat ? 0 : (m.yaw === undefined ? c.yaw || 0 : m.yaw), sway: c.flat ? 0 : ph ? .7 : 1 };
+  }
+  const sideOf = s => { const c = steps[s].closest('.px-ch'); return c && c.classList.contains('px-r') ? 'r' : 'l'; };
+  /* the dashboard's dots are placed from the panel itself, so words and dots always line up */
+  function fillDash(S) {
+    S.n = S.g = 0; const o = stage.getBoundingClientRect(), v = S.view, slot = n => { const r = dash.querySelector('[data-slot="' + n + '"]').getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; }, X = x => (x - v.cx) / v.U, Y = y => (v.cy - y) / v.U, u = Math.max(.5, v.U / 320);
+    const q = slot('ring'), R = Math.min(q.w, q.h) / 2 - 7; for (let j = 0; j < 10; j++) { const a = j / 10 * TAU; S.gold(X(q.x + q.w / 2 + Math.sin(a) * R), Y(q.y + q.h / 2 - Math.cos(a) * R), 0, 4.6, 'y'); }
+    const lay = (r, n, k, a, most) => { const p0 = Math.min(most, Math.sqrt(r.w * r.h / n)), c = Math.max(1, Math.floor(r.w / p0)); let p = p0; while (Math.ceil(n / Math.floor(r.w / p)) * p > r.h + .5 && p > .8) p -= .02; const cols = Math.max(1, Math.floor(r.w / p)); for (let i = 0; i < n; i++) S.add(X(r.x + (i % cols + .5) * p), Y(r.y + (Math.floor(i / cols) + .5) * p), 0, k, a, Math.min(2.5, p * .32) / u); };
+    lay(slot('r0'), 21, 'f', 1, 9); lay(slot('r1'), 34, 'c', .95, 9); lay(slot('r2'), 63, 'c', .45, 9); lay(slot('field'), G0 - S.n, 'c', .8, 9);
+  }
+  function layout() {
+    const r = stage.getBoundingClientRect(); w = r.width; h = r.height; if (!w || !h) return false;
+    SC.forEach((S, i) => { S.view = frameFor(S, sideOf(i)); if (S.dash) fillDash(S); });
+    small = SMALL(); cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); return true;
+  }
+
+  /* ---------- two ways to draw the same list of dots ---------- */
+  const BUF = new Float32Array(N * 7); let gl = null, x2 = null, prog, vb, uR;
+  function painter() {
+    try { gl = new URLSearchParams(location.search).get('flat') ? null : cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) { gl = null; }
+    if (gl) {
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }; prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec3 p;attribute vec4 c;uniform vec2 r;varying vec4 v;varying float s;void main(){gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);gl_PointSize=p.z;s=p.z;v=c;}'));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec4 v;varying float s;void main(){float d=length(gl_PointCoord-.5)*2.;float e=2.2/max(s,2.2);float a;if(v.a>1.5){float core=1.-smoothstep(.56-e,.56,d);float ring=(1.-smoothstep(.99-e*.6,.99,d))*smoothstep(.9-e*1.4,.9-e*.4,d)*.55;a=max(core,ring);}else{a=(1.-smoothstep(1.-e,1.,d))*v.a;}gl_FragColor=vec4(v.rgb*a,a);}'));
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) gl = null;
+    }
+    if (gl) { gl.useProgram(prog); vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, BUF.byteLength, gl.DYNAMIC_DRAW); const a = gl.getAttribLocation(prog, 'p'), b = gl.getAttribLocation(prog, 'c'); gl.enableVertexAttribArray(a); gl.enableVertexAttribArray(b); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(b, 4, gl.FLOAT, false, 28, 12); uR = gl.getUniformLocation(prog, 'r'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+    else { if (cv.getContext && !(x2 = cv.getContext('2d'))) { const n = cv.cloneNode(); cv.replaceWith(n); cv = n; x2 = cv.getContext('2d'); } }
+  }
+  const put = () => {
+    if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uR, cv.width, cv.height); gl.bufferSubData(gl.ARRAY_BUFFER, 0, BUF); gl.drawArrays(gl.POINTS, 0, N); return; }
+    x2.setTransform(1, 0, 0, 1, 0, 0); x2.clearRect(0, 0, cv.width, cv.height); for (let i = 0; i < N; i++) { const o = i * 7, s = BUF[o + 2], a = BUF[o + 6]; if (a < .02) continue; x2.fillStyle = 'rgba(' + (BUF[o + 3] * 255 | 0) + ',' + (BUF[o + 4] * 255 | 0) + ',' + (BUF[o + 5] * 255 | 0) + ',' + Math.min(1, a).toFixed(2) + ')'; if (i >= G0) { x2.beginPath(); x2.arc(BUF[o], BUF[o + 1], s * .28, 0, 7); x2.fill(); } else { const q = s * .82; x2.fillRect(BUF[o] - q / 2, BUF[o + 1] - q / 2, q, q); } }
+  };
+
+  /* ---------- one frame ---------- */
+  const cur = new Float32Array(N * 8), from = new Float32Array(N * 8), lag = Float32Array.from({ length: N }, rng(77)), spin = Float32Array.from({ length: N }, rng(78)), CK = ['cx', 'cy', 'U', 'pitch', 'yaw', 'sway'];   // x y z size alpha r g b
+  let small = false, to = 0, t0 = 0, moving = false, begun = false, on = false, raf = 0, VC = null, VF = null, last = 0, drift = 0, names = []; const ptr = { x: 0, y: 0, sx: 0, sy: 0 }, O = [0, 0, 0, 1];
+  function paint(now) {
+    if (!w && !layout()) return; const S = scene(to), t = STILL ? 4 : now / 1000, p = moving ? clamp((now - t0) / DUR, 0, 1) : 1, ce = ease(p), V = S.view; if (!VC) VC = Object.assign({}, V);
+    if (p < 1 && VF) CK.forEach(k => { VC[k] = mix(VF[k], V[k], ce); }); else CK.forEach(k => { VC[k] = V[k]; });
+    ptr.sx += (ptr.x - ptr.sx) * .06; ptr.sy += (ptr.y - ptr.sy) * .06; drift += (scrollTurn() - drift) * (STILL ? 1 : .09);
+    const yaw = VC.yaw + VC.sway * (ptr.sx * .16 + drift * .34 + (STILL ? 0 : Math.sin(t * .23) * .035)), pit = VC.pitch + VC.sway * (ptr.sy * .07), cs = Math.cos(yaw), sn = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), U = VC.U, K = DPR * clamp(U / 320, .62, 1.5) * mix(S.night ? 1 : 1.36, 1.14, S.night ? 1 : 0), F = 3.4, live = S.live;
+    for (let i = 0; i < N; i++) {
+      const j = i * 3, k = i * 8; O[0] = S.P[j]; O[1] = S.P[j + 1]; O[2] = S.P[j + 2]; O[3] = 1; if (live) live(i, t, O); if (S.W[i]) O[1] += swell(O[0], O[2], t) * .5;
+      let x = O[0], y = O[1], z = O[2], s = S.Z[i], a = i < G0 ? S.A[i] * clamp(O[3], 0, 1.1) : 1, r = S.C[j], g = S.C[j + 1], b = S.C[j + 2];
+      if (p < 1) { const e = ease((p - lag[i] * .4) / .6), u = Math.sin(PI * e), q = spin[i] * TAU, m = u * .3; x = mix(from[k], x, e) + Math.cos(q) * m * .5; y = mix(from[k + 1], y, e) + Math.sin(q) * m * .5; z = mix(from[k + 2], z, e) + u * (.15 + spin[i] * .4); s = mix(from[k + 3], s, e); a = mix(from[k + 4], a, e); r = mix(from[k + 5], r, e); g = mix(from[k + 6], g, e); b = mix(from[k + 7], b, e); }
+      cur[k] = x; cur[k + 1] = y; cur[k + 2] = z; cur[k + 3] = s; cur[k + 4] = a; cur[k + 5] = r; cur[k + 6] = g; cur[k + 7] = b;
+      const X = x * cs + z * sn, Z = z * cs - x * sn, Y = y * cp - Z * sp, D = Z * cp + y * sp, f = F / Math.max(.4, F - D), o = i * 7;
+      BUF[o] = (VC.cx + X * U * f) * DPR; BUF[o + 1] = (VC.cy - Y * U * f) * DPR; BUF[o + 2] = i < G0 ? Math.max(1.5, s * 2 * f * K) : s * 3.1 * f * K; BUF[o + 3] = r / 255; BUF[o + 4] = g / 255; BUF[o + 5] = b / 255; BUF[o + 6] = i < G0 ? Math.min(1, a * 1.12) : 2;
+    }
+    put(); const late = p < 1 ? clamp((p - .62) / .3, 0, 1) : 1; box.style.opacity = late.toFixed(2);
+    names.forEach(n => { const l = n.l, x = l.x, y = l.y, z = l.z, X = x * cs + z * sn, Z = z * cs - x * sn, Y = y * cp - Z * sp, D = Z * cp + y * sp, f = F / Math.max(.4, F - D); let px = VC.cx + X * U * f, py = VC.cy - Y * U * f + (l.dy || 0); if (small && PHONE()) { const b = n.wd || (n.wd = n.e.offsetWidth), k = l.al === 'c' ? .5 : l.al === 'r' ? 1 : 0; px = clamp(px, 10 + b * k, w - 10 - b * (1 - k)); py = Math.min(py, h - 42); }   // on a phone no label leaves the screen
+      n.e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(' + (l.al === 'c' ? '-50%' : l.al === 'r' ? '-100%' : '0') + ',' + (l.up ? '-100%' : '-50%') + ')'; });
+    if (p >= 1) moving = false; last = now;
+  }
+  const loop = now => { raf = 0; if (t0 === -1) t0 = now; if (moving || !small || now - last > 30) paint(now); if (on && !STILL && !document.hidden) raf = requestAnimationFrame(loop); };
+  const wake = () => { if (!raf && on && !STILL && !document.hidden) raf = requestAnimationFrame(loop); };
+  function scrollTurn() { const r = steps[to].getBoundingClientRect(); return to ? clamp((innerHeight * .5 - r.top - r.height / 2) / (r.height || 1), -.6, .6) : 0; }
+
+  function dress(s) {   // words around the drawing
+    const S = scene(s); const sm = SMALL(); cap.textContent = sm && S.capP || S.cap; root.style.setProperty('--p', (s / (steps.length - 1)).toFixed(3)); box.textContent = ''; names = S.L.filter(l => !(sm && l.p === '')).map(l => { const e = document.createElement('span'); e.className = 'px-n' + (l.soft ? ' soft' : '') + (l.gate ? ' gate' : '') + (l.plate ? ' plate' : '') + (l.small ? ' sm' : '') + (l.line ? ' lead' : ''); if (l.n) { const b = document.createElement('b'); b.textContent = l.n; e.append(b); } e.append(sm && l.p || l.t); box.append(e); return { e, l }; });
+    root.classList.toggle('night', S.night); root.classList.toggle('dash', !!S.dash); root.dataset.at = s; root.dataset.side = s ? sideOf(s) : ''; const c = steps[s].closest('.px-ch'), id = c && c.dataset.ch; rail.forEach(a => { const me = a.getAttribute('href').slice(1) === id; a.classList.toggle('on', me); if (me) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); steps.forEach((e, i) => e.classList.toggle('now', i === s));
+  }
+  function go(s) {
+    if (begun && s === to) return; if (begun) { from.set(cur); VF = Object.assign({}, VC); t0 = -1; moving = true; } to = s; begun = true; dress(s);
+    if (STILL) { moving = false; paint(0); return; } wake();
+    clearTimeout(go.f); go.f = setTimeout(() => { if (performance.now() - last > 500) { moving = false; paint(performance.now()); } }, DUR + 700);   // a page that is not being drawn still ends on the right picture
+  }
+  const pick = () => { const y = innerHeight * (PHONE() ? .74 : .56); let s = 0; steps.forEach((e, i) => { if (i && e.getBoundingClientRect().top < y) s = i; }); go(s); };
+
+  if (cv && steps.length === MAKE.length && layout()) {
+    painter(); root.classList.add('px-js'); pick(); paint(performance.now());
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; x2 = null; const n = cv.cloneNode(); cv.replaceWith(n); cv = n; x2 = cv.getContext('2d'); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { pick(); wake(); } }).observe(stage); else { on = true; wake(); }
+    let due = 0; addEventListener('scroll', () => { if (due || !on) return; due = requestAnimationFrame(() => { due = 0; pick(); if (STILL) paint(0); }); }, { passive: true });
+    const calm = window.requestIdleCallback || (f => setTimeout(f, 120)); let nx = 1; const ahead = () => { while (nx < MAKE.length && SC[nx]) nx++; if (nx >= MAKE.length) return; if (!moving) scene(nx); calm(ahead); }; setTimeout(() => calm(ahead), 900);   // the next drawings, one at a time document.addEventListener('visibilitychange', wake);
+    if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    let rz = 0; const again = () => { clearTimeout(rz); rz = setTimeout(() => { const pw = w, phh = h, r = stage.getBoundingClientRect(); if (Math.abs(r.width - pw) < 1 && Math.abs(r.height - phh) < 1 && !again.force) return; again.force = 0; if (layout()) { moving = false; pick(); paint(performance.now()); } }, 90); };
+    addEventListener('resize', again, { passive: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { again.force = 1; again(); });
+  }
+}
+</script>
 <script>
 {
   // The Empty Calendar Report request (2026-12-23): website and work email to /api/optin, tool 'teardown'. RD-18 checks the
