@@ -51,9 +51,14 @@
         + '#rheo-consent button{height:44px;padding:0 18px;font:500 15px/1 Switzer,"Helvetica Neue",Arial,sans-serif;cursor:pointer;border:0;border-radius:0}'
         + '#rheo-consent .yes{background:#F4EDDF;color:#0B2147}#rheo-consent .no{background:transparent;color:#F4EDDF;box-shadow:inset 0 0 0 1px rgba(143,220,248,.45)}'
         + '#rheo-consent button:focus-visible{outline:2px solid #3FAEDE;outline-offset:2px}#rheo-consent .s{display:none}'
-        /* phones: one slim strip at the bottom (funnel audit fix 2, 2026-12-10) */
-        + '@media (max-width:600px){#rheo-consent{left:0;right:0;bottom:0;max-width:none;padding:8px 84px 8px 12px;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.35}'
-        + '#rheo-consent p{flex:1 1 auto;min-width:0;margin:0}#rheo-consent .l{display:none}#rheo-consent .s{display:inline}#rheo-consent .row{flex:none;width:auto;flex-wrap:nowrap;gap:6px;margin:0;padding:0;border:0;box-shadow:none}#rheo-consent button{height:36px;padding:0 12px;font-size:13px;white-space:nowrap}}';
+        /* phones: one slim strip at the bottom (funnel audit fix 2, 2026-12-10). 22 Dec 2026: full width, the buttons share the text's last line; chat never loads on phones, so no gap is kept for it */
+        + '@media (max-width:600px){#rheo-consent{left:0;right:0;bottom:0;max-width:none;display:flow-root;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.35}'
+        + '#rheo-consent p{display:inline;margin:0}#rheo-consent .l{display:none}#rheo-consent .s{display:inline}#rheo-consent .row{float:right;display:flex;width:auto;flex-wrap:nowrap;gap:8px;margin:5px 0 0 12px;padding:0;border:0;box-shadow:none}#rheo-consent button{height:40px;padding:0 14px;font-size:14px;white-space:nowrap}}'
+        /* a phone on its side: one line of text and the buttons, across the bottom, tall enough to cover the booking bar */
+        + '@media (max-height:500px) and (min-width:601px){#rheo-consent{left:0;right:0;bottom:0;max-width:none;box-sizing:border-box;min-height:calc(70px + env(safe-area-inset-bottom,0px));display:flex;gap:20px;align-items:center;padding:8px max(20px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));font-size:13px;line-height:1.35}'
+        + '#rheo-consent p{flex:1 1 auto;min-width:0;margin:0}#rheo-consent .l{display:none}#rheo-consent .s{display:inline}#rheo-consent .row{flex:none;flex-wrap:nowrap}#rheo-consent button{height:40px;padding:0 14px;font-size:14px;white-space:nowrap}}'
+        /* from 700px wide the chat bubble loads bottom right (CHAT in build.py): keep No thanks clear of it */
+        + '@media (max-height:500px) and (min-width:700px){#rheo-consent{padding-right:calc(96px + env(safe-area-inset-right,0px))}}';
       d.head.appendChild(s);
     }
     el = d.createElement('div'); el.id = 'rheo-consent'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Analytics choice');
