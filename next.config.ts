@@ -18,6 +18,8 @@ const PAGES: Record<string, string> = {
   "/compare/ai-sdr-vs-managed-outbound": "cmp-aisdr",
   "/guides/cold-email-rules-by-country": "g-law", // SEO answer page, 2026-12-20
   "/guides/b2b-appointment-setting": "g-appt", // SEO answer page, 2026-12-20
+  "/guides/meeting-guarantees": "g-promise", // SEO answer page, 2026-12-23
+  "/guides/cold-emails-per-meeting": "g-ratio", // SEO answer page, 2026-12-23
   "/tools/fit-check": "fitcheck", // funnel, 2026-12-08
   "/tools/2027-buying-dates": "dates", // funnel magnet 2, 2026-12-08
   "/tools/email-safety-check": "echeck", // funnel magnet 3, 2026-12-10

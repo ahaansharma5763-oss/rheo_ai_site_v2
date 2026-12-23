@@ -49,7 +49,7 @@
     "@type": "Article",
     "headline": "Outsourced SDR or in-house SDR: which gets you meetings sooner",
     "datePublished": "2026-12-08",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-23",
     "author": {
      "@type": "Person",
      "name": "Ahaan Sharma",
@@ -197,7 +197,7 @@
     "@type": "Article",
     "headline": "What is B2B appointment setting, and how do you pick a firm?",
     "datePublished": "2026-12-20",
-    "dateModified": "2026-12-20",
+    "dateModified": "2026-12-23",
     "author": {
      "@type": "Person",
      "name": "Ahaan Sharma",
@@ -217,6 +217,60 @@
     "image": "https://rheoai.co.in/og-share.jpg",
     "inLanguage": "en"
    }
+  ],
+  "g-promise": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Which outbound agencies guarantee meetings, and what do the guarantees cover?",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+     "@type": "Person",
+     "name": "Ahaan Sharma",
+     "url": "https://rheoai.co.in/about"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "@id": "https://rheoai.co.in/#org",
+     "name": "Rheo AI",
+     "url": "https://rheoai.co.in",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://rheoai.co.in/brand/rheo-ai-logo-512.png"
+     }
+    },
+    "mainEntityOfPage": "https://rheoai.co.in/guides/meeting-guarantees",
+    "image": "https://rheoai.co.in/og-share.jpg",
+    "inLanguage": "en"
+   }
+  ],
+  "g-ratio": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How many cold emails does it take to book one meeting?",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+     "@type": "Person",
+     "name": "Ahaan Sharma",
+     "url": "https://rheoai.co.in/about"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "@id": "https://rheoai.co.in/#org",
+     "name": "Rheo AI",
+     "url": "https://rheoai.co.in",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://rheoai.co.in/brand/rheo-ai-logo-512.png"
+     }
+    },
+    "mainEntityOfPage": "https://rheoai.co.in/guides/cold-emails-per-meeting",
+    "image": "https://rheoai.co.in/og-share.jpg",
+    "inLanguage": "en"
+   }
   ]
  },
  "faq": [
@@ -231,7 +285,9 @@
   "g-agency": "guides",
   "cmp-aisdr": "guides",
   "g-law": "guides",
-  "g-appt": "guides"
+  "g-appt": "guides",
+  "g-promise": "guides",
+  "g-ratio": "guides"
  },
  "breadcrumbNames": {
   "process": "Our process",
@@ -243,6 +299,8 @@
   "g-agency": "Choosing a cold email agency",
   "cmp-aisdr": "AI SDR or managed outbound",
   "g-law": "Cold email rules by country",
-  "g-appt": "B2B appointment setting"
+  "g-appt": "B2B appointment setting",
+  "g-promise": "Meeting guarantees",
+  "g-ratio": "Cold emails per meeting"
  }
 }

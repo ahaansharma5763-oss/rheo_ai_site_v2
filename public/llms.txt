@@ -15,6 +15,7 @@
 ## Company
 
 - [About Rheo AI](https://rheoai.co.in/about): what the name means, why the mark is a wave, what we believe and who you deal with.
+- [The Empty Calendar Report](https://rheoai.co.in/teardown): free report, written by a person, on why a B2B firm's sales calendar is empty: where buyers leave, how to fix it and what each fix is worth. Usually within two working days.
 - [Free list](https://rheoai.co.in/free-list): 10 companies in your market with a reason to talk, free.
 - [Find companies](https://rheoai.co.in/tools/buying-moments): free report of companies in any country with a recent, sourced reason to buy.
 - [Guarantee fit check](https://rheoai.co.in/tools/fit-check): five questions, two minutes: does the guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Free.
@@ -33,3 +34,5 @@
 - [What is B2B appointment setting, and how do you pick a firm?](https://rheoai.co.in/guides/b2b-appointment-setting): What B2B appointment setting firms do, how they charge, what counts as a qualified meeting and six questions to ask before you sign. Checked 20 December 2026.
 - [How to choose a cold email agency: ten checks before you sign.](https://rheoai.co.in/guides/choosing-a-cold-email-agency): Ten questions to ask a cold email agency before you sign, the Gmail, Yahoo and Outlook sender rules it must meet, and four signs to walk away.
 - [Is B2B cold email legal? The rules in the UK, EU, US, UAE and India.](https://rheoai.co.in/guides/cold-email-rules-by-country): B2B cold email is legal in the UK, the US and much of the EU, on conditions. Consent, opt-out and fine rules in five markets, checked 20 December 2026.
+- [How many cold emails does it take to book one meeting?](https://rheoai.co.in/guides/cold-emails-per-meeting): About 1,000 to 6,000 emails per booked meeting. Figures from two of our own campaigns and a 7.5 million email study, and what moves the number.
+- [Which outbound agencies guarantee meetings, and what do the guarantees cover?](https://rheoai.co.in/guides/meeting-guarantees): Seven firms' published terms, read in December 2026: what each promises, what counts as a meeting, and whether you get money, time or nothing back.
