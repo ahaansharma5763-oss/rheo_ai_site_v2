@@ -1943,6 +1943,13 @@ body.pp::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   .px-dash .dl{display:none}.px-dash .ds{display:inline}
 }
 
+/* The Empty Calendar Report, calls to action across the site (23 Dec 2026). Only used where build.py adds them (teardown.json). */
+.pp #nav .nav-free{color:var(--sumi)}
+.pp #nav .nav-free::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#B8933F;margin-right:8px;vertical-align:1px}
+#mlist .m-free{color:#7A6128;font-weight:500}
+.pp #nav .nav-free{white-space:nowrap}
+@media (max-width:1099px){.pp #nav .nav-free{display:none}}
+
 /* guarantee terms (paper): the old dark theme sets .lead to foam and .note to cream, which vanish on paper */
 .pp .pg-terms .doc-head .lead{color:var(--navy)}
 .pp .pg-terms .doc-head .note{color:var(--fg2)}

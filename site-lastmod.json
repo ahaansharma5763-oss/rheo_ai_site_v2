@@ -1,11 +1,11 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "03549c35fd5a"
+  "hash": "c37b23b7d21f"
  },
  "/about": {
   "date": "2026-12-23",
-  "hash": "8c2465fdd49c"
+  "hash": "6ab7505f5c71"
  },
  "/agents": {
   "date": "2026-12-15",
@@ -13,47 +13,47 @@
  },
  "/call": {
   "date": "2026-12-23",
-  "hash": "382989bf3539"
+  "hash": "7140e03163c9"
  },
  "/case-studies": {
   "date": "2026-12-23",
-  "hash": "ae40b88d7fd2"
+  "hash": "99585e9fde9c"
  },
  "/compare/ai-sdr-vs-managed-outbound": {
   "date": "2026-12-23",
-  "hash": "02f75c8fb0e0"
+  "hash": "ef8a1f2afe24"
  },
  "/compare/outsourced-sdr-vs-in-house": {
   "date": "2026-12-23",
-  "hash": "3ea7d1797102"
+  "hash": "283ae7dade34"
  },
  "/free-list": {
   "date": "2026-12-23",
-  "hash": "27c13c8fcafd"
+  "hash": "9c730394838a"
  },
  "/guarantee": {
   "date": "2026-12-23",
-  "hash": "aba5edaf6e2c"
+  "hash": "9b7df5a151b4"
  },
  "/guarantee-terms": {
   "date": "2026-12-23",
-  "hash": "1d3108536ef0"
+  "hash": "d4531b140cc6"
  },
  "/guides": {
   "date": "2026-12-23",
-  "hash": "b48f48a2e2c0"
+  "hash": "c2c585e46a24"
  },
  "/guides/b2b-appointment-setting": {
   "date": "2026-12-23",
-  "hash": "2a3310ea0c09"
+  "hash": "9c44d1ef33cb"
  },
  "/guides/choosing-a-cold-email-agency": {
   "date": "2026-12-23",
-  "hash": "0db16ed541c4"
+  "hash": "1700e5e9e5c9"
  },
  "/guides/cold-email-rules-by-country": {
   "date": "2026-12-23",
-  "hash": "1e5ae61cf88b"
+  "hash": "c57356c01f16"
  },
  "/outbound": {
   "date": "2026-12-15",
@@ -61,34 +61,34 @@
  },
  "/privacy": {
   "date": "2026-12-23",
-  "hash": "9450739a1ef6"
+  "hash": "94baac5dfc44"
  },
  "/process": {
   "date": "2026-12-23",
-  "hash": "067a4d598eba"
+  "hash": "38b3ea6a4c31"
  },
  "/teardown": {
   "date": "2026-12-23",
-  "hash": "70e39c272568"
+  "hash": "2ee502add947"
  },
  "/tools/2027-buying-dates": {
   "date": "2026-12-23",
-  "hash": "922a4fcc87c9"
+  "hash": "0604a8e218bf"
  },
  "/tools/buying-moments": {
   "date": "2026-12-23",
-  "hash": "3047455c2fbc"
+  "hash": "6d9d4a7b510d"
  },
  "/tools/email-safety-check": {
   "date": "2026-12-23",
-  "hash": "2299c1f3528e"
+  "hash": "ba9b4bcaeaee"
  },
  "/tools/fit-check": {
   "date": "2026-12-23",
-  "hash": "4f264a29343d"
+  "hash": "47adbf65da2c"
  },
  "/tools/outbound-plan": {
   "date": "2026-12-23",
-  "hash": "c000ec220c72"
+  "hash": "007cf03047c4"
  }
 }
