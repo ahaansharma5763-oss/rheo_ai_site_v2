@@ -84,6 +84,7 @@
 .td .td-form input[type=text],.td .td-form input[type=email]{width:100%;font:inherit;font-size:1.0625rem;padding:15px 16px;border:1px solid rgba(11,33,71,.35);background:#FFFDF8;color:#0B2147;border-radius:0}
 .td .td-form input:focus{outline:2px solid #3FAEDE;outline-offset:1px}
 .td .td-form input.bad{border-color:#B34A4A}
+.td .td-tick{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:1rem;line-height:1.5;color:#1d2b47;cursor:pointer}.td .td-tick input{width:20px;height:20px;margin:2px 0 0;accent-color:#0B2147}.td .td-tick small{font-size:.9375rem;color:#47597a}
 .td .td-form .btn{justify-self:start;margin-top:6px;border:0;cursor:pointer;font:inherit}
 .td .td-form .btn[disabled]{opacity:.6;cursor:wait}
 .td .td-ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
@@ -124,7 +125,7 @@
 
 <div class="px td-px" id="px">
   <header class="px-hero" data-s="0">
-    <p class="pp-eye">Free, and written by a person</p>
+    <p class="pp-eye">Free, and checked by a person</p>
     <h1 id="td-h1">The Empty Calendar <em>Report.</em></h1>
     <p class="pp-line">Why your sales calendar is empty, and how we&#39;d fill it.</p>
     <div class="cta"><div class="cta-row"><a class="btn" href="#ask">Get your free report <i>&rarr;</i></a><a class="lnk" href="/teardown/sample">Read one we wrote first</a></div></div>
@@ -156,7 +157,7 @@
 
 <div class="px-ch px-r" data-ch="how">
 <section class="px-step px-open" data-s="5" id="how"><p class="px-no">How it works</p><h2>Two things from you.</h2><p>Your company&#39;s website and your work email. That is all we ask for.</p></section>
-<section class="px-step" data-s="6"><h3 class="cs-lab">Written by hand</h3><p class="cs-big">Two working days <small>is the usual wait</small></p><p>Someone on our team reads your website and writes the report. Our first email tells you the date it will arrive.</p></section>
+<section class="px-step" data-s="6"><h3 class="cs-lab">Checked by a person</h3><p class="cs-big">Two working days <small>is the usual wait</small></p><p>We read your website and research your market with the help of AI, and a person on our team reads the report before you get it. Our first email tells you the date it will arrive.</p></section>
 <section class="px-step" data-s="7"><h3 class="cs-lab">If you want us to do it for you</h3><p class="cs-big">10 meetings a month <small>or you get a refund</small></p><p>For firms that pass our fit check: from your second month, at least 10 meetings a month, held with people on your target list, or a tenth of that month&#39;s fee back for each one we miss.</p><p><a class="lnk" href="/guarantee-terms">The full terms</a></p>
   <div class="cta"><div class="cta-row"><a class="btn" href="#ask">Get your free report <i>&rarr;</i></a></div></div></section>
 </div>
@@ -188,12 +189,13 @@
       <label class="f" for="td-site">Your company&#39;s website<input id="td-site" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
       <label class="f" for="td-email">Your work email<input id="td-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@yourcompany.com" required></label>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input id="td-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label class="td-tick" for="td-nurture"><input type="checkbox" id="td-nurture" value="yes"><span>You can also send me short notes on using my report. <small>Optional. Four at most, over three weeks. Stop any time.</small></span></label>
       <p class="err" id="td-err" hidden role="alert"></p>
       <button class="btn" type="submit" id="td-go">Get my free report <i>&rarr;</i></button>
     </form>
     <p class="td-done" id="td-done" hidden tabindex="-1"></p>
     <ul class="td-ul">
-      <li>A person on our team writes it, by hand. It usually reaches you within two working days, and our first email tells you the date.</li>
+      <li>We write it with the help of AI, and a person on our team reads it before you get it. It usually reaches you within two working days, and our first email tells you the date.</li>
       <li>We write these for firms that sell to other businesses in the UK, the UAE and Europe.</li>
       <li>It is free, and yours to keep. You owe us nothing.</li>
     </ul>
@@ -322,7 +324,7 @@
       const a1 = S.n, head = p => { const k = Math.min(NL - 1, Math.floor(p)), f = p - k; return [x0 + .1 + f * L[k][1] * (W - .2), L[k][0]]; };
       for (let j = 0; j < 10; j++) S.gold(x0 + W * .5, 0, .03, 3.2);
       S.live = (i, t, o) => { const p = STILL ? NL : (t * .9) % (NL + 4); if (i >= a0 && i < a1) o[3] = ord[i - a0] < p ? 1 : .08; else if (i >= G0) { const h = head(Math.min(p, NL - .001)), q = i - G0; o[0] = h[0] + (q % 5) * .014 - .03; o[1] = h[1] + .035 + Math.floor(q / 5) * .014; } };
-      S.label('Written by hand', x0 + W + .08, .72, 0, 'l', { p: '' }); S.label('Usually within two working days', x0 + W + .08, -.62, 0, 'l', { p: 'Two working days' });
+      S.label('Checked by a person', x0 + W + .08, .72, 0, 'l', { p: '' }); S.label('Usually within two working days', x0 + W + .08, -.62, 0, 'l', { p: 'Two working days' });
       S.cam = { pitch: .05, yaw: .22, dx: .05 }; S.cap = 'Someone on our team writes it. Not a tool.'; return S.sea(-1.02, .3); },
 
     /* 7 the calendar fills: a week with the ten meetings on it */
@@ -442,7 +444,7 @@
     const done = () => { F.hidden = true; OK.textContent = 'Thank you. We have emailed ' + em + ' from ahaan@rheoai.co.in with the date your report will arrive.'; OK.hidden = false; OK.focus(); try { if (window.rheoTrack) window.rheoTrack('teardown_request', {}); } catch (x) {} };
     if (!window.__LIVE__) { done(); return; }
     const src = window.rheoSource ? window.rheoSource() : {};
-    src.site = site; src.tool = 'teardown';
+    src.site = site; src.tool = 'teardown'; if (document.getElementById('td-nurture').checked) src.nurture = 'yes'; else delete src.nurture;
     B.disabled = true; B.textContent = 'Sending...';
     const fail = msg => { B.disabled = false; B.innerHTML = 'Get my free report <i>&rarr;</i>'; R.textContent = msg || "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in."; R.hidden = false; };
     fetch('/api/optin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, tool: 'teardown', utm: src, company_url: document.getElementById('td-cu').value }) })
