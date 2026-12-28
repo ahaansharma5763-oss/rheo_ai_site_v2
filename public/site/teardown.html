@@ -121,6 +121,35 @@
   .td .px[data-at="0"] #px-cv,.td .px[data-at="0"] #px-labels{translate:0 30svh}
 }
 @media (prefers-reduced-motion:reduce){.td #px-cv,.td #px-labels{transition:none}}
+.td .td-offer{display:grid;gap:0;margin:26px auto 0;max-width:34rem;text-align:left;background:rgba(251,246,235,.94);padding:4px 18px;box-shadow:inset 0 0 0 1px rgba(11,33,71,.16)}
+.td .td-offer div:last-child{box-shadow:none}
+.td .px[data-at="0"] .px-cap{opacity:0}
+.td .td-offer div{display:grid;grid-template-columns:8.5rem 1fr;gap:14px;padding:11px 0;box-shadow:inset 0 -1px 0 rgba(11,33,71,.12)}
+.td .td-offer dt{font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:#7A6128;padding-top:3px}
+.td .td-offer dd{margin:0;font-size:1rem;line-height:1.5;color:#0B2147}
+.td .td-reps .pp-line{max-width:38rem}
+.td .td-rl{list-style:none;margin:clamp(28px,5vh,44px) 0 0;padding:0;display:grid;gap:20px;text-align:left}
+@media(min-width:960px){.td .td-rl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.td .td-rl a{display:flex;flex-direction:column;height:100%;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(11,33,71,.2);padding:26px 24px 24px;color:#0B2147;text-decoration:none;transition:box-shadow .2s var(--ease)}
+.td .td-rl a:hover{box-shadow:inset 0 0 0 1.5px #0B2147}
+.td .td-rl .k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.875rem;color:#47597a}
+.td .td-rl .k b{font-weight:600;color:#0B2147}
+.td .td-rl .bar{display:inline-block;width:4.6em;height:.8em;background:#0B2147}
+.td .td-rl h3{font:500 1.25rem/1.25 var(--sans);letter-spacing:-.02em;margin:16px 0 8px}
+.td .td-rl p{font-size:1rem;line-height:1.5;color:#1d2b47;margin:0 0 14px}
+.td .td-rl .told{margin-top:auto;padding-top:14px;box-shadow:inset 0 1px 0 rgba(11,33,71,.14);font-size:.9375rem;color:#33415e}
+.td .td-rl .told b{font-weight:600;color:#7A6128}
+.td .td-rl .go{margin-top:6px;align-self:flex-start;font-weight:500;border-bottom:1.5px solid #B8933F;padding-bottom:2px}
+.td .td-reps .cta-row,.td .td-proof .cta-row{justify-content:center}
+.td .td-reps .pp-line{margin-left:auto;margin-right:auto}
+.td .td-rl,.td .td-pl,.td .td-pl li{text-align:left}
+.td .td-pl{max-width:56rem;margin-left:auto;margin-right:auto}
+.td .td-pl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;box-shadow:inset 0 1px 0 rgba(11,33,71,.18)}
+.td .td-pl li{display:grid;gap:6px 40px;padding:22px 0;box-shadow:inset 0 -1px 0 rgba(11,33,71,.14)}
+@media(min-width:860px){.td .td-pl li{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.td .td-pl b{font-weight:500;font-size:1.1875rem;line-height:1.3;color:#0B2147}
+.td .td-pl span{font-size:1.0625rem;line-height:1.55;color:#1d2b47}
+@media (max-width:899px) and (min-height:501px),(max-width:559px){.td .td-offer div{grid-template-columns:1fr;gap:2px;padding:9px 0}.td .td-offer{margin-top:18px}}
 </style>
 
 <div class="px td-px" id="px">
@@ -128,6 +157,12 @@
     <p class="pp-eye">Free, and checked by a person</p>
     <h1 id="td-h1">The Empty Calendar <em>Report.</em></h1>
     <p class="pp-line">Why your sales calendar is empty, and how we&#39;d fill it.</p>
+    <dl class="td-offer">
+      <div><dt>What you get</dt><dd>A written report on your company: where we think buyers give up, what we would fix, and what each fix is worth to you.</dd></div>
+      <div><dt>What it costs</dt><dd>Nothing.</dd></div>
+      <div><dt>When</dt><dd>Usually within two working days.</dd></div>
+      <div><dt>Who it is for</dt><dd>Firms that sell to other businesses in the UK, the UAE and Europe.</dd></div>
+    </dl>
     <div class="cta"><div class="cta-row"><a class="btn" href="#ask">Get your free report <i>&rarr;</i></a><a class="lnk" href="/teardown/sample">Read one we wrote first</a></div></div>
   </header>
 
@@ -177,6 +212,18 @@
       <p>The company and its numbers are invented. The facts about real competitors and markets are real, with their sources at the back.</p>
       <div class="cta"><div class="cta-row"><a class="btn" href="/teardown/sample">Read the sample report <i>&rarr;</i></a></div></div>
     </div>
+  </div>
+</section>
+
+<section class="pp-sec td-proof" id="proof" aria-labelledby="td-p">
+  <div class="pp-wrap">
+    <h2 id="td-p">Why you can trust us.</h2>
+    <ul class="td-pl">
+      <li><b>We say so when we are not the right firm.</b><span>Of the thirteen reports we have sent so far, twelve told the owner to make the fixes themselves rather than hire us.</span></li>
+      <li><b>You can check our facts.</b><span>In your report, competitors, prices and market figures come with their source at the back. Where a number is our estimate, we say so.</span></li>
+      <li><b>We have booked meetings before.</b><span>In two earlier cold email campaigns we booked about 32 meetings from about 48,000 emails, for a London technology firm and a Singapore cleaning company. Both ran before today&#39;s guarantee, and the Singapore campaign would not have met it.</span></li>
+    </ul>
+    <div class="cta"><div class="cta-row"><a class="lnk" href="/case-studies">Read our case studies</a><a class="lnk" href="/guarantee">How the guarantee works</a></div></div>
   </div>
 </section>
 
