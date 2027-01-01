@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2027-01-01",
-  "hash": "7dc6bca35788"
+  "hash": "9ae13cd413ab"
  },
  "/about": {
   "date": "2026-12-21",
@@ -13,7 +13,7 @@
  },
  "/calendar-check": {
   "date": "2027-01-01",
-  "hash": "022f64bfc386"
+  "hash": "5ff7c025df06"
  },
  "/call": {
   "date": "2026-12-15",
@@ -81,7 +81,7 @@
  },
  "/teardown": {
   "date": "2027-01-01",
-  "hash": "db05bbe1a73b"
+  "hash": "3f5a7ec2da8f"
  },
  "/tools/2027-buying-dates": {
   "date": "2027-01-01",
