@@ -16,42 +16,23 @@
     <a href="/process" data-page="process">Our process</a>
     <a href="/guarantee" data-page="guarantee">Guarantee</a>
     <a href="/case-studies" data-page="cases">Case studies</a>
-    <div class="nav-dd"><button type="button" aria-haspopup="true">Free tools<i></i></button>
-      <div class="dd">
-        <a href="/teardown" data-page="teardown">Empty Calendar Report<span>Why your sales calendar is empty, and how we'd fill it. Free.</span></a>
-        <a href="/tools/buying-moments" data-page="moments">Find companies<span>Companies in any country with a reason to buy now.</span></a>
-        <a href="/tools/outbound-plan" data-page="oplan">Outbound plan<span>How many people to reach for your meetings target.</span></a>
-        <a href="/free-list">Free list<span>Up to 10 companies, in two working days.</span></a>
-        <a href="/tools/fit-check">Fit check<span>Five questions. The answer shows on screen.</span></a>
-        <a href="/tools/email-safety-check">Email safety check<span>Type your domain and see how it is set up.</span></a>
-        <a href="/tools/2027-buying-dates">2027 buying dates<span>Public deadlines that make businesses buy.</span></a>
-      </div>
-    </div>
     <a href="/guides" data-page="guides">Guides</a>
     <a href="/about" data-page="about">About</a>
-    <a class="nav-free" href="/teardown" data-page="teardown">Free report</a>
+    <a class="nav-free" href="/calendar-check" data-page="check">Calendar check</a>
     <a class="btn btn-s nav-book" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a>
     <button class="m-btn" type="button" id="mbtn" aria-expanded="false" aria-controls="mlist">Menu</button>
   </nav>
 </header>
 <div id="mlist" hidden>
   <a class="m-book" href="https://calendly.com/ahaan-rheoai/30min">Get more sales meetings</a>
-  <a class="m-free" href="/teardown">Free report: why your calendar is empty</a>
+  <a class="m-free" href="/calendar-check">Calendar check, free</a>
   <a href="/">Home</a>
   <a href="/process">Our process</a>
   <a href="/guarantee">Guarantee</a>
   <a href="/case-studies">Case studies</a>
   <a href="/guides">Guides</a>
   <a href="/about">About</a>
-  <span class="m-h">Free tools</span>
-  <a href="/teardown">Empty Calendar Report</a>
-  <a href="/tools/buying-moments">Find companies</a>
-  <a href="/tools/outbound-plan">Outbound plan</a>
-  <a href="/free-list">Free list</a>
-  <a href="/tools/fit-check">Fit check</a>
-  <a href="/tools/email-safety-check">Email safety check</a>
-  <a href="/tools/2027-buying-dates">2027 buying dates</a>
-</div>
+  </div>
 <main id="main" class="pp-main td">
 <style>
 .td .td-fine{max-width:40rem;margin:22px 0 0;font-size:.9375rem;line-height:1.6;color:var(--fg2,#47597a)}
@@ -231,16 +212,8 @@
   <div class="pp-wrap">
   <div class="td-ask">
     <h2 id="td-a">Get yours.</h2>
-    <p class="lead">Two things: your website, and where to send the report.</p>
-    <form class="td-form" id="td-form" novalidate aria-label="Ask for your free report">
-      <label class="f" for="td-site">Your company&#39;s website<input id="td-site" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required></label>
-      <label class="f" for="td-email">Your work email<input id="td-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@yourcompany.com" required></label>
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="td-cu" name="company_url" type="text" tabindex="-1" autocomplete="off"></label></div>
-      <label class="td-tick" for="td-nurture"><input type="checkbox" id="td-nurture" value="yes"><span>You can also send me short notes on using my report. <small>Optional. Four at most, over three weeks. Stop any time.</small></span></label>
-      <p class="err" id="td-err" hidden role="alert"></p>
-      <button class="btn" type="submit" id="td-go">Get my free report <i>&rarr;</i></button>
-    </form>
-    <p class="td-done" id="td-done" hidden tabindex="-1"></p>
+    <p class="lead">Four quick questions first, so you get the free help that fits you.</p>
+    <p><a class="btn" href="/calendar-check">Check my calendar <i>&rarr;</i></a></p>
     <ul class="td-ul">
       <li>A person on our team reads every report before it goes out. Yours usually arrives within two working days, and our first email tells you the date.</li>
       <li>We write these for firms that sell to other businesses in the UK, the UAE and Europe.</li>
@@ -471,38 +444,10 @@
   }
 }
 </script>
-<script>
-{
-  // The Empty Calendar Report request (2026-12-23): website and work email to /api/optin, tool 'teardown'. RD-18 checks the
-  // website again, sends the first email with the date, and posts a card to Ahaan.
-  const F = document.getElementById('td-form'), S = document.getElementById('td-site'), E = document.getElementById('td-email'),
-        B = document.getElementById('td-go'), R = document.getElementById('td-err'), OK = document.getElementById('td-done');
-  try { const q = new URLSearchParams(location.search).get('site') || sessionStorage.getItem('bm-site'); if (q && !S.value) { S.value = q.slice(0, 120); if (location.hash === '#ask') E.focus({ preventScroll: true }); } } catch (x) { /* private mode: they type it */ }   // from the home page form
-  const MAIL = /^[^\s@<>,;"()]{1,64}@[^\s@<>,;"()]+\.[^\s@<>,;"()]{2,}$/;
-  const host = v => String(v || '').trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split(/[\/?#:\s]/)[0];
-  const DOM = /^([a-z0-9-]+\.)+[a-z]{2,63}$/;
-  const say = (el, msg) => { el.classList.add('bad'); R.textContent = msg; R.hidden = false; el.focus(); };
-  F.addEventListener('submit', e => {
-    e.preventDefault();
-    S.classList.remove('bad'); E.classList.remove('bad'); R.hidden = true;
-    const site = host(S.value), em = E.value.trim();
-    if (!DOM.test(site)) return say(S, 'Please check the website, for example yourcompany.com.');
-    if (!MAIL.test(em)) return say(E, 'Please check the email address.');
-    const done = () => { F.hidden = true; OK.textContent = 'Thank you. We have emailed ' + em + ' from ahaan@rheoai.co.in with the date your report will arrive.'; OK.hidden = false; OK.focus(); try { if (window.rheoTrack) window.rheoTrack('teardown_request', {}); } catch (x) {} };
-    if (!window.__LIVE__) { done(); return; }
-    const src = window.rheoSource ? window.rheoSource() : {};
-    src.site = site; src.tool = 'teardown'; if (document.getElementById('td-nurture').checked) src.nurture = 'yes'; else delete src.nurture;
-    B.disabled = true; B.textContent = 'Sending...';
-    const fail = msg => { B.disabled = false; B.innerHTML = 'Get my free report <i>&rarr;</i>'; R.textContent = msg || "That didn't reach us. Please try again, or write to ahaan@rheoai.co.in."; R.hidden = false; };
-    fetch('/api/optin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, tool: 'teardown', utm: src, company_url: document.getElementById('td-cu').value }) })
-      .then(r => r.json().catch(() => ({})).then(j => { if (r.ok && j.ok === true) done(); else fail(r.status === 429 ? j.message : ''); }))
-      .catch(() => fail());
-  });
-}
-</script>
+
 <footer id="foot">
   <div class="f-a"><p class="tag"><em>Answers in seconds. Forgets nothing.</em></p><p class="f-line">Rheo, from the Greek for flow. We keep your sales conversations moving.</p><p><a href="mailto:ahaan@rheoai.co.in">ahaan@rheoai.co.in</a></p><p>Rheo AI, Pune, India.</p></div>
-  <nav class="f-b" aria-label="Footer"><a href="/teardown">Free report: why your calendar is empty</a><a href="/process">Our process</a><a href="/guarantee">Guarantee</a><a href="/case-studies">Case studies</a><a href="/free-list">Free list</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
+  <nav class="f-b" aria-label="Footer"><a href="/calendar-check">Free calendar check</a><a href="/process">Our process</a><a href="/guarantee">Guarantee</a><a href="/case-studies">Case studies</a><a href="/about">About</a><a href="/call">Book a call</a><a href="/guides">Guides</a><a href="/guarantee-terms">Guarantee terms</a><a href="/privacy">Privacy</a><a href="https://www.linkedin.com/in/ahaan-sharma-7b3545324/">LinkedIn</a></nav>
   
 </footer>
 <div id="scrim" hidden></div>
@@ -549,7 +494,7 @@
 </aside>
 
 <script>window.__LIVE__=true;window.PAGE={"plain": true, "light": true, "scenes": [], "stages": [], "id": "teardown"};window.__WAVE__="/site/wave-q.cc2d50a008.png";</script>
-<script src="/site/funnel.8ca4741922.js"></script>
+<script src="/site/funnel.cce3743a25.js"></script>
 <script src="/site/ui.638616c6cd.js"></script>
 <script src="/site/paper.22244fcc5a.js"></script>
 <script>if(matchMedia("(min-width:700px)").matches){var c=document.createElement("script");c.async=true;c.src="https://webchat.instantly.ai/widget/loader.js";c.setAttribute("data-widget-id","wc_r9ZqLOBNkpOvAutrXHJLKY");document.body.appendChild(c)}</script>

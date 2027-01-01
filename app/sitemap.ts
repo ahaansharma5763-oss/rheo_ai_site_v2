@@ -32,6 +32,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: '/tools/email-safety-check', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 3, 2026-12-10
   { path: '/tools/outbound-plan', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 5, 2026-12-11
   { path: '/tools/buying-moments', priority: 0.7, changeFrequency: 'monthly' }, // funnel magnet 6, 2026-12-14
+  { path: '/calendar-check', priority: 0.9, changeFrequency: 'monthly' }, // one front door for the free tools, 2027-01-01
   { path: '/teardown', priority: 0.9, changeFrequency: 'monthly' }, // the 10-Meeting Teardown, 2026-12-23
 ]
 

@@ -32,11 +32,11 @@
   // Phase 1 (2026-12-11): on phones, a bar with the booking button stays in reach while people scroll. It hides while a
   // booking button is already on screen, over the form, while typing, and on tool pages until the result shows.
   function bookBar() {
-    if (innerWidth >= 900 || /^\/(free-list|call)\/?$/.test(location.pathname)) return;
+    if (innerWidth >= 900 || /^\/(free-list|call|calendar-check)\/?$/.test(location.pathname)) return;
     const src = document.querySelector('a.nav-book'); if (!src) return;
-    const MAG = document.querySelector('#nav a[data-page="teardown"], #nav a[data-page="moments"], #nav a[data-page="oplan"]');   // the site's free offer (14 Dec; the teardown first where it is built, 23 Dec)
+    const MAG = document.querySelector('#nav a[data-page="check"], #nav a[data-page="teardown"], #nav a[data-page="moments"], #nav a[data-page="oplan"]');   // the site's free offer (14 Dec; the teardown first where it is built, 23 Dec)
     const bar = document.createElement('div'); bar.id = 'bookbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Book a call');
-    bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a>' + (/^\/tools\/(outbound-plan|buying-moments)\/?$/.test(location.pathname) ? '<button class="lnk" type="button" data-open>Free list</button>' : (MAG && MAG.dataset.page === 'teardown' ? (/^\/teardown\/?$/.test(location.pathname) ? '<a class="lnk" href="#ask">Get your report</a>' : '<a class="lnk" href="' + MAG.getAttribute('href') + '">Free report</a>') : MAG && MAG.dataset.page === 'moments' ? '<a class="lnk" href="' + MAG.getAttribute('href') + '">Find companies</a>' : '<a class="lnk" href="/tools/outbound-plan">Free plan</a>'));
+    bar.innerHTML = '<a class="btn" href="' + src.getAttribute('href') + '">' + (AGENTS ? 'Book a call' : 'Get more sales meetings') + '</a>' + (MAG && MAG.dataset.page === 'check' ? '<a class="lnk" href="/calendar-check">Calendar check</a>' : /^\/tools\/(outbound-plan|buying-moments)\/?$/.test(location.pathname) ? '<button class="lnk" type="button" data-open>Free list</button>' : (MAG && MAG.dataset.page === 'teardown' ? (/^\/teardown\/?$/.test(location.pathname) ? '<a class="lnk" href="#ask">Get your report</a>' : '<a class="lnk" href="' + MAG.getAttribute('href') + '">Free report</a>') : MAG && MAG.dataset.page === 'moments' ? '<a class="lnk" href="' + MAG.getAttribute('href') + '">Find companies</a>' : '<a class="lnk" href="/tools/outbound-plan">Free plan</a>'));
     document.body.appendChild(bar);
     const tool = document.getElementById('fc') || document.getElementById('ec') || document.getElementById('mk') || document.getElementById('op') || document.getElementById('bm');
     const inView = new Set();

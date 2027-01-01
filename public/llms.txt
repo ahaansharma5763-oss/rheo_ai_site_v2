@@ -15,12 +15,10 @@
 ## Company
 
 - [About Rheo AI](https://rheoai.co.in/about): what the name means, why the mark is a wave, what we believe and who you deal with.
-- [The Empty Calendar Report](https://rheoai.co.in/teardown): free report, checked by a person, on why a B2B firm's sales calendar is empty: where buyers leave, how to fix it and what each fix is worth. Usually within two working days.
-- [Free list](https://rheoai.co.in/free-list): 10 companies in your market with a reason to talk, free.
-- [Find companies](https://rheoai.co.in/tools/buying-moments): free report of companies in any country with a recent, sourced reason to buy.
+- [Calendar check](https://rheoai.co.in/calendar-check): four quick questions for B2B firms. Shows how empty your sales week is, then offers the one free thing that fits: the Empty Calendar Report, a list of companies to contact, or an outreach plan.
+- [Sample Empty Calendar Report](https://rheoai.co.in/teardown/sample): a full sample, for a made-up company: where buyers leave, how to fix it and what each fix is worth.
 - [Guarantee fit check](https://rheoai.co.in/tools/fit-check): five questions, two minutes: does the guarantee of 10 qualified meetings a month fit your market, and if not, what stands in the way. Free.
 - [Cold email safety check](https://rheoai.co.in/tools/email-safety-check): type a domain and see in plain words whether its SPF, DKIM, DMARC and MX records pass, and what to fix. Free, public records only.
-- [Outbound plan](https://rheoai.co.in/tools/outbound-plan): set a meetings target and see how many people to reach, the inboxes and domains to send safely, the set-up time and whether your market is big enough. Free.
 - [2027 buying dates](https://rheoai.co.in/tools/2027-buying-dates): the 2027 public deadlines that make businesses buy software, IT work, e-invoicing or bookkeeping help: who must act, the official source and when to start.
 - [Book a call](https://rheoai.co.in/call)
 - [Privacy](https://rheoai.co.in/privacy): what this website, the chat window and our forms and tools collect, why, who sees it and how to have your details deleted.

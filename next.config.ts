@@ -25,6 +25,7 @@ const PAGES: Record<string, string> = {
   "/tools/email-safety-check": "echeck", // funnel magnet 3, 2026-12-10
   "/tools/outbound-plan": "oplan", // funnel magnet 5, 2026-12-11
   "/tools/buying-moments": "moments", // funnel magnet 6, 2026-12-14
+  "/calendar-check": "check", // one front door for the free tools, 2027-01-01
   "/teardown": "teardown", // the 10-Meeting Teardown, 2026-12-23
 };
 
@@ -42,7 +43,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // Assets carry a content hash in the name, so they can be cached for good.
-        source: "/site/:file([a-z-]+\\.[0-9a-f]{10}\\.(?:css|js|png))",
+        source: "/site/:file([a-z-]+\\.[0-9a-f]{10}\\.(?:css|js|png|jpg))",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {

@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-27",
-  "hash": "f4a4dd2ade97"
+  "date": "2027-01-01",
+  "hash": "7dc6bca35788"
  },
  "/about": {
   "date": "2026-12-21",
@@ -10,6 +10,10 @@
  "/agents": {
   "date": "2026-12-15",
   "hash": "2ff6a2cff806"
+ },
+ "/calendar-check": {
+  "date": "2027-01-01",
+  "hash": "022f64bfc386"
  },
  "/call": {
   "date": "2026-12-15",
@@ -56,8 +60,8 @@
   "hash": "fa221034e9d4"
  },
  "/guides/cold-emails-per-meeting": {
-  "date": "2026-12-23",
-  "hash": "51ab3260fb94"
+  "date": "2027-01-01",
+  "hash": "e0ab87c3c20b"
  },
  "/guides/meeting-guarantees": {
   "date": "2026-12-23",
@@ -76,27 +80,27 @@
   "hash": "b29b2e2129fc"
  },
  "/teardown": {
-  "date": "2026-12-28",
-  "hash": "4b5471be2d44"
+  "date": "2027-01-01",
+  "hash": "db05bbe1a73b"
  },
  "/tools/2027-buying-dates": {
-  "date": "2026-12-15",
-  "hash": "9feee1b82b13"
+  "date": "2027-01-01",
+  "hash": "7005c2be8deb"
  },
  "/tools/buying-moments": {
-  "date": "2026-12-15",
-  "hash": "4e10226e811b"
+  "date": "2027-01-01",
+  "hash": "50d1c2debffd"
  },
  "/tools/email-safety-check": {
   "date": "2026-12-15",
   "hash": "97e44171c3fc"
  },
  "/tools/fit-check": {
-  "date": "2026-12-15",
-  "hash": "cf580825c5f2"
+  "date": "2027-01-01",
+  "hash": "9038b45110eb"
  },
  "/tools/outbound-plan": {
-  "date": "2026-12-15",
-  "hash": "7418d46d5a5a"
+  "date": "2027-01-01",
+  "hash": "6def1e9cfa5a"
  }
 }
